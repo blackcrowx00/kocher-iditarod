@@ -14,12 +14,13 @@ export function loadIndex() {
 
 export async function loadSeason(year) {
   const base = `seasons/${year}/`;
-  const [config, roster, picks, final] = await Promise.all([
+  const [config, roster, picks, final, overrides] = await Promise.all([
     getJson(base + 'config.json'),
     getJson(base + 'roster.json'),
     getJson(base + 'picks.json', { optional: true }),
     getJson(base + 'final.json', { optional: true }),
+    getJson(base + 'overrides.json', { optional: true }),
   ]);
   const live = final ? null : await getJson(base + 'standings.json', { optional: true });
-  return assembleSeason({ config, roster, picks, final, live });
+  return assembleSeason({ config, roster, picks, final, live, overrides });
 }

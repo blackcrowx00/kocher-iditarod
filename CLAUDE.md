@@ -12,10 +12,11 @@ Family Iditarod draft and scoreboard for 4 family members in different cities. T
 - Tests: `node:test`. Any new dependency needs a DECISIONS entry first.
 
 ## Layout (target)
-- `index.html`, `app/`   site shell and UI modules: `main.js` (router), `views/` (leaderboard, bracket, standings, champions), `styles.css`, `fonts/`, `icons/`; later admin, draft room, trail, history
+- `index.html`, `app/`   site shell and UI modules: `main.js` (router), `views/` (leaderboard, bracket, standings, champions, admin), `styles.css`, `fonts/`, `icons/`; later draft room, trail, history
+- `app/admin/`           the only code that may use the GitHub API or browser storage: `github.js` (REST client, conflict-safe commits), `settings.js` (token storage)
 - `manifest.webmanifest` Add to Home Screen
 - `lib/`                 pure logic: scoring, matching, draft order, validation (no DOM, no fetch)
-- `seasons/<year>/`      `config.json`, `roster.json`, `draft.json`, `picks.json`, `standings.json`, `final.json`
+- `seasons/<year>/`      `config.json`, `roster.json`, `draft.json`, `picks.json`, `standings.json` (scraper), `overrides.json` (hand fixes, admin only), `final.json` (frozen)
 - `seasons/index.json`   list of seasons and which one is current
 - `scripts/`             Node-only tools: local preview server, season loader, CI season check
 - `scraper/`             scrape, validate, saved HTML fixtures (Phase 4; the old `scrape-standings.cjs` runs until then)

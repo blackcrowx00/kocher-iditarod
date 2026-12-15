@@ -26,6 +26,7 @@ export function loadSeason(year) {
     picks: read('picks.json'),
     final: read('final.json'),
     live: read('standings.json'),
+    overrides: read('overrides.json'),
   });
 }
 

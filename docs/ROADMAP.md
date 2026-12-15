@@ -9,7 +9,7 @@ Status key: [ ] not started, [~] in progress, [x] done, [!] blocked.
 - **A mock draft on Zoom**
 - **The 2027 standings page only gets data on race day.** The scraper is built and tested against the 2026 pages. The admin "override a result" tool is the backup if iditarod.com changes its layout.
 
-**Status (2026-12-15):** Phases 1 and 2 done (67 tests green) and live: `main` was fast-forwarded to the branch, the test-gated deploy succeeded, and the live site was checked in an emulated iPhone. Pages source was switched to "GitHub Actions" by Ryan; GitHub's built-in branch build also ran once on that push, so confirm on the next push that only "Test and deploy" runs. **Next:** a look on a real phone, then Phase 3 (admin and saving).
+**Status (2026-12-15):** Phases 1 and 2 are done and live. Phase 3 (organizer tools) is done on the `claude/epic-rubin-0kz8dm` branch with 102 tests green; it isn't merged to `main` yet. Pages source was switched to "GitHub Actions" by Ryan; GitHub's built-in branch build also ran once on the Phase 2 push, so confirm on the next push that only "Test and deploy" runs. **Next:** merge Phase 3, make a real token and try the organizer tools on a phone, then Phase 4 (scraper rebuild).
 
 ## Phase 1: Foundation and 2026 archive  [x] done 2026-12-15 (1 session)
 - [x] `package.json` (no dependencies), `npm test` on `node:test`, `npm start` static preview server, `npm run validate`
@@ -33,12 +33,17 @@ Done when: the 2026 season looks right on an iPhone and a laptop.
 
 Result: 67 tests green. Checked in an emulated iPhone 13 and a 1280px laptop: every page, every link and button, no console errors, every control at least 44px tall. Pre-draft, pre-race and mid-race states checked with a throwaway 2027 season built from the real 36-musher list. Merged and live 2026-12-15. **Still to do:** a look on a real iPhone.
 
-## Phase 3: Admin and saving without uploads  [ ] (1 session)
-- [ ] Admin page: token setup (masked, stored only in that browser), "test connection"
-- [ ] Saves commit JSON through the GitHub API; clear error if the token is missing or expired
-- [ ] Start a new season (creates `seasons/<year>/`), edit players and colors, fix a pick with a reason, override a result, run the scraper now, freeze a season
+## Phase 3: Admin and saving without uploads  [x] done 2026-12-15 (1 session)
+- [x] Admin page (`#/admin`, "Organizer tools" in the footer): token setup (masked, stored only in that browser; "remember on this device" or this tab only), connecting checks the token and the repository
+- [x] Saves commit JSON through the GitHub API, several files in one commit; plain-language errors for a wrong or expired token, missing permissions, wrong repository, no network; a save never overwrites a file someone else changed meanwhile (the scraper's commits to other files are kept)
+- [x] Start a new season (creates `seasons/<year>/`, copies players and settings), make a season current, edit players and colors, add mushers from a pasted list, fix spellings, mark rookies, withdrawals and Expedition Class, set or fix picks (a reason is required once the draft is locked; every change is logged), lock and unlock the draft, override the winner's time or a musher's result (`overrides.json`, which the scraper never writes), run the scraper now, freeze and reopen a season
+- [x] Every save is checked with the same validation as CI and refused if it would add a problem (a withdrawn musher waiting for a replacement is listed, not blocked)
 
-Done when: a test season is created, edited and frozen from the browser with no uploads.
+Done: a 2027 test season was created, filled, drafted, given standings, fixed, frozen and reopened in an emulated iPhone against a fake GitHub (59 browser checks, scratchpad only). Not yet tried with a real token against the real repository.
+
+Notes for later phases:
+- "Run the scraper now" starts `scrape-standings.yml`, which is still the old scraper writing the root `standings.json` until Phase 4.
+- Only people who can push to the repository can make a working token (repository owner or collaborators).
 
 ## Phase 4: Scraper rebuild  [ ] (1 session)
 - [ ] Fixtures: 2026 snapshots from git history plus saved HTML of the 2026 standings page (fetched by an Action)
@@ -65,6 +70,7 @@ Done when: a full mock draft runs over Zoom and the locked picks show on the sit
 - [ ] Leaderboard-over-time chart (2026 backfilled from git history)
 - [ ] "Since your last visit" summary
 - [ ] "Watch on Insider" links
+- [ ] Ryan's requests (2026-12-15): a graph for each person showing their score over the race, and a map view in team colors showing where everyone's mushers are on the trail (both build on the two items above)
 
 Done when: a replay of the 2026 race looks right in all views.
 

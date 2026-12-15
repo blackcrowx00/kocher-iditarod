@@ -3,6 +3,7 @@
 //   #/<year>/<bracket>   total | best | rookie | time
 //   #/<year>/standings   race standings
 //   #/champions          Hall of Champions
+//   #/admin              Organizer tools (saves through GitHub)
 import { h, append } from './dom.js';
 import { loadIndex, loadSeason } from './data.js';
 import { seasonPhase, PHASE } from '../lib/season.js';
@@ -11,6 +12,7 @@ import { renderHome } from './views/home.js';
 import { renderBracket } from './views/bracket.js';
 import { renderStandings } from './views/standings.js';
 import { renderChampions } from './views/champions.js';
+import { renderAdmin } from './views/admin.js';
 
 const REFRESH_MS = 5 * 60 * 1000;
 const app = document.getElementById('app');
@@ -30,6 +32,7 @@ export function getSeason(year, { fresh = false } = {}) {
 function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (parts[0] === 'champions') return { view: 'champions', year: index.current };
+  if (parts[0] === 'admin') return { view: 'admin', year: index.current };
   const year = index.seasons.includes(Number(parts[0])) ? Number(parts[0]) : index.current;
   const view = parts[1] ?? 'home';
   return { year, view };
@@ -73,14 +76,20 @@ async function render() {
   const route = parseRoute();
   const main = h('main', { id: 'main', 'aria-busy': 'true' }, h('p', { class: 'loading' }, 'Loading…'));
   const footer = h('footer', { class: 'site-footer' },
-    h('p', null, 'Race data comes from the public standings on iditarod.com. An unofficial family site, not affiliated with the Iditarod Trail Committee.'));
+    h('p', null, 'Race data comes from the public standings on iditarod.com. An unofficial family site, not affiliated with the Iditarod Trail Committee.'),
+    h('p', null, h('a', { class: 'footer-link', href: '#/admin' }, 'Organizer tools')));
   app.replaceChildren(header(route), nav(route), main, footer);
   document.querySelector('.tab.active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
   try {
     let content;
     let title;
-    if (route.view === 'champions') {
+    if (route.view === 'admin') {
+      // Saved changes reach the public files after the next deploy; drop the
+      // cached copy so the scoreboard picks them up once they're there.
+      content = renderAdmin({ onSaved: (year) => seasonCache.delete(year) });
+      title = 'Organizer tools';
+    } else if (route.view === 'champions') {
       content = await renderChampions(index, getSeason);
       title = 'Hall of Champions';
     } else {

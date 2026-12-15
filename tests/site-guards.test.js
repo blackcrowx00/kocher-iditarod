@@ -26,9 +26,23 @@ test('site code never inserts HTML strings (scraped names stay text)', () => {
   assert.deepEqual(bad.map((l) => `${l.rel}:${l.n}`), []);
 });
 
+// The admin page (and only it) talks to GitHub's API to save, and links to
+// GitHub's token settings. Nothing else may name another server.
+const ADMIN_ALLOWED = ['https://api.github.com', 'https://github.com/settings/'];
+
 test('the site loads nothing from other servers (no CDNs, remote fonts or trackers)', () => {
   const bad = siteFiles().flatMap(lines)
-    .filter((l) => /https?:\/\//.test(l.text.replaceAll('http://www.w3.org/', '')));
+    .filter((l) => {
+      let text = l.text.replaceAll('http://www.w3.org/', '');
+      if (l.rel.startsWith(path.join('app', 'admin'))) ADMIN_ALLOWED.forEach((u) => { text = text.replaceAll(u, ''); });
+      return /https?:\/\//.test(text);
+    });
+  assert.deepEqual(bad.map((l) => `${l.rel}:${l.n}: ${l.text.trim()}`), []);
+});
+
+test('only the admin page talks to GitHub, and the token never leaves app/admin/', () => {
+  const bad = siteFiles().filter((f) => !f.startsWith(path.join('app', 'admin'))).flatMap(lines)
+    .filter((l) => /api\.github\.com|localStorage|sessionStorage/.test(l.text));
   assert.deepEqual(bad.map((l) => `${l.rel}:${l.n}: ${l.text.trim()}`), []);
 });
 

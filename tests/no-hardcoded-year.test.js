@@ -28,8 +28,10 @@ test('no year is hard-coded outside seasons/', () => {
     const rel = path.relative(ROOT, file);
     if (LEGACY.has(rel) || rel === 'package-lock.json' || !CODE.test(rel)) continue;
     fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
-      // The SVG namespace address contains "2000" but isn't a season year.
-      if (YEAR.test(line.replaceAll('http://www.w3.org/2000/svg', ''))) offenders.push(`${rel}:${i + 1}: ${line.trim()}`);
+      // Two dates that aren't season years: the SVG namespace address, and the
+      // GitHub REST API version the admin page asks for.
+      const text = line.replaceAll('http://www.w3.org/2000/svg', '').replace(/'X-GitHub-Api-Version': '\d{4}-\d\d-\d\d'/, '');
+      if (YEAR.test(text)) offenders.push(`${rel}:${i + 1}: ${line.trim()}`);
     });
   }
   assert.deepEqual(offenders, []);

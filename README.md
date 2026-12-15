@@ -20,7 +20,19 @@ A scratched musher scores the number of starters + 10. Full rules: [`docs/RULES.
 - During the race, a GitHub Action reads the public standings on iditarod.com and saves them to the season's folder.
 - Every push runs the tests and checks that every pick is a real musher. The site deploys only if both pass.
 
-Nothing changes in the code from year to year. A new season is a new folder, created from the admin page (coming in the next phase; see [`docs/ROADMAP.md`](docs/ROADMAP.md)).
+Nothing changes in the code from year to year. A new season is a new folder, created from the organizer tools (**Organizer tools** in the site's footer, `#/admin`).
+
+## Organizer tools
+
+Everything an organizer does happens on that page: start a season, add the mushers, edit players and colors, fix a pick, lock the draft, fix a result, run the scraper, and freeze the season. Each change is saved as a commit to this repository, and the public site updates about a minute later.
+
+It needs a GitHub fine-grained token, made once per organizer device by someone who can push to this repository:
+1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.
+2. Repository access: only this repository.
+3. Permissions: Contents read and write, Actions read and write.
+4. Expiration: 90 days.
+
+The token stays in that browser. It is never saved to the repository.
 
 ## For development
 ```
