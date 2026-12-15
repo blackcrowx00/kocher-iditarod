@@ -57,14 +57,52 @@ test('a locked draft needs picks for every player', () => {
   assert.match(errorsOf(s).join('\n'), /"p2" has no picks/);
 });
 
-test('expedition-class picks: an error in an open draft, a warning in a locked one', () => {
+test('Expedition Class mushers cannot be drafted (only a warning in a locked older draft)', () => {
   const s = fixtureSeason();
   s.roster.mushers.push({ id: 'exp', name: 'EXP', rookie: true, class: 'expedition' });
   s.picks.picks[0].rookieBackup = 'exp';
   assert.equal(validateSeason(s).errors.length, 0);
   assert.equal(validateSeason(s).warnings.length, 1);
   s.picks.locked = false;
-  assert.match(errorsOf(s).join('\n'), /not in the competitive race/);
+  assert.match(errorsOf(s).join('\n'), /Expedition Class and can't be drafted/);
+});
+
+test('a drafted musher who withdraws before the start must be replaced', () => {
+  const s = fixtureSeason();
+  s.roster.mushers.find((m) => m.id === 'ann').withdrawn = true;
+  assert.match(errorsOf(s).join('\n'), /ANN withdrew before the start and needs a replacement pick/);
+});
+
+test('a replacement pick clears the error and is logged', () => {
+  const s = fixtureSeason();
+  s.roster.mushers.find((m) => m.id === 'ann').withdrawn = true;
+  s.picks.picks[0].main[0] = 'gus';
+  s.picks.replacements = [{ player: 'p1', slot: 'main1', from: 'ann', to: 'gus', reason: 'withdrew' }];
+  assert.deepEqual(errorsOf(s), []);
+});
+
+test('a replacement must come from mushers nobody has drafted', () => {
+  const s = fixtureSeason();
+  s.roster.mushers.find((m) => m.id === 'ann').withdrawn = true;
+  s.picks.picks[0].main[0] = 'bo'; // already p2's pick
+  s.picks.replacements = [{ player: 'p1', slot: 'main1', from: 'ann', to: 'bo' }];
+  assert.match(errorsOf(s).join('\n'), /BO was picked by both/);
+});
+
+test('a replacement for a rookie pick must be a rookie', () => {
+  const s = fixtureSeason();
+  s.roster.mushers.find((m) => m.id === 'rook1').withdrawn = true;
+  s.picks.picks[0].rookiePrimary = 'gus';
+  s.picks.replacements = [{ player: 'p1', slot: 'rookiePrimary', from: 'rook1', to: 'gus' }];
+  assert.match(errorsOf(s).join('\n'), /GUS is not a rookie/);
+});
+
+test('the replacement log must match the current picks', () => {
+  const s = fixtureSeason();
+  s.roster.mushers.find((m) => m.id === 'ann').withdrawn = true;
+  s.picks.picks[0].main[0] = 'gus';
+  s.picks.replacements = [{ player: 'p1', slot: 'main1', from: 'ann', to: 'hal' }];
+  assert.match(errorsOf(s).join('\n'), /the pick is "gus"/);
 });
 
 test('standings must not repeat a position or list unknown mushers', () => {

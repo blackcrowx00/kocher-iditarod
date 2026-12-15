@@ -33,7 +33,13 @@ test('scratch penalty stays fixed as more mushers scratch or vanish', () => {
   assert.equal(musherResult(s, 'ann').score, before);
 });
 
-test('expedition-class mushers do not count as starters', () => {
+test('a musher who withdrew before the start is not a starter', () => {
+  const s = fixtureSeason();
+  s.roster.mushers.find((m) => m.id === 'lu').withdrawn = true;
+  assert.equal(starterCount(s), 15);
+});
+
+test('Expedition Class mushers do not count as starters', () => {
   const s = fixtureSeason();
   s.roster.mushers.push({ id: 'exp', name: 'EXP', rookie: true, class: 'expedition' });
   assert.equal(starterCount(s), 16);

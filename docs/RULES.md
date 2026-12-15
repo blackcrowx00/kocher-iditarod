@@ -12,6 +12,13 @@ Family rules for the Kocher Iditarod draft. Values in **bold** are config defaul
 - **Rounds (assumed until confirmed):** 3 main rounds (any musher), then 2 rookie rounds (rookies only: primary, then backup). The snake continues through all 5 rounds from one draw.
 - **Finish-time guess:** each player enters a guess of days + hours after the last round.
 
+## Withdrawals before the start
+- If a drafted musher withdraws **before the start**, that player makes a **replacement pick** from the mushers nobody has drafted. A replacement for a rookie pick must be a rookie. The replacement is logged (who, which pick, from whom, to whom).
+- A musher who withdrew before the start is not a starter.
+
+## Expedition Class
+- Expedition Class (non-competitive) mushers **cannot be drafted** and **don't count** as starters.
+
 ## Scratches
 - A scratched musher scores **number of starters + 10** for the whole race. "Starters" means the field that left the restart. In 2026 that was 33, so a scratch scored 43.
 - A musher who was on the starting list but no longer appears in the standings counts as scratched.
@@ -41,5 +48,4 @@ Family rules for the Kocher Iditarod draft. Values in **bold** are config defaul
 4. Tie-breakers for brackets 1-3 (e.g. Total Score ties broken by Best Musher).
 5. Pick timer: yes or no, and how long?
 6. Exact definition of the winner's elapsed time (Iditarod's official run time from the Willow restart is the likely source). 2026 used Iditarod's official 9d 7h 32m 51s.
-7. A drafted musher who withdraws **before** the start: treated as scratched (starters + 10), or does the player get a replacement pick?
-8. Can Expedition Class (non-competitive) mushers be drafted at all? The draft room will hide them unless you say otherwise.
+7. Replacement picks: is there a deadline (e.g. the ceremonial start)? What if a musher withdraws after the deadline but before the restart?
