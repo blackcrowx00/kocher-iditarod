@@ -7,7 +7,7 @@ Written December 15, 2026. The 2027 race has its ceremonial start in Anchorage o
 | Topic | Decision |
 |---|---|
 | Total Score | **Golf scoring:** add up the 3 mushers' race positions; lowest total wins. |
-| Scratch penalty | **Measured against the starting field:** a scratched pick scores *number of starters + 10*. This stays fixed for the whole race. (2026: 33 starters, so a scratch = 43.) |
+| Scratch penalty | **Measured against the starting field:** a scratched pick scores *number of starters + 10*. This stays fixed for the whole race. (2026: 34 starters, so a scratch = 44.) |
 | 2026 Rookie Bracket | **Makayla is the winner** in the archive (corrected from the misspelled-pick bug). |
 | Draft | **Exclusive snake draft:** each musher can be picked by only one person. |
 | How the draft happens | **Virtually, over Zoom.** One person shares their screen and runs the draft from an admin page on the site. A random-number draw on that page sets the order. |

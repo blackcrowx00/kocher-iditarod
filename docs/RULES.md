@@ -20,7 +20,7 @@ Family rules for the Kocher Iditarod draft. Values in **bold** are config defaul
 - Expedition Class (non-competitive) mushers **cannot be drafted** and **don't count** as starters.
 
 ## Scratches
-- A scratched musher scores **number of starters + 10** for the whole race. "Starters" means the field that left the restart. In 2026 that was 33, so a scratch scored 43.
+- A scratched musher scores **number of starters + 10** for the whole race. "Starters" means the field that left the restart. In 2026 that was 34, so a scratch scored 44.
 - A musher who was on the starting list but no longer appears in the standings counts as scratched.
 
 ## Bracket 1: Total Score (golf)

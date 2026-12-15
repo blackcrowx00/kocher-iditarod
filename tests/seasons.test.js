@@ -18,8 +18,8 @@ const ranking = (rows) => rows.map((r) => [r.player, r.score]);
 
 test('2026: Total Score (golf), Ryan wins', () => {
   const { total } = scoreSeason(loadSeason(2026));
-  // Chuck's Mille Porsild scratched: 33 starters + 10 = 43.
-  assert.deepEqual(ranking(total), [['ryan', 9], ['kit', 17], ['makayla', 30], ['chuck', 64]]);
+  // Chuck's Mille Porsild scratched: 34 starters + 10 = 44.
+  assert.deepEqual(ranking(total), [['ryan', 9], ['kit', 17], ['makayla', 30], ['chuck', 65]]);
 });
 
 test('2026: Best Musher, Ryan wins with Jessie Holmes', () => {

@@ -31,11 +31,11 @@
     "snake": true
   },
   "scoring": {
-    "starters": 33,
+    "starters": 34,
     "scratchPenaltyOverStarters": 10,
     "tiesShareRank": true
   },
   "notes": [
-    "starters: 33 competitive mushers appear in the scraped standings. One AP report said 34; confirm against the official start list."
+    "starters: 34 competitive mushers (37 entries minus 3 Expedition Class). Our scraper started March 13, after rookie Jaye Foucher scratched at Rainy Pass on March 10, so she was added from news reports."
   ]
 }
