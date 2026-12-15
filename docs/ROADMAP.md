@@ -9,7 +9,7 @@ Status key: [ ] not started, [~] in progress, [x] done, [!] blocked.
 - **A mock draft on Zoom**
 - **The 2027 standings page only gets data on race day.** The scraper is built and tested against the 2026 pages. The admin "override a result" tool is the backup if iditarod.com changes its layout.
 
-**Status (2026-12-15):** Phases 1 and 2 done (67 tests green) on the `claude/epic-rubin-0kz8dm` branch; the live site still runs the old page. **Next:** merge to `main` and, at the same time, switch Settings > Pages > Source to "GitHub Actions" (see DECISIONS). Then check the site on a real phone, then Phase 3 (admin and saving).
+**Status (2026-12-15):** Phases 1 and 2 done (67 tests green) and live: `main` was fast-forwarded to the branch, the test-gated deploy succeeded, and the live site was checked in an emulated iPhone. Pages source was switched to "GitHub Actions" by Ryan; GitHub's built-in branch build also ran once on that push, so confirm on the next push that only "Test and deploy" runs. **Next:** a look on a real phone, then Phase 3 (admin and saving).
 
 ## Phase 1: Foundation and 2026 archive  [x] done 2026-12-15 (1 session)
 - [x] `package.json` (no dependencies), `npm test` on `node:test`, `npm start` static preview server, `npm run validate`
@@ -31,7 +31,7 @@ Result: 43 tests green; `npm run validate` passes with one expected warning (Chu
 
 Done when: the 2026 season looks right on an iPhone and a laptop.
 
-Result: 67 tests green. Checked in an emulated iPhone 13 and a 1280px laptop: every page, every link and button, no console errors, every control at least 44px tall. Pre-draft, pre-race and mid-race states checked with a throwaway 2027 season built from the real 36-musher list. **Still to do:** a look on a real iPhone, which needs the merge to `main` (see Status).
+Result: 67 tests green. Checked in an emulated iPhone 13 and a 1280px laptop: every page, every link and button, no console errors, every control at least 44px tall. Pre-draft, pre-race and mid-race states checked with a throwaway 2027 season built from the real 36-musher list. Merged and live 2026-12-15. **Still to do:** a look on a real iPhone.
 
 ## Phase 3: Admin and saving without uploads  [ ] (1 session)
 - [ ] Admin page: token setup (masked, stored only in that browser), "test connection"
