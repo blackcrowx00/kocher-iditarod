@@ -1,0 +1,61 @@
+name: Fetch musher list (one-time)
+
+# Temporary: saves the rendered iditarod.com musher list pages so the roster
+# can be built from the official spellings. Remove after use.
+on:
+  push:
+    branches: [claude/epic-rubin-0kz8dm]
+    paths: [.github/workflows/fetch-musher-list-once.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium --with-deps
+      - name: Fetch pages
+        run: |
+          mkdir -p tests/fixtures/raw
+          cat > /tmp/fetch.cjs <<'JS'
+          const { chromium } = require('playwright');
+          const fs = require('fs');
+          const pages = {
+            'mushers': 'https://iditarod.com/race/2027/mushers/',
+            'mushers-list': 'https://iditarod.com/race/2027/mushers/list/',
+            'musher-listing': 'https://iditarod.com/race/musher-listing/',
+          };
+          (async () => {
+            const browser = await chromium.launch();
+            const ctx = await browser.newContext({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36' });
+            for (const [name, url] of Object.entries(pages)) {
+              const page = await ctx.newPage();
+              try {
+                const res = await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
+                await page.waitForTimeout(3000);
+                fs.writeFileSync(`tests/fixtures/raw/${name}.html`, await page.content());
+                fs.writeFileSync(`tests/fixtures/raw/${name}.txt`, `${url}\nHTTP ${res && res.status()}\n\n` + await page.evaluate(() => document.body.innerText));
+                console.log(name, res && res.status());
+              } catch (e) { console.log(name, 'failed', e.message); }
+              await page.close();
+            }
+            await browser.close();
+          })();
+          JS
+          node /tmp/fetch.cjs
+      - name: Commit pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tests/fixtures/raw
+          git diff --staged --quiet || git commit -m "Save iditarod.com musher list pages"
+          git push
