@@ -26,7 +26,7 @@ jobs:
       - name: Fetch pages
         run: |
           mkdir -p tests/fixtures/raw
-          cat > /tmp/fetch.cjs <<'JS'
+          cat > fetch-once.cjs <<'JS'
           const { chromium } = require('playwright');
           const fs = require('fs');
           const pages = {
@@ -51,7 +51,7 @@ jobs:
             await browser.close();
           })();
           JS
-          node /tmp/fetch.cjs
+          node fetch-once.cjs
       - name: Commit pages
         run: |
           git config user.name "github-actions[bot]"
