@@ -1,0 +1,177 @@
+{
+  "source": "Built from the 2026 standings snapshots in git history",
+  "mushers": [
+    {
+      "id": "jessie-holmes",
+      "name": "Jessie Holmes",
+      "rookie": false
+    },
+    {
+      "id": "travis-beals",
+      "name": "Travis Beals",
+      "rookie": false
+    },
+    {
+      "id": "jeff-deeter",
+      "name": "Jeff Deeter",
+      "rookie": false
+    },
+    {
+      "id": "paige-drobny",
+      "name": "Paige Drobny",
+      "rookie": false
+    },
+    {
+      "id": "wade-marrs",
+      "name": "Wade Marrs",
+      "rookie": false
+    },
+    {
+      "id": "matt-hall",
+      "name": "Matt Hall",
+      "rookie": false
+    },
+    {
+      "id": "riley-dyche",
+      "name": "Riley Dyche",
+      "rookie": false
+    },
+    {
+      "id": "lauro-eklund",
+      "name": "Lauro Eklund",
+      "rookie": false
+    },
+    {
+      "id": "peter-kaiser",
+      "name": "Peter Kaiser",
+      "rookie": false
+    },
+    {
+      "id": "michelle-phillips",
+      "name": "Michelle Phillips",
+      "rookie": false
+    },
+    {
+      "id": "hanna-lyrek",
+      "name": "Hanna Lyrek",
+      "rookie": false
+    },
+    {
+      "id": "jessie-royer",
+      "name": "Jessie Royer",
+      "rookie": false
+    },
+    {
+      "id": "ryan-redington",
+      "name": "Ryan Redington",
+      "rookie": false
+    },
+    {
+      "id": "jesse-terry",
+      "name": "Jesse Terry",
+      "rookie": true
+    },
+    {
+      "id": "sam-martin",
+      "name": "Sam Martin",
+      "rookie": true
+    },
+    {
+      "id": "josi-thyr-shelley",
+      "name": "Josi (Thyr) Shelley",
+      "rookie": false
+    },
+    {
+      "id": "bailey-vitello",
+      "name": "Bailey Vitello",
+      "rookie": false
+    },
+    {
+      "id": "gabe-dunham",
+      "name": "Gabe Dunham",
+      "rookie": false
+    },
+    {
+      "id": "rohn-buser",
+      "name": "Rohn Buser",
+      "rookie": false
+    },
+    {
+      "id": "chad-stoddard",
+      "name": "Chad Stoddard",
+      "rookie": false
+    },
+    {
+      "id": "kevin-hansen",
+      "name": "Kevin Hansen",
+      "rookie": true
+    },
+    {
+      "id": "sadie-lindquist",
+      "name": "Sadie Lindquist",
+      "rookie": true
+    },
+    {
+      "id": "joseph-sabin",
+      "name": "Joseph Sabin",
+      "rookie": true
+    },
+    {
+      "id": "sam-paperman",
+      "name": "Sam Paperman",
+      "rookie": true
+    },
+    {
+      "id": "sydnie-bahl",
+      "name": "Sydnie Bahl",
+      "rookie": true
+    },
+    {
+      "id": "brenda-mackey",
+      "name": "Brenda Mackey",
+      "rookie": true
+    },
+    {
+      "id": "keaton-loebrich",
+      "name": "Keaton Loebrich",
+      "rookie": false
+    },
+    {
+      "id": "jason-mackey",
+      "name": "Jason Mackey",
+      "rookie": false
+    },
+    {
+      "id": "richie-beattie",
+      "name": "Richie Beattie",
+      "rookie": true
+    },
+    {
+      "id": "mille-porsild",
+      "name": "Mille Porsild",
+      "rookie": false
+    },
+    {
+      "id": "grayson-bruton",
+      "name": "Grayson Bruton",
+      "rookie": false
+    },
+    {
+      "id": "adam-lindenmuth",
+      "name": "Adam Lindenmuth",
+      "rookie": true
+    },
+    {
+      "id": "jody-potts-joseph",
+      "name": "Jody Potts-Joseph",
+      "rookie": true
+    },
+    {
+      "id": "kjell-rokke",
+      "name": "Kjell Røkke",
+      "rookie": true,
+      "class": "expedition",
+      "note": "Non-competitive Expedition Class; never in the standings. Drafted as a rookie (spelled \"Kjell Rukke\")."
+    }
+  ]
+}

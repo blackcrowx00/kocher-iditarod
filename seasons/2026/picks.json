@@ -1,0 +1,67 @@
+{
+  "locked": true,
+  "draftLog": null,
+  "corrections": [
+    "Sam Peperman -> Sam Paperman (Ryan, primary rookie). The old site used his backup because of this typo.",
+    "Jessie Terry -> Jesse Terry (Makayla, backup rookie).",
+    "Kjell Rukke -> Kjell Røkke (Chuck, backup rookie). He raced in the non-competitive Expedition Class."
+  ],
+  "picks": [
+    {
+      "player": "makayla",
+      "main": [
+        "michelle-phillips",
+        "ryan-redington",
+        "riley-dyche"
+      ],
+      "rookiePrimary": "sadie-lindquist",
+      "rookieBackup": "jesse-terry",
+      "finishGuess": {
+        "days": 10,
+        "hours": 2
+      }
+    },
+    {
+      "player": "ryan",
+      "main": [
+        "jessie-holmes",
+        "jeff-deeter",
+        "wade-marrs"
+      ],
+      "rookiePrimary": "sam-paperman",
+      "rookieBackup": "sam-martin",
+      "finishGuess": {
+        "days": 9,
+        "hours": 2
+      }
+    },
+    {
+      "player": "kit",
+      "main": [
+        "matt-hall",
+        "travis-beals",
+        "peter-kaiser"
+      ],
+      "rookiePrimary": "richie-beattie",
+      "rookieBackup": "brenda-mackey",
+      "finishGuess": {
+        "days": 9,
+        "hours": 8
+      }
+    },
+    {
+      "player": "chuck",
+      "main": [
+        "paige-drobny",
+        "mille-porsild",
+        "bailey-vitello"
+      ],
+      "rookiePrimary": "joseph-sabin",
+      "rookieBackup": "kjell-rokke",
+      "finishGuess": {
+        "days": 9,
+        "hours": 6
+      }
+    }
+  ]
+}

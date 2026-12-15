@@ -16,14 +16,16 @@ Family Iditarod draft and scoreboard for 4 family members in different cities. T
 - `lib/`                 pure logic: scoring, matching, draft order, validation (no DOM, no fetch)
 - `seasons/<year>/`      `config.json`, `roster.json`, `draft.json`, `picks.json`, `standings.json`, `final.json`
 - `seasons/index.json`   list of seasons and which one is current
-- `scraper/`             scrape, validate, saved HTML fixtures
+- `scripts/`             Node-only tools: local preview server, season loader, CI season check
+- `scraper/`             scrape, validate, saved HTML fixtures (Phase 4; the old `scrape-standings.cjs` runs until then)
 - `tests/`               unit tests and scraper fixture tests
 - `docs/`                rules, decisions, roadmap, plan
 
 ## Commands (keep these working)
 - `npm ci`
 - `npm test`
-- `npm start`   (local static server for previewing the site)
+- `npm start`   (local static server for previewing the site; `PORT`, default 3000)
+- `npm run validate`   (every season's picks are on its roster; CI runs this before deploying)
 
 ## Hard rules
 1. **Zero code changes per season.** The year, race dates, players, colors, scoring values, and penalties all come from `seasons/<year>/config.json`. A test fails if a year is hard-coded outside `seasons/`.

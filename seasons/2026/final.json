@@ -1,0 +1,206 @@
+{
+  "frozenAt": "2026-03-31T21:45:20.531Z",
+  "source": "https://iditarod.com/race/2026/standings/",
+  "winnerElapsedSeconds": 804771,
+  "winnerElapsedNote": "Jessie Holmes, 9d 7h 32m 51s (official result, reported by Iditarod and news coverage)",
+  "standings": [
+    {
+      "id": "jessie-holmes",
+      "pos": 1,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "travis-beals",
+      "pos": 2,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "jeff-deeter",
+      "pos": 3,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "paige-drobny",
+      "pos": 4,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "wade-marrs",
+      "pos": 5,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "matt-hall",
+      "pos": 6,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "riley-dyche",
+      "pos": 7,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "lauro-eklund",
+      "pos": 8,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "peter-kaiser",
+      "pos": 9,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "michelle-phillips",
+      "pos": 10,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "hanna-lyrek",
+      "pos": 11,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "jessie-royer",
+      "pos": 12,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "ryan-redington",
+      "pos": 13,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "jesse-terry",
+      "pos": 14,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "sam-martin",
+      "pos": 15,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "josi-thyr-shelley",
+      "pos": 16,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "bailey-vitello",
+      "pos": 17,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "gabe-dunham",
+      "pos": 18,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "rohn-buser",
+      "pos": 19,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "chad-stoddard",
+      "pos": 20,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "kevin-hansen",
+      "pos": 21,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "sadie-lindquist",
+      "pos": 22,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "joseph-sabin",
+      "pos": 23,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "sam-paperman",
+      "pos": 24,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "sydnie-bahl",
+      "pos": 25,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "brenda-mackey",
+      "pos": 26,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "keaton-loebrich",
+      "pos": 27,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "jason-mackey",
+      "pos": 28,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "richie-beattie",
+      "pos": 29,
+      "status": "Finished",
+      "checkpoint": "Nome"
+    },
+    {
+      "id": "mille-porsild",
+      "pos": null,
+      "status": "Scratched",
+      "checkpoint": "Elim"
+    },
+    {
+      "id": "grayson-bruton",
+      "pos": null,
+      "status": "Scratched",
+      "checkpoint": "Unalakleet"
+    },
+    {
+      "id": "adam-lindenmuth",
+      "pos": null,
+      "status": "Scratched",
+      "checkpoint": "Koyuk"
+    },
+    {
+      "id": "jody-potts-joseph",
+      "pos": null,
+      "status": "Scratched",
+      "checkpoint": "Kaltag"
+    }
+  ]
+}

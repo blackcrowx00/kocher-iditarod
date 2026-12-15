@@ -9,17 +9,19 @@ Status key: [ ] not started, [~] in progress, [x] done, [!] blocked.
 - **A mock draft on Zoom**
 - **The 2027 standings page only gets data on race day.** The scraper is built and tested against the 2026 pages. The admin "override a result" tool is the backup if iditarod.com changes its layout.
 
-**Status (2026-12-15):** review done, rules mostly decided, project docs set up. **Next:** Phase 1.
+**Status (2026-12-15):** Phase 1 done (43 tests green). The live site is unchanged; this work is on the `claude/epic-rubin-0kz8dm` branch. **Next:** Phase 2 (new site UI). Merge to `main` with Phase 2, and switch Settings > Pages > Source to "GitHub Actions" at the same time (see DECISIONS).
 
-## Phase 1: Foundation and 2026 archive  [ ] (1 session)
-- [ ] `package.json`, `npm test` on `node:test`, `npm start` static preview server
-- [ ] `seasons/` structure; `seasons/2026/` built from `picks.js` and the final `standings.json`, with picks tied to roster entries and the two misspellings fixed
-- [ ] `lib/scoring.js`: all four brackets, scratch penalty, backup rookie, ties; a test for every rule in RULES.md
-- [ ] 2026 results match DECISIONS.md (Makayla wins Rookie; Ryan wins Total Score and Best Musher)
-- [ ] CI workflow: tests, plus "every pick is in the roster"; deploy only after CI passes
-- [ ] Test that fails if a year is hard-coded outside `seasons/`
+## Phase 1: Foundation and 2026 archive  [x] done 2026-12-15 (1 session)
+- [x] `package.json` (no dependencies), `npm test` on `node:test`, `npm start` static preview server, `npm run validate`
+- [x] `seasons/` structure; `seasons/2026/` built from `picks.js`, the final `standings.json` and git history, with picks tied to roster entries and three misspellings fixed (Paperman, Jesse Terry, Kjell Røkke)
+- [x] `lib/scoring.js`: all four brackets, scratch penalty, backup rookie, ties; a test for every scoring rule in RULES.md (draft-order rules get their tests in Phase 5)
+- [x] 2026 results match DECISIONS.md (Ryan wins Total Score and Best Musher; Makayla wins Rookie; Kit wins Finish Time)
+- [x] CI workflow: tests, plus "every pick is in the roster"; deploy only from `main` after both pass
+- [x] Test that fails if a year is hard-coded outside `seasons/` (old-site files exempt until Phases 2 and 4 replace them)
 
 Done when: `npm test` is green and the 2026 archive shows the corrected results.
+
+Result: 43 tests green; `npm run validate` passes with one expected warning (Chuck's 2026 backup rookie raced in the Expedition Class). The legacy scraper was renamed `scrape-standings.cjs` so it still runs with `"type": "module"`.
 
 ## Phase 2: New site UI  [ ] (1 session)
 - [ ] Leaderboard home showing all four brackets at once; bracket detail pages; standings table

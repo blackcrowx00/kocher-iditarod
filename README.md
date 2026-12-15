@@ -13,7 +13,7 @@ Every file must be in exactly the right location in the repo or things will brea
 ```
 kocher-iditarod/                        ← repo root
 ├── index.html                          ← the website (single file, entire app)
-├── scrape-standings.js                 ← Node.js script that scrapes iditarod.com
+├── scrape-standings.cjs                 ← Node.js script that scrapes iditarod.com
 ├── standings.json                      ← race data (auto-updated by scraper)
 ├── README.md                           ← this file
 └── .github/                            ← hidden folder — GitHub Actions lives here
@@ -35,7 +35,7 @@ kocher-iditarod/                        ← repo root
 2. Click **Add file → Upload files**
 3. Drag and drop these 4 files:
    - `index.html`
-   - `scrape-standings.js`
+   - `scrape-standings.cjs`
    - `standings.json`
    - `README.md`
 4. Scroll down and click **Commit changes**
@@ -127,7 +127,7 @@ Each family member's **total score = sum of points from their 3 mushers**. Highe
 
 1. GitHub Actions runs `scrape-standings.yml` **every 3 hours during March**
 2. It installs Node.js and Playwright (a headless Chrome browser)
-3. `scrape-standings.js` launches Chrome, loads `iditarod.com/race/2026/standings/`, waits for the page to fully render, and extracts the standings table
+3. `scrape-standings.cjs` launches Chrome, loads `iditarod.com/race/2026/standings/`, waits for the page to fully render, and extracts the standings table
 4. The data is saved to `standings.json` and committed back to the repo automatically
 5. The website (`index.html`) fetches `standings.json` every time someone loads the page
 
@@ -159,7 +159,7 @@ const DEFAULT_CONFIG = {
 Also update the year in two places in `index.html`:
 - Find `2026 SEASON` and change to `2027 SEASON`
 
-And in `scrape-standings.js`:
+And in `scrape-standings.cjs`:
 - Find `iditarod.com/race/2026/standings/` and change `2026` to `2027`
 
 Then push the changes to GitHub — the site redeploys automatically in about 1 minute.
@@ -176,7 +176,7 @@ Then push the changes to GitHub — the site redeploys automatically in about 1 
 **Scraper says "No standings extracted"**
 - iditarod.com may have changed their page structure
 - Check the "Page text preview" in the scraper logs — if it shows real musher names, the selectors need updating
-- Open an issue or update the selectors in `scrape-standings.js`
+- Open an issue or update the selectors in `scrape-standings.cjs`
 
 **Workflow doesn't appear in Actions tab**
 - Confirm `.github/workflows/scrape-standings.yml` exists in your repo (check the file tree)
@@ -205,7 +205,7 @@ Each year before the race starts:
 
 - [ ] Update musher picks in `index.html` → `DEFAULT_CONFIG`
 - [ ] Update year from `2026` to new year in `index.html` (2 places)
-- [ ] Update year in `scrape-standings.js` (1 place)
+- [ ] Update year in `scrape-standings.cjs` (1 place)
 - [ ] Push changes to GitHub
 - [ ] Run scraper manually from Actions tab to confirm it works with the new year's URL
 - [ ] Share the link with the family!

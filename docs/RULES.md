@@ -40,4 +40,6 @@ Family rules for the Kocher Iditarod draft. Values in **bold** are config defaul
 3. Finish-time guesses: must they differ? What breaks a tie?
 4. Tie-breakers for brackets 1-3 (e.g. Total Score ties broken by Best Musher).
 5. Pick timer: yes or no, and how long?
-6. Exact definition of the winner's elapsed time (Iditarod's official run time from the Willow restart is the likely source).
+6. Exact definition of the winner's elapsed time (Iditarod's official run time from the Willow restart is the likely source). 2026 used Iditarod's official 9d 7h 32m 51s.
+7. A drafted musher who withdraws **before** the start: treated as scratched (starters + 10), or does the player get a replacement pick?
+8. Can Expedition Class (non-competitive) mushers be drafted at all? The draft room will hide them unless you say otherwise.

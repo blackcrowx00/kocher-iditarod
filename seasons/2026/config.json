@@ -1,0 +1,41 @@
+{
+  "year": 2026,
+  "title": "Iditarod 2026",
+  "status": "final",
+  "players": [
+    {
+      "id": "makayla",
+      "name": "Makayla",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "ryan",
+      "name": "Ryan",
+      "color": "#3ecf8e"
+    },
+    {
+      "id": "kit",
+      "name": "Kit",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "chuck",
+      "name": "Chuck",
+      "color": "#f59e0b"
+    }
+  ],
+  "draft": {
+    "mainPicks": 3,
+    "rookiePicks": 2,
+    "exclusive": true,
+    "snake": true
+  },
+  "scoring": {
+    "starters": 33,
+    "scratchPenaltyOverStarters": 10,
+    "tiesShareRank": true
+  },
+  "notes": [
+    "starters: 33 competitive mushers appear in the scraped standings. One AP report said 34; confirm against the official start list."
+  ]
+}

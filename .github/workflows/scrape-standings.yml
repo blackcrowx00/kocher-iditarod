@@ -23,12 +23,11 @@ jobs:
 
       - name: Install Playwright
         run: |
-          npm init -y
-          npm install playwright
+          npm install --no-save playwright
           npx playwright install chromium --with-deps
 
       - name: Scrape standings
-        run: node scrape-standings.js
+        run: node scrape-standings.cjs
 
       - name: Commit standings data
         run: |

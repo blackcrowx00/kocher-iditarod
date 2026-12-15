@@ -1,9 +1,17 @@
-name: Deploy to GitHub Pages
+name: Test and deploy
 
+# Tests and season checks run on every push and pull request.
+# The site deploys only from main, and only after they pass.
+# Requires Settings > Pages > Source = "GitHub Actions".
+# Commits made by the scraper's bot token don't trigger `push`, so a finished
+# scrape triggers this workflow through `workflow_run` instead.
 on:
   push:
-    branches: ["main"]
+  pull_request:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Scrape Iditarod Standings"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -11,11 +19,26 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - name: Unit tests
+        run: npm test
+      - name: Every pick is on the roster
+        run: npm run validate
+
   deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
