@@ -1,0 +1,44 @@
+# CLAUDE.md
+
+Family Iditarod draft and scoreboard for 4 family members in different cities. The draft is run live over Zoom from the site's admin page; the site then scores everyone from live race standings. Reused every year with no code changes. Private family project; the site is public on GitHub Pages.
+
+**Before any task: read `docs/RULES.md`, `docs/DECISIONS.md`, and `docs/ROADMAP.md`.** `docs/REBUILD_PLAN.md` has the original review and the reasons behind the rebuild.
+
+## Stack
+- Static site on GitHub Pages. GitHub Actions does the scraping and deploys. No server and no database: JSON files in the repo are the data.
+- Client: vanilla JS with ES modules, SVG for graphics. No frameworks and no build step (files must stay editable as they are).
+- Admin saves go through the GitHub REST API with a fine-grained token held only in the admin's browser.
+- Scraper: Node.js LTS + Playwright, run only inside GitHub Actions.
+- Tests: `node:test`. Any new dependency needs a DECISIONS entry first.
+
+## Layout (target)
+- `index.html`, `app/`   UI modules (leaderboard, brackets, standings, trail, history, admin, draft room)
+- `lib/`                 pure logic: scoring, matching, draft order, validation (no DOM, no fetch)
+- `seasons/<year>/`      `config.json`, `roster.json`, `draft.json`, `picks.json`, `standings.json`, `final.json`
+- `seasons/index.json`   list of seasons and which one is current
+- `scraper/`             scrape, validate, saved HTML fixtures
+- `tests/`               unit tests and scraper fixture tests
+- `docs/`                rules, decisions, roadmap, plan
+
+## Commands (keep these working)
+- `npm ci`
+- `npm test`
+- `npm start`   (local static server for previewing the site)
+
+## Hard rules
+1. **Zero code changes per season.** The year, race dates, players, colors, scoring values, and penalties all come from `seasons/<year>/config.json`. A test fails if a year is hard-coded outside `seasons/`.
+2. **No manual uploads.** Anything an organizer needs to do (new season, draft, fix a pick, override a result, freeze a season) is done from the admin pages.
+3. **Scoring is pure and tested.** `lib/` has no DOM, fetch, `Date.now`, or randomness passed in implicitly. Every rule in `docs/RULES.md` has a test. Rules marked (assumed) sit behind a config flag, and their test names say "(assumed)".
+4. **Picks point to roster entries, not typed names.** CI fails if any pick is not in that season's roster.
+5. **The scraper never makes data worse.** It validates every scrape, keeps the last good file if a scrape looks wrong, saves the raw HTML for debugging, marks vanished mushers as Scratched, runs only between the race dates, and commits only when musher data changed.
+6. **No Iditarod Insider data or credentials.** Score only from the public standings. Linking out to Insider is fine.
+7. **Secrets stay out of the repo.** The GitHub token lives only in the admin's browser storage. Render scraped text with `textContent`, never `innerHTML`.
+8. **Phone-first** (tap targets of at least 44px, no hover-only controls). The Draft Room is also designed to read well over a Zoom screen share: large type, high contrast.
+9. Do not change rules in `docs/RULES.md` or config defaults without asking. Put anything unclear in "Open items" there instead of guessing.
+10. Stay inside the current roadmap phase. If it is finished or blocked, stop and ask.
+11. Never delete, skip, or weaken a test to get to green.
+
+## End of every session
+- Update `docs/ROADMAP.md` (check off done items, note what's next).
+- Add new decisions to `docs/DECISIONS.md` with the date and the reason.
+- Commit with a clear message.
