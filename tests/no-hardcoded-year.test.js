@@ -7,7 +7,7 @@ import path from 'node:path';
 import { ROOT } from '../scripts/load-seasons.js';
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'seasons', 'docs', 'tests']);
-const LEGACY = new Set(['index.html', 'picks.js', 'standings.json', 'scrape-standings.cjs', 'README.md']); // replaced in Phases 2 and 4
+const LEGACY = new Set(['standings.json', 'scrape-standings.cjs', 'README.md']); // old scraper and its output, replaced in Phase 4
 const CODE = /\.(js|cjs|mjs|html|css|json|yml|yaml)$/;
 const YEAR = /\b(19|20)\d\d\b/;
 
@@ -28,7 +28,8 @@ test('no year is hard-coded outside seasons/', () => {
     const rel = path.relative(ROOT, file);
     if (LEGACY.has(rel) || rel === 'package-lock.json' || !CODE.test(rel)) continue;
     fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
-      if (YEAR.test(line)) offenders.push(`${rel}:${i + 1}: ${line.trim()}`);
+      // The SVG namespace address contains "2000" but isn't a season year.
+      if (YEAR.test(line.replaceAll('http://www.w3.org/2000/svg', ''))) offenders.push(`${rel}:${i + 1}: ${line.trim()}`);
     });
   }
   assert.deepEqual(offenders, []);

@@ -12,7 +12,8 @@ Family Iditarod draft and scoreboard for 4 family members in different cities. T
 - Tests: `node:test`. Any new dependency needs a DECISIONS entry first.
 
 ## Layout (target)
-- `index.html`, `app/`   UI modules (leaderboard, brackets, standings, trail, history, admin, draft room)
+- `index.html`, `app/`   site shell and UI modules: `main.js` (router), `views/` (leaderboard, bracket, standings, champions), `styles.css`, `fonts/`, `icons/`; later admin, draft room, trail, history
+- `manifest.webmanifest` Add to Home Screen
 - `lib/`                 pure logic: scoring, matching, draft order, validation (no DOM, no fetch)
 - `seasons/<year>/`      `config.json`, `roster.json`, `draft.json`, `picks.json`, `standings.json`, `final.json`
 - `seasons/index.json`   list of seasons and which one is current

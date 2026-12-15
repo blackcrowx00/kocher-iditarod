@@ -39,6 +39,14 @@ test('a musher who withdrew before the start is not a starter', () => {
   assert.equal(starterCount(s), 15);
 });
 
+test('an Expedition Class pick is flagged and scores like a scratch', () => {
+  const s = fixtureSeason();
+  s.roster.mushers.push({ id: 'exp', name: 'EXP', rookie: true, class: 'expedition' });
+  const r = musherResult(s, 'exp');
+  assert.equal(r.expedition, true);
+  assert.equal(r.score, scratchPenalty(s));
+});
+
 test('Expedition Class mushers do not count as starters', () => {
   const s = fixtureSeason();
   s.roster.mushers.push({ id: 'exp', name: 'EXP', rookie: true, class: 'expedition' });
@@ -157,6 +165,8 @@ test('Finish Time: closest guess to the winner\'s time wins, over or under', () 
   assert.equal(row(rows, 'p1').diffSeconds, 20 * HOUR); // guessed 9d 0h: under by 20h
   assert.equal(row(rows, 'p2').diffSeconds, 4 * HOUR); // guessed 10d 0h: over by 4h
   assert.equal(rows[0].player, 'p2');
+  assert.equal(row(rows, 'p1').over, false);
+  assert.equal(row(rows, 'p2').over, true);
 });
 
 test('Finish Time: no ranking until the winner\'s time is known', () => {

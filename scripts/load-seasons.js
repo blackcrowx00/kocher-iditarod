@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assembleSeason } from '../lib/season.js';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SEASONS = path.join(ROOT, 'seasons');
@@ -16,20 +17,16 @@ export function seasonIndex() {
   return readJson(path.join(SEASONS, 'index.json'));
 }
 
-// final.json wins over standings.json once a season is frozen.
 export function loadSeason(year) {
   const dir = path.join(SEASONS, String(year));
-  const final = readJson(path.join(dir, 'final.json'), { optional: true });
-  const live = final ? null : readJson(path.join(dir, 'standings.json'), { optional: true });
-  const source = final ?? live;
-  return {
+  const read = (name) => readJson(path.join(dir, name), { optional: true });
+  return assembleSeason({
     config: readJson(path.join(dir, 'config.json')),
     roster: readJson(path.join(dir, 'roster.json')),
-    picks: readJson(path.join(dir, 'picks.json'), { optional: true }),
-    standings: source?.standings ?? null,
-    winnerElapsedSeconds: source?.winnerElapsedSeconds ?? null,
-    frozen: !!final,
-  };
+    picks: read('picks.json'),
+    final: read('final.json'),
+    live: read('standings.json'),
+  });
 }
 
 export function loadAllSeasons() {

@@ -9,7 +9,7 @@ Status key: [ ] not started, [~] in progress, [x] done, [!] blocked.
 - **A mock draft on Zoom**
 - **The 2027 standings page only gets data on race day.** The scraper is built and tested against the 2026 pages. The admin "override a result" tool is the backup if iditarod.com changes its layout.
 
-**Status (2026-12-15):** Phase 1 done (43 tests green). The live site is unchanged; this work is on the `claude/epic-rubin-0kz8dm` branch. Rules for pre-start withdrawals (replacement pick) and Expedition Class (not draftable) added. The official 2027 entrant list (36 mushers) was fetched once and saved as test data. **Next:** Phase 2 (new site UI). Merge to `main` with Phase 2, and switch Settings > Pages > Source to "GitHub Actions" at the same time (see DECISIONS).
+**Status (2026-12-15):** Phases 1 and 2 done (67 tests green) on the `claude/epic-rubin-0kz8dm` branch; the live site still runs the old page. **Next:** merge to `main` and, at the same time, switch Settings > Pages > Source to "GitHub Actions" (see DECISIONS). Then check the site on a real phone, then Phase 3 (admin and saving).
 
 ## Phase 1: Foundation and 2026 archive  [x] done 2026-12-15 (1 session)
 - [x] `package.json` (no dependencies), `npm test` on `node:test`, `npm start` static preview server, `npm run validate`
@@ -23,13 +23,15 @@ Done when: `npm test` is green and the 2026 archive shows the corrected results.
 
 Result: 43 tests green; `npm run validate` passes with one expected warning (Chuck's 2026 backup rookie raced in the Expedition Class). The legacy scraper was renamed `scrape-standings.cjs` so it still runs with `"type": "module"`.
 
-## Phase 2: New site UI  [ ] (1 session)
-- [ ] Leaderboard home showing all four brackets at once; bracket detail pages; standings table
-- [ ] Season picker (2026 archive works); Hall of Champions page (2026 only for now)
-- [ ] Phone-first layout; keep the aurora look; no external fonts needed to render
-- [ ] Add to Home Screen support
+## Phase 2: New site UI  [x] done 2026-12-15 (1 session)
+- [x] Leaderboard home showing all four brackets at once; bracket detail pages; standings table with filters (everyone, our picks, rookies)
+- [x] Season picker (2026 archive works); Hall of Champions page with title counts (2026 only for now)
+- [x] Phone-first layout; aurora look kept; Teko heading font self-hosted, nothing loaded from other servers (tested)
+- [x] Add to Home Screen support (manifest and icons)
 
 Done when: the 2026 season looks right on an iPhone and a laptop.
+
+Result: 67 tests green. Checked in an emulated iPhone 13 and a 1280px laptop: every page, every link and button, no console errors, every control at least 44px tall. Pre-draft, pre-race and mid-race states checked with a throwaway 2027 season built from the real 36-musher list. **Still to do:** a look on a real iPhone, which needs the merge to `main` (see Status).
 
 ## Phase 3: Admin and saving without uploads  [ ] (1 session)
 - [ ] Admin page: token setup (masked, stored only in that browser), "test connection"
