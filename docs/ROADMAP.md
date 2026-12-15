@@ -9,7 +9,7 @@ Status key: [ ] not started, [~] in progress, [x] done, [!] blocked.
 - **A mock draft on Zoom**
 - **The 2027 standings page only gets data on race day.** The scraper is built and tested against the 2026 pages. The admin "override a result" tool is the backup if iditarod.com changes its layout.
 
-**Status (2026-12-15):** Phase 1 done (43 tests green). The live site is unchanged; this work is on the `claude/epic-rubin-0kz8dm` branch. **Next:** Phase 2 (new site UI). Merge to `main` with Phase 2, and switch Settings > Pages > Source to "GitHub Actions" at the same time (see DECISIONS).
+**Status (2026-12-15):** Phase 1 done (43 tests green). The live site is unchanged; this work is on the `claude/epic-rubin-0kz8dm` branch. Rules for pre-start withdrawals (replacement pick) and Expedition Class (not draftable) added. The official 2027 entrant list (36 mushers) was fetched once and saved as test data. **Next:** Phase 2 (new site UI). Merge to `main` with Phase 2, and switch Settings > Pages > Source to "GitHub Actions" at the same time (see DECISIONS).
 
 ## Phase 1: Foundation and 2026 archive  [x] done 2026-12-15 (1 session)
 - [x] `package.json` (no dependencies), `npm test` on `node:test`, `npm start` static preview server, `npm run validate`
@@ -43,7 +43,7 @@ Done when: a test season is created, edited and frozen from the browser with no 
 - [ ] Parse by column header; capture bib, status, checkpoint, finish time where shown
 - [ ] Validation: reject duplicate positions, junk names, sudden count drops; keep last good data; save raw HTML
 - [ ] Vanished starters become Scratched; the winner's time fills the Finish Time bracket
-- [ ] Roster scrape from the 2027 musher list; scheduled only between race dates in config; commits only on real changes
+- [ ] Roster scrape from the musher list (`/race/<year>/mushers/list/`; confirmed reachable from Actions on 2026-12-15, with saved pages in `tests/fixtures/iditarod/`); re-run until draft night; standings scrape scheduled only between race dates in config; commits only on real changes
 - [ ] Check that the scheduled workflow is enabled before race week
 
 Done when: replaying every 2026 snapshot gives sane standings, and the 2027 roster scrapes.
