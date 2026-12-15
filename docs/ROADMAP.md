@@ -9,7 +9,7 @@ Status key: [ ] not started, [~] in progress, [x] done, [!] blocked.
 - **A mock draft on Zoom**
 - **The 2027 standings page only gets data on race day.** The scraper is built and tested against the 2026 pages. The admin "override a result" tool is the backup if iditarod.com changes its layout.
 
-**Status (2026-12-15):** Phases 1-3 are done and live (102 tests green). Phase 3 was fast-forwarded to `main`; "Test and deploy" passed and handed off to the Pages deploy (shown by GitHub as "pages build and deployment", event "dynamic", which is how the GitHub Actions source looks). The live Organizer tools page loads on an emulated iPhone and fills in the owner and repository by itself. **Next:** Ryan makes a real token and tries the Organizer tools on a phone, then Phase 4 (scraper rebuild).
+**Status (2026-12-15):** Phases 1-3 are done and live (102 tests green). Ryan made a fine-grained token and saved his first change from a phone ("Admin (2026): Players and colors", Chuck's color), so saving through GitHub is confirmed for real. Pages was still on "Deploy from a branch" until then; Ryan switched it to "GitHub Actions", and a fresh "Test and deploy" run published with no built-in branch build alongside it. **Next:** Phase 4 (scraper rebuild).
 
 ## Phase 1: Foundation and 2026 archive  [x] done 2026-12-15 (1 session)
 - [x] `package.json` (no dependencies), `npm test` on `node:test`, `npm start` static preview server, `npm run validate`
@@ -52,6 +52,7 @@ Notes for later phases:
 - [ ] Vanished starters become Scratched; the winner's time fills the Finish Time bracket
 - [ ] Roster scrape from the musher list (`/race/<year>/mushers/list/`; confirmed reachable from Actions on 2026-12-15, with saved pages in `tests/fixtures/iditarod/`); re-run until draft night; standings scrape scheduled only between race dates in config; commits only on real changes
 - [ ] Check that the scheduled workflow is enabled before race week
+- [ ] Move the workflows' actions off Node 20 (GitHub warns it's deprecated) to their current major versions
 
 Done when: replaying every 2026 snapshot gives sane standings, and the 2027 roster scrapes.
 
