@@ -24,6 +24,8 @@ Nothing changes in the code from year to year. A new season is a new folder, cre
 
 ## Organizer tools
 
+**Draft night** runs in the Draft Room (the Draft tab). The organizer opens it on a laptop that's connected in Organizer tools, shares the screen on Zoom, and taps Full screen. The page draws the order, shows who's on the clock, and saves each pick the moment it's confirmed, so a reload picks up where it stopped. Everyone else can open the Draft tab on their phone to follow along. After a practice draft, "Start the draft over" clears it.
+
 Everything an organizer does happens on that page: start a season, add the mushers, edit players and colors, fix a pick, lock the draft, fix a result, run the scraper, and freeze the season. Each change is saved as a commit to this repository, and the public site updates about a minute later.
 
 It needs a GitHub fine-grained token, made once per organizer device by someone who can push to this repository:

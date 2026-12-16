@@ -57,13 +57,15 @@ Notes for later phases:
 
 Done when: replaying every 2026 snapshot gives sane standings (done: 41 accepted, 8 malformed snapshots refused, final scratches match), and the 2027 roster scrapes. **Still to do after merging:** create the 2027 season in Organizer tools, set race dates, and run the scraper once to fill the roster.
 
-## Phase 5: Draft Room  [ ] (1-2 sessions)
-- [ ] Order draw with on-screen reveal; rolls saved in the draft log
-- [ ] Snake board: on the clock, round, order, available mushers (search, bib, rookie, past finishes), exclusive picks
-- [ ] Each pick saves immediately; resume after a crash; undo last pick
-- [ ] Finish-time guesses; lock the draft and write `picks.json`
-- [ ] Large-type layout for Zoom screen share
-- [ ] Mock draft with the family
+## Phase 5: Draft Room  [ ] (1 session, built 2026-12-16; waiting on the mock draft)
+- [x] Order draw with on-screen reveal: each player rolls 1–100 (the browser's crypto random source), highest picks first, ties roll again; every roll is saved in `picks.json` → `draftLog.draws`
+- [x] Snake board (`#/draft`, or the new Draft tab): on the clock, round, up next, the board, and the available mushers with search, bib, rookie tag and past finishes from our archive; exclusive picks; Expedition and withdrawn mushers left out; rookie rounds list rookies only
+- [x] Each pick is its own commit the moment it's confirmed; a reload resumes; undo last pick (kept in the log as undone); a stale screen can't pick for the wrong player
+- [x] Finish-time guesses after the last round; lock the draft (picks go on the leaderboard)
+- [x] Large-type layout and a Full screen button for the Zoom screen share; a read-only board for everyone else that refreshes itself (about a minute behind)
+- [x] Drafts entered by hand (2026) show as a board with no draft controls
+- [x] "Start the draft over" in the Draft Room clears a mock draft (unlock it in Organizer tools first if it was locked)
+- [ ] Mock draft with the family over Zoom, then start the draft over
 
 Done when: a full mock draft runs over Zoom and the locked picks show on the site.
 

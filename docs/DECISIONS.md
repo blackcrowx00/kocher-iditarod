@@ -50,3 +50,13 @@ Newest at the bottom. Each entry: date, decision, reason.
 - **2026 archive: two scratch checkpoints corrected** from the official final page: Adam Lindenmuth scratched at White Mountain (was Koyuk), Jody Potts-Joseph at Unalakleet (was Kaltag). No scores change.
 - **The old scraper and root `standings.json` are removed.**
 
+## Phase 5 (2026-12-16)
+- **The draft is run from one organizer's screen, shared over Zoom.** Everyone else can open the Draft tab to follow along read-only; it refreshes every 20 seconds but follows the public site, which is about a minute behind. Reason: no server, so only the organizer's browser can write.
+- **Each pick is its own commit**, made the moment it's confirmed. Before saving, the page re-reads GitHub; if the board moved on (a pick from another device), it refuses instead of giving the musher to the wrong player. Reason: a crash or reload never loses a pick, and two organizers can't collide.
+- **Rolls come from `crypto.getRandomValues`** in the organizer's browser (1–100, no modulo bias) and are passed into the pure draw in `lib/draft.js`. Every draw is kept in `draftLog.draws`, including tie re-rolls. The order can be drawn again only before the first pick, and both draws stay in the log.
+- **Draft structure follows the assumed rules in RULES.md:** one draw for the whole draft; the main rounds, then the primary and backup rookie rounds, snaking through all of them; rookies may be taken in main rounds. Tie re-rolls sit behind `draft.rerollTies` (default on). These stay (assumed) until Open items 1 and 2 are answered.
+- **Undo keeps the pick in `draftLog.undone`.** Reason: the record of draft night shouldn't silently lose anything.
+- **No pick timer.** Open item 5 is undecided.
+- **Scouting shows past finishes from our own archive only** (2026 so far), matched by Iditarod's musher number. Reason: no extra scraping; it grows every year.
+- **`app/admin/session.js` holds the GitHub connection and the validated save**, shared by Organizer tools and the Draft Room.
+- **"Start the draft over" clears `picks.json` back to empty** and notes the reset in `resets`. Only while unlocked. Reason: the mock draft has to be wiped without a manual upload; git history keeps the old picks.

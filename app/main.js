@@ -2,6 +2,7 @@
 //   #/<year>             leaderboard
 //   #/<year>/<bracket>   total | best | rookie | time
 //   #/<year>/standings   race standings
+//   #/<year>/draft       Draft Room (#/draft for the current season)
 //   #/champions          Hall of Champions
 //   #/admin              Organizer tools (saves through GitHub)
 import { h, append } from './dom.js';
@@ -13,12 +14,14 @@ import { renderBracket } from './views/bracket.js';
 import { renderStandings } from './views/standings.js';
 import { renderChampions } from './views/champions.js';
 import { renderAdmin } from './views/admin.js';
+import { renderDraft } from './views/draft.js';
 
 const REFRESH_MS = 5 * 60 * 1000;
 const app = document.getElementById('app');
 const seasonCache = new Map(); // year -> { promise, loadedAt }
 let index = null;
 let refreshTimer = null;
+let cleanup = null; // a view's own timers and listeners, stopped when the page changes
 
 export function getSeason(year, { fresh = false } = {}) {
   const hit = seasonCache.get(year);
@@ -33,6 +36,7 @@ function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (parts[0] === 'champions') return { view: 'champions', year: index.current };
   if (parts[0] === 'admin') return { view: 'admin', year: index.current };
+  if (parts[0] === 'draft') return { view: 'draft', year: index.current };
   const year = index.seasons.includes(Number(parts[0])) ? Number(parts[0]) : index.current;
   const view = parts[1] ?? 'home';
   return { year, view };
@@ -43,6 +47,7 @@ function nav(route) {
     { href: `#/${route.year}`, label: 'Leaderboard', active: route.view === 'home' },
     ...BRACKETS.map((b) => ({ href: `#/${route.year}/${b.route}`, label: b.title, active: route.view === b.route })),
     { href: `#/${route.year}/standings`, label: 'Standings', active: route.view === 'standings' },
+    { href: `#/${route.year}/draft`, label: 'Draft', active: route.view === 'draft' },
     { href: '#/champions', label: 'Champions', active: route.view === 'champions' },
   ];
   return h('nav', { class: 'tabs', 'aria-label': 'Sections' },
@@ -73,6 +78,8 @@ function message(title, text) {
 
 async function render() {
   clearTimeout(refreshTimer);
+  cleanup?.();
+  cleanup = null;
   const route = parseRoute();
   const main = h('main', { id: 'main', 'aria-busy': 'true' }, h('p', { class: 'loading' }, 'Loading…'));
   const footer = h('footer', { class: 'site-footer' },
@@ -89,6 +96,10 @@ async function render() {
       // cached copy so the scoreboard picks them up once they're there.
       content = renderAdmin({ onSaved: (year) => seasonCache.delete(year) });
       title = 'Organizer tools';
+    } else if (route.view === 'draft') {
+      content = renderDraft({ year: route.year, index, getSeason });
+      cleanup = content.cleanup;
+      title = `Draft Room · ${route.year}`;
     } else if (route.view === 'champions') {
       content = await renderChampions(index, getSeason);
       title = 'Hall of Champions';

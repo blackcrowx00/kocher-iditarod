@@ -4,15 +4,14 @@
 // GitHub, changes it with the pure edits in lib/admin.js, checks the result
 // with lib/validate.js, and commits it.
 import { h } from '../dom.js';
-import { createGitHub } from '../admin/github.js';
-import { loadSettings, saveSettings, clearSettings, guessRepo, TOKEN_PAGE } from '../admin/settings.js';
+import { saveSettings, clearSettings, guessRepo, TOKEN_PAGE } from '../admin/settings.js';
+import { createSession } from '../admin/session.js';
 import * as A from '../../lib/admin.js';
-import { assembleSeason, seasonPhase, PHASE } from '../../lib/season.js';
+import { seasonPhase, PHASE } from '../../lib/season.js';
 import { validateSeason } from '../../lib/validate.js';
 import { formatDuration, formatGuess, timeAgo } from '../../lib/format.js';
 import { scrapePlan } from '../../lib/scrape.js';
 
-const KEYS = ['config', 'roster', 'picks', 'standings', 'overrides', 'final'];
 const SCRAPER_WORKFLOW = 'scrape-standings.yml';
 const PHASE_TEXT = {
   [PHASE.PREDRAFT]: 'Before the draft: no picks yet.',
@@ -21,10 +20,6 @@ const PHASE_TEXT = {
   [PHASE.LIVE]: 'Race on: standings are coming in.',
   [PHASE.FINAL]: 'Final: results are frozen.',
 };
-// A pick of a musher who withdrew is expected while the replacement is being
-// made, so that error never blocks a save (the page lists it instead).
-const NOT_BLOCKING = /needs a replacement pick/;
-
 const now = () => new Date().toISOString();
 // A labelled input, linked by id (so a dropdown's current choice isn't read
 // as part of its name). The hint is linked with aria-describedby.
@@ -40,35 +35,29 @@ const button = (text, onclick, { kind = '', disabled = false, type = 'button' } 
   h('button', { type, class: `btn ${kind}`.trim(), onclick, disabled }, text);
 const numberInput = (value, attrs = {}) => h('input', { type: 'number', inputmode: 'numeric', min: 0, value: value ?? '', ...attrs });
 
-class SaveBlocked extends Error {
-  constructor(problems) {
-    super('Not saved. Fix this first:');
-    this.problems = problems;
-  }
-}
-
 export function renderAdmin({ onSaved } = {}) {
   const root = h('div', { class: 'admin' });
-  const st = {
-    settings: loadSettings(),
-    gh: null,
-    user: null,
-    head: null,
-    index: null, // { sha, value }
-    year: null,
-    files: {}, // key -> { sha, value }
+  // The GitHub connection and the season's files (app/admin/session.js), plus
+  // this page's own state.
+  const st = Object.assign(createSession(), {
     flash: null, // { kind: ok|error, text, list? }
     drafts: {},
     open: new Set(), // which fold-out panels are open, kept across redraws
+  });
+  st.onLoad = async () => {
+    st.drafts = {};
+    // The scraper's state is nice to have; a failure here doesn't stop the page.
+    st.scraper = await st.gh.workflowStatus(SCRAPER_WORKFLOW).catch((err) => ({ error: err.message }));
   };
   // A fold-out panel that stays open or shut when the page redraws.
   const fold = (key, summary, children) =>
     h('details', { class: 'sub', open: st.open.has(key), ontoggle: (e) => { if (e.target.open) st.open.add(key); else st.open.delete(key); } },
       h('summary', null, summary), children);
 
-  const val = (k) => st.files[k]?.value ?? null;
-  const seasonOf = (v) => assembleSeason({ config: v.config, roster: v.roster ?? { mushers: [] }, picks: v.picks, final: v.final, live: v.standings, overrides: v.overrides });
-  const currentValues = () => Object.fromEntries(KEYS.map((k) => [k, val(k)]));
+  const val = st.val;
+  const seasonOf = st.season;
+  const currentValues = st.values;
+  const load = st.load;
 
   // ---- Talking to GitHub -----------------------------------------------------
 
@@ -91,45 +80,10 @@ export function renderAdmin({ onSaved } = {}) {
     }
   }
 
-  async function load(year) {
-    st.head = await st.gh.head();
-    const index = await st.gh.readJson('seasons/index.json', st.head);
-    if (!index) throw new Error('seasons/index.json is missing from the repository.');
-    st.index = index;
-    const y = year && index.value.seasons.includes(year) ? year : index.value.current;
-    const paths = A.seasonPaths(y);
-    const got = await Promise.all(KEYS.map((k) => st.gh.readJson(paths[k], st.head)));
-    st.year = y;
-    st.files = Object.fromEntries(KEYS.map((k, i) => [k, got[i] ?? { sha: null, value: null }]));
-    st.drafts = {};
-    // The scraper's state is nice to have; a failure here doesn't stop the page.
-    st.scraper = await st.gh.workflowStatus(SCRAPER_WORKFLOW).catch((err) => ({ error: err.message }));
-  }
-
-  // changes: { index?, config?, roster?, ... } new values (null deletes the file).
-  async function save(label, changes, { year = st.year, fresh = false } = {}) {
-    const seasonKeys = Object.keys(changes).filter((k) => k !== 'index');
-    if (seasonKeys.length) {
-      const before = fresh ? [] : validateSeason(seasonOf(currentValues())).errors;
-      const next = { ...(fresh ? {} : currentValues()), ...changes };
-      const after = validateSeason(seasonOf(next)).errors;
-      const blocking = after.filter((e) => !before.includes(e) && !NOT_BLOCKING.test(e));
-      if (blocking.length) throw new SaveBlocked(blocking);
-    }
-    const paths = A.seasonPaths(year);
-    const files = {};
-    const expected = {};
-    for (const [k, value] of Object.entries(changes)) {
-      const old = k === 'index' ? st.index : (fresh ? null : st.files[k]);
-      if (value == null && !old?.sha) continue; // deleting a file that isn't there
-      files[paths[k]] = value == null ? null : A.toJson(value);
-      expected[paths[k]] = old?.sha ?? null;
-    }
-    if (!Object.keys(files).length) return;
-    await st.gh.commit({ baseSha: st.head, files, expected, message: `Admin (${year}): ${label}` });
-    await load(year);
+  async function save(label, changes, opts) {
+    if (!(await st.save(label, changes, opts))) return;
     st.flash = { kind: 'ok', text: `Saved: ${label}. The public site updates in about a minute.` };
-    onSaved?.(year);
+    onSaved?.(opts?.year ?? st.year);
   }
 
   // ---- Sections --------------------------------------------------------------
@@ -160,7 +114,8 @@ export function renderAdmin({ onSaved } = {}) {
           button('Forget the token on this device', () => {
             if (!confirm('Disconnect and forget the token on this device?')) return;
             clearSettings();
-            Object.assign(st, { settings: null, gh: null, user: null, index: null, files: {}, flash: { kind: 'ok', text: 'Token forgotten on this device.' } });
+            st.disconnect();
+            st.flash = { kind: 'ok', text: 'Token forgotten on this device.' };
             draw();
           }, { kind: 'quiet' })));
     }
@@ -205,15 +160,7 @@ export function renderAdmin({ onSaved } = {}) {
       form);
   }
 
-  async function connect(settings) {
-    if (!settings.token) throw new Error('Paste a GitHub token first.');
-    const gh = createGitHub(settings);
-    const user = await gh.whoami();
-    await gh.repoInfo();
-    st.gh = gh;
-    st.user = user;
-    await load(null);
-  }
+  const connect = st.connect;
 
   function seasonSection() {
     const index = st.index.value;
@@ -478,6 +425,7 @@ export function renderAdmin({ onSaved } = {}) {
       h('p', null, locked
         ? h('strong', null, 'The draft is locked. Every change needs a reason and is logged.')
         : 'The draft is open. Draft night runs in the Draft Room; use this to fix a pick.'),
+      locked ? null : h('p', null, h('a', { class: 'tap-link', href: `#/${st.year}/draft` }, `Open the ${st.year} Draft Room`)),
       roster.mushers.length ? null : h('p', { class: 'warn' }, 'Add the mushers first.'),
       h('div', { class: 'pick-cards' }, cards),
       h('div', { class: 'actions' }, locked
