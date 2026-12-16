@@ -1,0 +1,295 @@
+https://iditarod.com/race/2026/standings/
+HTTP 200
+
+This website uses cookies to ensure you get the best experience on our website. Learn more
+Got it!
+Skip to content
+BUY SUBSCRIPTIONS
+IDITAROD STORE
+CART
+MY ACCOUNT
+LOGIN
+Facebook
+ 
+X-twitter
+ 
+Instagram
+ 
+ 
+Search
+IDITAROD DASHBOARD
+Live stream + Chat
+Dog Care
+Race Center
+Sponsors
+Insider
+Videos
+Education
+Get Involved
+Schedule of Events
+Info
+Press/Media
+Final Race Standings
+2026 Iditarod » Final Standings
+All Mushers
+ 
+All Checkpoints
+ 
+All Races
+
+Orange row indicates change since last update
+• indicates a correction to a previous stat
+(r) indicates a rookie musher
+* indicates a period that occurred during Daylight Savings
+Print standings: Click here or select print from browser's menu.
+Video banners will hide automatically.
+
+Please refresh the page for latest standings.
+
+As of March 20, 2026 20:11:53
+Finished
+Pos
+	
+Musher
+	
+Bib
+	
+Checkpoint
+	
+Time In
+	
+Dogs In
+	
+Total Race Time
+	
+Average Speed
+	
+Time Enroute
+	
+Previous
+
+
+Checkpoint
+	
+Time Out
+
+1	Jessie Holmes	7	Nome	3/17 21:32:51	12	9d 7h 32m 51s	4.31	3h 0m	Safety	3/17 18:32:00
+2	Travis Beals	4	Nome	3/18 01:58:26	10	9d 11h 58m 26s	4.23	3h 12m	Safety	3/17 22:46:00
+3	Jeff Deeter	35	Nome	3/18 05:10:37	8	9d 15h 10m 37s	4.17	2h 58m	Safety	3/18 02:12:00
+4	Paige Drobny	10	Nome	3/18 05:38:48	10	9d 15h 38m 48s	4.16	3h 1m	Safety	3/18 02:37:00
+5	Wade Marrs	26	Nome	3/18 11:02:28	6	9d 21h 2m 28s	4.07	3h 44m	Safety	3/18 07:18:00
+6	Matt Hall	16	Nome	3/18 13:27:58	9	9d 23h 27m 58s	4.03	3h 29m	Safety	3/18 09:58:00
+7	Riley Dyche	19	Nome	3/18 15:27:30	12	10d 1h 27m 30s	3.99	3h 34m	Safety	3/18 11:53:00
+8	Lauro Eklund	17	Nome	3/18 17:19:49	12	10d 3h 19m 49s	3.96	3h 19m	Safety	3/18 14:00:00
+9	Peter Kaiser	33	Nome	3/18 17:35:32	8	10d 3h 35m 32s	3.96	3h 4m	Safety	3/18 14:31:00
+10	Michelle Phillips	30	Nome	3/18 17:40:40	10	10d 3h 40m 40s	3.96	3h 35m	Safety	3/18 14:05:00
+
+Hide
+Latest Videos :: Click to subscribe to Video Insider to see full-length videos
+2026 Hall of Fame Induction Ceremony
+Iditarod in July - Bailey in Takotna - Edited.mp4
+
+11	Hanna Lyrek	23	Nome	3/18 19:03:55	12	10d 5h 3m 55s	3.93	3h 8m	Safety	3/18 15:55:00
+12	Jessie Royer	14	Nome	3/18 20:45:15	12	10d 6h 45m 15s	3.91	3h 18m	Safety	3/18 17:27:00
+13	Ryan Redington	5	Nome	3/18 21:02:20	8	10d 7h 2m 20s	3.90	3h 18m	Safety	3/18 17:44:00
+14	Jesse Terry (r)	29	Nome	3/19 03:36:03	12	10d 13h 36m 3s	3.80	2h 56m	Safety	3/19 00:40:00
+15	Sam Martin (r)	24	Nome	3/19 06:59:16	10	10d 16h 59m 16s	3.75	3h 44m	Safety	3/19 03:15:00
+16	Josi (Thyr) Shelley	27	Nome	3/19 07:00:38	9	10d 17h 0m 38s	3.75	3h 12m	Safety	3/19 03:48:00
+17	Bailey Vitello	9	Nome	3/19 07:13:11	8	10d 17h 13m 11s	3.75	3h 52m	Safety	3/19 03:21:00
+18	Gabe Dunham	18	Nome	3/19 08:25:07	11	10d 18h 25m 7s	3.73	3h 15m	Safety	3/19 05:10:00
+19	Rohn Buser	3	Nome	3/19 10:33:41	12	10d 20h 33m 41s	3.70	4h 8m	Safety	3/19 06:25:00
+
+Hide
+2026 Documentary - A Seven Dog Night
+2026 Iditarod Finisher Banquet Replay
+
+20	Chad Stoddard	8	Nome	3/19 10:42:09	11	10d 20h 42m 9s	3.70	3h 42m	Safety	3/19 07:00:00
+21	Kevin Hansen (r)	34	Nome	3/20 17:37:08	8	12d 3h 37m 8s	3.31	2h 46m	Safety	3/20 14:51:00
+22	Sadie Lindquist (r)	31	Nome	3/20 18:04:00	9	12d 4h 4m 0s	3.30	3h 3m	Safety	3/20 15:01:00
+23	Joseph Sabin (r)	11	Nome	3/20 18:25:55	12	12d 4h 25m 55s	3.30	2h 56m	Safety	3/20 15:29:00
+24	Sam Paperman (r)	25	Nome	3/20 18:41:32	12	12d 4h 41m 32s	3.29	3h 2m	Safety	3/20 15:39:00
+25	Sydnie Bahl (r)	20	Nome	3/20 18:56:32	11	12d 4h 56m 32s	3.29	3h 7m	Safety	3/20 15:49:00
+26	Brenda Mackey (r)	36	Nome	3/20 19:01:23	10	12d 5h 1m 23s	3.29	2h 48m	Safety	3/20 16:13:00
+27	Keaton Loebrich	12	Nome	3/20 19:21:12	8	12d 5h 21m 12s	3.29	3h 16m	Safety	3/20 16:05:00
+28	Jason Mackey	22	Nome	3/20 19:45:08	9	12d 5h 45m 8s	3.28	3h 55m	Safety	3/20 15:50:00
+
+Hide
+Greg Heister Goodbye from Iditarod 54 Finish
+Keaton Loebrich Post Race Interview
+
+29	Richie Beattie (r)	21	Nome	3/20 19:49:46	8	12d 5h 49m 46s	3.28	3h 25m	Safety	3/20 16:24:00
+
+
+Out of Race
+Pos
+	
+Musher
+	
+Bib
+	
+Checkpoint
+	
+In
+	
+Out
+	
+Rest In Chkpt
+	
+Time Enroute
+	
+Previous
+	
+Layover
+Completed
+	
+Status
+
+
+Time
+	
+Dogs
+	
+Time
+	
+Dogs
+	
+Checkpoint
+	
+Time Out
+	
+Speed
+(mph)
+	
+8hr
+	
+24hr
+
+	Adam Lindenmuth (r)	2	White Mountain	3/19 18:50:00	12				14h 32m	Elim	3/19 04:18:00	3.17			Scratched
+	Mille Porsild	15	Elim	3/17 05:52:00					6h 47m	Koyuk	3/16 23:05:00	7.08			Scratched
+	Jody Potts-Joseph (r)	32	Unalakleet	3/17 11:19:00	10				19h 31m	Kaltag	3/16 15:48:00	4.36			Scratched
+	Grayson Bruton	37	Unalakleet	3/17 12:54:00	10				18h 54m	Kaltag	3/16 18:00:00	4.50			Scratched
+	Jaye Foucher (r)	28	Rainy Pass	3/10 00:46:00	15				4h 54m	Finger Lake	3/9 19:52:00	6.12			Scratched
+
+
+Expedition
+Finished
+Pos
+	
+Musher
+	
+Bib
+	
+Checkpoint
+	
+Time In
+	
+Dogs In
+	
+Total Race Time
+	
+Average Speed
+	
+Time Enroute
+	
+Previous
+
+
+Checkpoint
+	
+Time Out
+
+1	Kjell Rokke (r)	6	Nome	3/16 12:40:00	12	7d 22h 40m 0s	5.06	2h 39m	Safety	3/16 10:01:00
+
+
+Pos
+	
+Musher
+	
+Bib
+	
+Checkpoint
+	
+In
+	
+Out
+	
+Rest In Chkpt
+	
+Time Enroute
+	
+Previous
+	
+Layover
+Completed
+	
+Status
+
+
+Time
+	
+Dogs
+	
+Time
+	
+Dogs
+	
+Checkpoint
+	
+Time Out
+	
+Speed
+(mph)
+	
+8hr
+	
+24hr
+
+2	Thomas Waerner	13	Unalakleet	3/14 18:03:00	12	3/14 18:07:00	12	0h 4m	14h 3m	Kaltag	3/14 04:00:00	6.05			
+3	Steve Curtis (r)	38	McGrath	3/12 20:00:00	10				5h 52m	Nikolai	3/12 14:08:00	8.18			
+
+
+Next Race: March 6th, 2027
+Next
+Race
+80
+	
+21
+	
+53
+	
+47
+
+Days	Hrs	Mins	Secs
+Latest Posts
+A New Chapter Begins! Meet the Iditarod’s New CEO
+December 2, 2026
+Iditarod Trail Committee Announces Board of Directors Changes, Welcomes New Members
+October 27, 2026
+2026 Iditarod Summer Raffle Winners Announced!
+September 7, 2026
+ITC Names Mark Nordman Interim CEO
+September 2, 2026
+Iditarod Announces 2026 Hall of Fame Inductees
+August 10, 2026
+Read More
+Lotto
+STAY TUNED WITH US
+Sign up for our newsletter to receive our news & special events.
+OTHER WAYS TO WATCH
+
+© Iditarod Trail Committee – a 501(c)(3) non-profit organization. All rights reserved. Iditarod Trail Committee owns all rights, titles, and interests in all Iditarod Insider videos, live stream videos, and GPS Tracker content. Unauthorized use, reproduction, or distribution is strictly prohibited.
+
+QUICK LINKS
+
+Home
+
+Help/Support
+
+Privacy Policy
+
+Facebook
+ 
+X-twitter
+ 
+Instagram
+© Iditarod Trail Committee – a 501(c)(3) non-profit organization. All rights reserved.
