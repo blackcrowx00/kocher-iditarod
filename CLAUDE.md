@@ -12,13 +12,14 @@ Family Iditarod draft and scoreboard for 4 family members in different cities. T
 - Tests: `node:test`. Any new dependency needs a DECISIONS entry first.
 
 ## Layout (target)
-- `index.html`, `app/`   site shell and UI modules: `main.js` (router), `views/` (leaderboard, bracket, standings, champions, admin, draft), `styles.css`, `fonts/`, `icons/`; later trail, history
+- `index.html`, `app/`   site shell and UI modules: `main.js` (router), `views/` (leaderboard, bracket, standings, trail, race-chart, champions, admin, draft), `styles.css`, `fonts/`, `icons/`, `map/alaska.json` (outline), `links.js` (the only links out to iditarod.com)
 - `app/admin/`           the only code that may use the GitHub API or browser storage: `github.js` (REST client, conflict-safe commits), `settings.js` (token storage), `session.js` (loads a season and saves validated commits)
 - `manifest.webmanifest` Add to Home Screen
-- `lib/`                 pure logic: scoring, matching, draft (`draft.js`: draw, snake turns, picks), validation (no DOM, no fetch)
-- `seasons/<year>/`      `config.json`, `roster.json`, `draft.json`, `picks.json`, `standings.json` (scraper), `overrides.json` (hand fixes, admin only), `final.json` (frozen)
+- `lib/`                 pure logic: scoring, matching, draft (`draft.js`: draw, snake turns, picks), validation, `route.js` (route, miles, where a musher is), `history.js` (race replay frames, scores over time), `map.js` (map geometry) (no DOM, no fetch)
+- `seasons/<year>/`      `config.json`, `roster.json`, `picks.json`, `standings.json`, `history.json` and `route.json` (scraper), `overrides.json` (hand fixes, admin only), `final.json` (frozen)
 - `seasons/index.json`   list of seasons and which one is current
-- `scripts/`             Node-only tools: local preview server, season loader, CI season check
+- `seasons/routes/`      the usual northern and southern routes, shown until a year's checkpoints are posted
+- `scripts/`             Node-only tools: local preview server, season loader, CI season check, `backfill-history.js` (rebuild a past race's history from saved snapshots)
 - `scraper/`             Node-only: `html.js` (table reader), `iditarod.js` (page parsers), `run.js` (CLI the workflow runs; `--check --year <y>` to test pages). The validation rules live in `lib/scrape.js`; page fixtures in `tests/fixtures/iditarod/`
 - `tests/`               unit tests and scraper fixture tests
 - `docs/`                rules, decisions, roadmap, plan

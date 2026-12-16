@@ -15,6 +15,11 @@ The Kocher family's Iditarod draft and scoreboard. Each year the family drafts m
 
 The draft goes: 3 rounds of top mushers (no rookies), 2 rookie rounds (primary, then backup), 1 Red Lantern round (anyone left), then everyone's finish-time guess. A scratched musher scores the number of starters + 10. Full rules: [`docs/RULES.md`](docs/RULES.md).
 
+## During the race
+- **Leaderboard:** every bracket, plus "The race so far", a chart of each person's place over the race (tap a name to follow one person).
+- **Trail:** a map of the route with everyone's mushers as dots in their colors, or the same on a straight Willow-to-Nome line. Drag the slider or tap Replay to watch the race again. 2026 can be replayed from March 13 to the finish.
+- **Standings:** every musher, who picked them, and links to the official standings and Insider's live GPS (which needs your own subscription).
+
 ## How it works
 - The site is plain HTML, CSS, and JavaScript on GitHub Pages. There's no server and nothing to pay for.
 - Each season lives in `seasons/<year>/`: settings, the musher roster, picks, and standings, all as JSON files.
