@@ -9,8 +9,13 @@ Family rules for the Kocher Iditarod draft. Values in **bold** are config defaul
 - **Exclusive:** each musher can be drafted by only one player, across every round.
 - **Snake order:** order reverses each round (1-2-3-4, 4-3-2-1, …).
 - **Order draw:** at the start of the draft, each player gets a random number on screen; the order runs from highest to lowest. The numbers are saved in the draft log. Ties are re-rolled among the tied players (assumed).
-- **Rounds (assumed until confirmed):** 3 main rounds (any musher), then 2 rookie rounds (rookies only: primary, then backup). The snake continues through all 5 rounds from one draw.
-- **Finish-time guess:** each player enters a guess of days + hours after the last round.
+- **Rounds, in this order** (confirmed 2026-12-16):
+  1. **Top mushers: 3 rounds, veterans only.** No rookies in these rounds.
+  2. **Rookies: 2 rounds, rookies only:** primary, then backup.
+  3. **Red Lantern: 1 round, anyone left** (veterans or rookies).
+  4. **Finish-time guess:** each player enters a guess of days + hours.
+- The snake continues through every round from one draw (assumed; see Open item 1).
+- Round counts come from config: `draft.mainPicks` (**3**), `draft.rookiePicks` (**2**), `draft.redLanternPicks` (**1** from 2027; 0 means no Red Lantern bracket, as in 2026).
 
 ## Withdrawals before the start
 - If a drafted musher withdraws **before the start**, that player makes a **replacement pick** from the mushers nobody has drafted. A replacement for a rookie pick must be a rookie. The replacement is logged (who, which pick, from whom, to whom).
@@ -34,7 +39,12 @@ Family rules for the Kocher Iditarod draft. Values in **bold** are config defaul
 - A player's primary rookie counts. **If the primary scratches, the backup counts instead.** (A misspelled or unmatched name never triggers the backup: picks are tied to the roster.)
 - The rookie's overall race position is the score. **Lowest wins.**
 
-## Bracket 4: Finish Time
+## Bracket 4: Red Lantern (from 2027)
+- Each player's single Red Lantern pick counts. No backup.
+- **Whoever's pick is furthest back wins**: the official Red Lantern (the last musher to finish) beats everyone, and during the race the pick in the lowest position leads.
+- A scratched pick (or one who vanished from the standings) ranks **below every musher still in the race**. Two scratched picks share last place.
+
+## Bracket 5: Finish Time
 - Closest guess to the race winner's official elapsed time wins (absolute difference, over or under).
 - The winner's time comes from the standings when the winner reaches Nome; an admin can override it.
 
@@ -43,7 +53,7 @@ Family rules for the Kocher Iditarod draft. Values in **bold** are config defaul
 
 ## Open items
 1. Order draw: one draw for the whole draft, or a new draw per bracket?
-2. Rookie rounds: are they as described above? Can a rookie be taken in a main round?
+2. ~~Rookie rounds, and rookies in main rounds~~ Answered 2026-12-16: main rounds are veterans only; then 2 rookie rounds; then Red Lantern; then the finish guess.
 3. Finish-time guesses: must they differ? What breaks a tie?
 4. Tie-breakers for brackets 1-3 (e.g. Total Score ties broken by Best Musher).
 5. Pick timer: yes or no, and how long?

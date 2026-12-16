@@ -119,3 +119,26 @@ test('player colors must be hex colors', () => {
   s.config.players[0].color = 'blue';
   assert.match(errorsOf(s).join('\n'), /needs a color/);
 });
+
+test('a rookie in a main pick is an error in an open draft and a warning in a locked one', () => {
+  const s = fixtureSeason();
+  s.picks.picks[0].main[2] = 'rook3'; // also p1's backup rookie, so other errors appear too
+  s.picks.locked = false;
+  assert.match(errorsOf(s).join('\n'), /ROOK3 is a rookie; main picks are veterans only/);
+  s.picks.locked = true;
+  const r = validateSeason(s);
+  assert.match(r.warnings.join('\n'), /ROOK3 is a rookie; main picks are veterans only/);
+  assert.doesNotMatch(r.errors.join('\n'), /main picks are veterans only/);
+});
+
+test('the Red Lantern pick is checked like any other pick', () => {
+  const s = fixtureSeason();
+  s.picks.picks[0].redLantern = 'kai';
+  assert.match(validateSeason(s).errors.join('\n'), /no Red Lantern round/);
+  s.config.draft.redLanternPicks = 1;
+  assert.match(validateSeason(s).errors.join('\n'), /p2's Red Lantern pick "undefined" is not on the roster/);
+  s.picks.picks[1].redLantern = 'kai';
+  assert.match(validateSeason(s).errors.join('\n'), /KAI was picked by both p1 and p2/);
+  s.picks.picks[1].redLantern = 'lu';
+  assert.deepEqual(validateSeason(s).errors, []);
+});

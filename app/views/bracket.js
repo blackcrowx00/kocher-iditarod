@@ -23,6 +23,8 @@ function body(bracket, row) {
         row.active === 'backup' ? h('p', { class: 'note' }, 'Backup stepped in: the primary scratched.') : null,
       ];
     }
+    case 'redLantern':
+      return row.musher ? [musherLine(row.musher, { badge: h('span', { class: 'tag slot' }, 'Red Lantern pick') })] : [h('p', { class: 'muted' }, 'No Red Lantern pick.')];
     case 'finishTime':
       return [
         h('dl', { class: 'facts' },

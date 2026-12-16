@@ -64,6 +64,8 @@ Done when: replaying every 2026 snapshot gives sane standings (done: 41 accepted
 - [x] Finish-time guesses after the last round; lock the draft (picks go on the leaderboard)
 - [x] Large-type layout and a Full screen button for the Zoom screen share; a read-only board for everyone else that refreshes itself (about a minute behind)
 - [x] Drafts entered by hand (2026) show as a board with no draft controls
+- [x] Ryan's request (2026-12-16): call out what each round is for. A plan strip shows Top mushers (rounds 1–3, no rookies) → Rookies (4–5) → Red Lantern (6) → Finish-time guesses, with the current step lit, and the clock says what the pick counts for
+- [x] New Red Lantern bracket (from 2027): one pick of anyone left; furthest back wins; a scratch ranks below everyone still racing. On the leaderboard, its own page, the tabs and the Hall of Champions; 2026 has none
 - [x] "Start the draft over" in the Draft Room clears a mock draft (unlock it in Organizer tools first if it was locked)
 - [ ] Mock draft with the family over Zoom, then start the draft over
 

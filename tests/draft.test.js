@@ -85,16 +85,41 @@ test('Expedition Class and withdrawn mushers can’t be drafted', () => {
   assert.ok(!st.available.some((m) => m.id === 'bo' || m.id === 'cy'));
 });
 
-test('rookie rounds take rookies only; main rounds take any musher (assumed)', () => {
+test('main rounds are veterans only; rookie rounds are rookies only', () => {
   const { config, roster } = fourPlayers();
   let picks = D.startDraft(undefined, config, seq(4, 3, 2, 1), { at: AT });
-  picks = D.makePick(picks, config, roster, 'rook1', { at: AT }); // a rookie in a main round is fine
-  const vets = ['ann', 'bo', 'cy', 'di', 'ed', 'flo', 'gus', 'hal', 'ivy', 'jo', 'kai'];
+  assert.throws(() => D.makePick(picks, config, roster, 'rook1', { at: AT }), /a rookie/);
+  assert.ok(D.draftStatus(picks, config, roster).available.every((m) => !m.rookie));
+  const vets = ['ann', 'bo', 'cy', 'di', 'ed', 'flo', 'gus', 'hal', 'ivy', 'jo', 'kai', 'lu'];
   for (const id of vets) picks = D.makePick(picks, config, roster, id, { at: AT });
   const st = D.draftStatus(picks, config, roster);
   assert.equal(st.next.slot, 'rookiePrimary');
   assert.ok(st.available.every((m) => m.rookie));
-  assert.throws(() => D.makePick(picks, config, roster, 'lu', { at: AT }), /not a rookie/);
+  roster.mushers.push({ id: 'mo', name: 'MO', rookie: false });
+  assert.throws(() => D.makePick(picks, config, roster, 'mo', { at: AT }), /not a rookie/);
+});
+
+test('the Red Lantern round comes last, takes anyone left (rookies too), and the snake keeps going', () => {
+  const { config, roster } = fourPlayers();
+  config.draft.redLanternPicks = 1;
+  const turns = D.draftTurns(config, ['a', 'b', 'c', 'd']);
+  assert.equal(turns.length, 24);
+  assert.deepEqual(turns.slice(20).map((t) => [t.player, t.slot, t.kind]), [['d', 'redLantern', 'redLantern'], ['c', 'redLantern', 'redLantern'], ['b', 'redLantern', 'redLantern'], ['a', 'redLantern', 'redLantern']]);
+  roster.mushers.push(...['v1', 'v2', 'v3', 'v4'].map((id) => ({ id, name: id.toUpperCase(), rookie: false })), { id: 'rook9', name: 'ROOK9', rookie: true });
+  let picks = D.startDraft(undefined, config, seq(4, 3, 2, 1), { at: AT });
+  const vets = ['ann', 'bo', 'cy', 'di', 'ed', 'flo', 'gus', 'hal', 'ivy', 'jo', 'kai', 'lu'];
+  const rookies = ['rook1', 'rook2', 'rook3', 'rook4', 'rook5', 'rook6', 'rook7', 'rook8'];
+  for (const id of [...vets, ...rookies]) picks = D.makePick(picks, config, roster, id, { at: AT });
+  const st = D.draftStatus(picks, config, roster);
+  assert.equal(st.next.kind, 'redLantern');
+  assert.deepEqual(st.available.map((m) => m.id).sort(), ['rook9', 'v1', 'v2', 'v3', 'v4']);
+  picks = D.makePick(picks, config, roster, 'rook9', { at: AT });
+  for (const id of ['v1', 'v2', 'v3']) picks = D.makePick(picks, config, roster, id, { at: AT });
+  assert.equal(D.draftStatus(picks, config, roster).stage, 'guesses');
+  assert.equal(picks.picks.find((p) => p.player === 'd').redLantern, 'rook9');
+  for (const p of ['a', 'b', 'c', 'd']) picks = D.setFinishGuess(picks, p, { days: 9, hours: 0 });
+  const check = validateSeason(assembleSeason({ config, roster, picks: { ...picks, locked: true } }));
+  assert.deepEqual(check.errors, []);
 });
 
 test('a full draft fills every pick, then guesses, then the locked picks validate', () => {
@@ -104,6 +129,7 @@ test('a full draft fills every pick, then guesses, then the locked picks validat
   const rookies = ['rook1', 'rook2', 'rook3', 'rook4', 'rook5', 'rook6', 'rook7', 'rook8'];
   for (const id of [...vets, ...rookies]) picks = D.makePick(picks, config, roster, id, { at: AT });
   let st = D.draftStatus(picks, config, roster);
+  // No Red Lantern round in this config: the draft ends after the rookie rounds.
   assert.equal(st.stage, 'guesses');
   assert.equal(picks.draftLog.finishedAt, AT);
   assert.throws(() => D.makePick(picks, config, roster, 'rook1', { at: AT }), /Every pick/);

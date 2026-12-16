@@ -1,6 +1,6 @@
-// Leaderboard: all four brackets at a glance.
+// Leaderboard: every bracket at a glance.
 import { h } from '../dom.js';
-import { BRACKETS } from '../brackets.js';
+import { bracketsFor } from '../brackets.js';
 import { seasonWinners, seasonPhase, PHASE } from '../../lib/season.js';
 import { phaseBanner, playerChip, playersById, rankBadge } from '../ui.js';
 
@@ -8,7 +8,7 @@ function championsStrip(season, route) {
   const winners = seasonWinners(season);
   const players = playersById(season);
   return h('section', { class: 'champs', 'aria-label': `${season.config.year} champions` },
-    BRACKETS.map((b) => h('a', { class: 'champ', href: `#/${route.year}/${b.route}` },
+    bracketsFor(season).map((b) => h('a', { class: 'champ', href: `#/${route.year}/${b.route}` },
       h('span', { class: 'champ-label' }, h('span', { 'aria-hidden': 'true' }, b.icon), ' ', b.title),
       h('span', { class: 'champ-names' }, winners[b.key].length
         ? winners[b.key].map((id) => playerChip(players.get(id)))
@@ -41,6 +41,6 @@ export function renderHome(season, route) {
       h('h1', null, season.config.title ?? `${season.config.year} Iditarod`),
       phaseBanner(season)),
     final ? championsStrip(season, route) : null,
-    h('div', { class: 'grid brackets' }, BRACKETS.map((b) => bracketCard(season, route, b))),
+    h('div', { class: 'grid brackets' }, bracketsFor(season).map((b) => bracketCard(season, route, b))),
   ];
 }

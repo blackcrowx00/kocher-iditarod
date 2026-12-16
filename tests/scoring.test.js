@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  scoreTotal, scoreBestMusher, scoreRookie, scoreFinishTime,
+  scoreTotal, scoreBestMusher, scoreRookie, scoreFinishTime, scoreRedLantern, hasRedLantern, scoreSeason,
   musherResult, scratchPenalty, starterCount, rankRows, STATUS,
 } from '../lib/scoring.js';
 import { fixtureSeason, scratch, remove, row } from './helpers/fixture.js';
@@ -198,4 +198,54 @@ test('a player with no picks yet is listed last without a rank', () => {
   assert.equal(rows[1].player, 'p2');
   assert.equal(rows[1].hasPicks, false);
   assert.equal(rows[1].rank, null);
+});
+
+// ---- Red Lantern ----
+
+function lanternSeason() {
+  const s = fixtureSeason();
+  s.config.draft.redLanternPicks = 1;
+  s.picks.picks[0].redLantern = 'kai'; // pos 11
+  s.picks.picks[1].redLantern = 'lu'; // pos 12
+  return s;
+}
+
+test('Red Lantern: the pick furthest back wins', () => {
+  const rows = scoreRedLantern(lanternSeason());
+  assert.equal(row(rows, 'p2').rank, 1);
+  assert.equal(row(rows, 'p1').rank, 2);
+  assert.equal(row(rows, 'p2').musher.pos, 12);
+});
+
+test('Red Lantern: a scratched pick ranks below every musher still in the race', () => {
+  const s = lanternSeason();
+  scratch(s, 'lu');
+  const rows = scoreRedLantern(s);
+  assert.deepEqual([row(rows, 'p1').rank, row(rows, 'p2').rank], [1, 2]);
+});
+
+test('Red Lantern: a pick who vanished from the standings counts as scratched', () => {
+  const s = lanternSeason();
+  remove(s, 'lu');
+  assert.equal(row(scoreRedLantern(s), 'p2').rank, 2);
+});
+
+test('Red Lantern: two scratched picks share last place', () => {
+  const s = lanternSeason();
+  scratch(s, 'lu');
+  scratch(s, 'kai');
+  const rows = scoreRedLantern(s);
+  assert.deepEqual([row(rows, 'p1').rank, row(rows, 'p2').rank], [1, 1]);
+});
+
+test('Red Lantern: no ranks before the race starts', () => {
+  const s = lanternSeason();
+  s.standings = null;
+  assert.ok(scoreRedLantern(s).every((r) => r.rank == null));
+});
+
+test('Red Lantern is only a bracket in seasons that draft it', () => {
+  assert.equal(hasRedLantern(fixtureSeason()), false);
+  assert.equal(hasRedLantern(lanternSeason()), true);
+  assert.equal(scoreSeason(fixtureSeason()).redLantern, null);
 });

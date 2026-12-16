@@ -10,9 +10,10 @@ The Kocher family's Iditarod draft and scoreboard. Each year the family drafts m
 | Total Score | Add up your 3 mushers' race positions. Lowest total wins. |
 | Best Musher | Only your best-placed musher counts. Lowest position wins. |
 | Rookie | Your primary rookie counts; your backup steps in if the primary scratches. Lowest wins. |
+| Red Lantern (from 2027) | Pick who'll finish last. Whoever's musher is furthest back wins; a scratch ranks below everyone still racing. |
 | Finish Time | Closest guess to the winner's time, over or under. |
 
-A scratched musher scores the number of starters + 10. Full rules: [`docs/RULES.md`](docs/RULES.md).
+The draft goes: 3 rounds of top mushers (no rookies), 2 rookie rounds (primary, then backup), 1 Red Lantern round (anyone left), then everyone's finish-time guess. A scratched musher scores the number of starters + 10. Full rules: [`docs/RULES.md`](docs/RULES.md).
 
 ## How it works
 - The site is plain HTML, CSS, and JavaScript on GitHub Pages. There's no server and nothing to pay for.

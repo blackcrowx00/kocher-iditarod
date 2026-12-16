@@ -43,12 +43,12 @@ test('season phase: final.json wins over standings.json', () => {
 
 test('no bracket winners until the season is frozen', () => {
   const w = seasonWinners(fixtureSeason());
-  assert.deepEqual(w, { total: [], best: [], rookie: [], finishTime: [] });
+  assert.deepEqual(w, { total: [], best: [], rookie: [], redLantern: [], finishTime: [] });
 });
 
 test('2026 winners: Ryan (Total, Best), Makayla (Rookie), Kit (Finish Time)', () => {
   assert.deepEqual(seasonWinners(loadSeason(2026)), {
-    total: ['ryan'], best: ['ryan'], rookie: ['makayla'], finishTime: ['kit'],
+    total: ['ryan'], best: ['ryan'], rookie: ['makayla'], redLantern: [], finishTime: ['kit'],
   });
 });
 

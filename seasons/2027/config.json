@@ -27,6 +27,7 @@
   "draft": {
     "mainPicks": 3,
     "rookiePicks": 2,
+    "redLanternPicks": 1,
     "exclusive": true,
     "snake": true
   },

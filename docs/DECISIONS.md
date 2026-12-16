@@ -60,3 +60,6 @@ Newest at the bottom. Each entry: date, decision, reason.
 - **Scouting shows past finishes from our own archive only** (2026 so far), matched by Iditarod's musher number. Reason: no extra scraping; it grows every year.
 - **`app/admin/session.js` holds the GitHub connection and the validated save**, shared by Organizer tools and the Draft Room.
 - **"Start the draft over" clears `picks.json` back to empty** and notes the reset in `resets`. Only while unlocked. Reason: the mock draft has to be wiped without a manual upload; git history keeps the old picks.
+- 2026-12-16: **Draft rounds confirmed by Ryan: top mushers (3 rounds, no rookies), then rookies (primary, backup), then Red Lantern (1 round), then the finish-time guess.** Rookies can no longer be taken in a main round (Open item 2 answered). Validation makes a rookie main pick an error in an open draft and a warning in a locked one.
+- 2026-12-16: **New Red Lantern bracket** (Ryan): 1 pick per person, no backup, anyone left (rookies too). Whoever's pick is furthest back wins; a scratched or vanished pick ranks below everyone still in the race; two scratches share last place. It's on when `draft.redLanternPicks` is 1, set in the 2027 config. 2026 had no Red Lantern round, so its tabs, leaderboard and Hall of Champions leave it out. New seasons copy the setting from the season before.
+

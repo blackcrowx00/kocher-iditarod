@@ -410,3 +410,15 @@ button.pool-item:disabled { opacity: .6; cursor: progress; }
 body.presenting .site-header, body.presenting .tabs, body.presenting .site-footer { display: none; }
 body.presenting main { max-width: none; padding-top: 1rem; }
 main:has(.draft-room) { max-width: 1320px; }
+
+/* Draft plan: what each round is for, with the current one lit. */
+.draft-plan { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem; counter-reset: step; }
+.plan-step { display: grid; gap: .15rem; padding: .6rem .8rem; border-radius: 12px; background: var(--surface); border: 2px solid var(--line); counter-increment: step; }
+.plan-title { font-family: var(--display); font-size: 1.45em; line-height: 1; }
+.plan-title::before { content: counter(step) '. '; color: var(--muted); }
+.plan-sub { color: var(--muted); font-size: .85em; }
+.plan-step.now { border-color: var(--gold); background: rgba(245, 184, 61, .14); }
+.plan-step.now .plan-title { color: var(--gold); }
+.plan-step.done { opacity: .55; }
+.clock-what { margin: 0 0 .6rem; color: var(--frost); font-size: 1.05em; }
+.draft-draw h3 { font-family: var(--display); font-size: 1.4em; margin: .5rem 0; }

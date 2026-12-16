@@ -1,12 +1,14 @@
 // Hall of Champions: bracket winners for every finished season, and title counts.
 import { h } from '../dom.js';
-import { BRACKETS } from '../brackets.js';
+import { BRACKETS, bracketOn } from '../brackets.js';
 import { seasonWinners, seasonPhase, PHASE } from '../../lib/season.js';
 import { playerChip } from '../ui.js';
 
 export async function renderChampions(index, getSeason) {
   const years = [...index.seasons].sort((a, b) => b - a);
   const seasons = await Promise.all(years.map((y) => getSeason(y)));
+  // Columns: every bracket any season has (Red Lantern started in a later year).
+  const columns = BRACKETS.filter((b) => seasons.some((s) => bracketOn(b, s)));
 
   const people = new Map(); // id -> { player, titles: [] } using the newest season's name and color
   const rows = seasons.map((season) => {
@@ -14,10 +16,11 @@ export async function renderChampions(index, getSeason) {
     for (const p of season.config.players) if (!people.has(p.id)) people.set(p.id, { player: p, titles: [] });
     const done = seasonPhase(season) === PHASE.FINAL;
     const winners = seasonWinners(season);
-    for (const b of BRACKETS) for (const id of winners[b.key]) people.get(id)?.titles.push(`${year} ${b.title}`);
+    for (const b of columns) for (const id of winners[b.key] ?? []) people.get(id)?.titles.push(`${year} ${b.title}`);
     return h('tr', null,
       h('th', { scope: 'row' }, h('a', { href: `#/${year}` }, String(year))),
-      BRACKETS.map((b) => h('td', null, done
+      columns.map((b) => h('td', null, !bracketOn(b, season) ? h('span', { class: 'muted', title: `No ${b.title} bracket in ${year}` }, '·')
+        : done
         ? (winners[b.key].length ? winners[b.key].map((id) => playerChip(people.get(id).player)) : h('span', { class: 'muted' }, '—'))
         : h('span', { class: 'muted' }, 'In progress'))));
   });
@@ -36,7 +39,7 @@ export async function renderChampions(index, getSeason) {
     h('div', { class: 'table-wrap' },
       h('table', { class: 'champions' },
         h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Year'),
-          BRACKETS.map((b) => h('th', { scope: 'col' }, h('span', { 'aria-hidden': 'true' }, b.icon), ' ', b.title)))),
+          columns.map((b) => h('th', { scope: 'col' }, h('span', { 'aria-hidden': 'true' }, b.icon), ' ', b.title)))),
         h('tbody', null, rows))),
   ];
 }

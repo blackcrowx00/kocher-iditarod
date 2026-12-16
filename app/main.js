@@ -8,7 +8,7 @@
 import { h, append } from './dom.js';
 import { loadIndex, loadSeason } from './data.js';
 import { seasonPhase, PHASE } from '../lib/season.js';
-import { BRACKETS, bracketByRoute } from './brackets.js';
+import { BRACKETS, bracketByRoute, bracketOn } from './brackets.js';
 import { renderHome } from './views/home.js';
 import { renderBracket } from './views/bracket.js';
 import { renderStandings } from './views/standings.js';
@@ -42,10 +42,11 @@ function parseRoute() {
   return { year, view };
 }
 
-function nav(route) {
+// The tabs. Once the season is loaded, brackets it doesn't have are left out.
+function nav(route, season = null) {
   const items = [
     { href: `#/${route.year}`, label: 'Leaderboard', active: route.view === 'home' },
-    ...BRACKETS.map((b) => ({ href: `#/${route.year}/${b.route}`, label: b.title, active: route.view === b.route })),
+    ...BRACKETS.filter((b) => !season || bracketOn(b, season)).map((b) => ({ href: `#/${route.year}/${b.route}`, label: b.title, active: route.view === b.route })),
     { href: `#/${route.year}/standings`, label: 'Standings', active: route.view === 'standings' },
     { href: `#/${route.year}/draft`, label: 'Draft', active: route.view === 'draft' },
     { href: '#/champions', label: 'Champions', active: route.view === 'champions' },
@@ -85,7 +86,15 @@ async function render() {
   const footer = h('footer', { class: 'site-footer' },
     h('p', null, 'Race data comes from the public standings on iditarod.com. An unofficial family site, not affiliated with the Iditarod Trail Committee.'),
     h('p', null, h('a', { class: 'footer-link', href: '#/admin' }, 'Organizer tools')));
-  app.replaceChildren(header(route), nav(route), main, footer);
+  let tabs = nav(route);
+  app.replaceChildren(header(route), tabs, main, footer);
+  getSeason(route.year).then((season) => {
+    if (!tabs.isConnected) return;
+    const next = nav(route, season);
+    tabs.replaceWith(next);
+    tabs = next;
+    next.querySelector('.tab.active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }).catch(() => {});
   document.querySelector('.tab.active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
   try {
@@ -97,7 +106,7 @@ async function render() {
       content = renderAdmin({ onSaved: (year) => seasonCache.delete(year) });
       title = 'Organizer tools';
     } else if (route.view === 'draft') {
-      content = renderDraft({ year: route.year, index, getSeason });
+      content = renderDraft({ year: route.year, index, getSeason, onSaved: (year) => seasonCache.delete(year) });
       cleanup = content.cleanup;
       title = `Draft Room · ${route.year}`;
     } else if (route.view === 'champions') {
@@ -109,6 +118,9 @@ async function render() {
       if (route.view === 'home') {
         content = renderHome(season, route);
         title = `${season.config.year} Leaderboard`;
+      } else if (bracket && !bracketOn(bracket, season)) {
+        content = message(`No ${bracket.title} in ${season.config.year}`, `The ${season.config.year} draft didn’t have a ${bracket.title} round.`);
+        title = bracket.title;
       } else if (bracket) {
         content = renderBracket(season, bracket);
         title = `${bracket.title} · ${season.config.year}`;

@@ -11,7 +11,7 @@ const FILTERS = [
   { key: 'rookies', label: 'Rookies', test: (m) => m.rookie },
 ];
 
-const SLOT = { main: null, rookiePrimary: 'rookie', rookieBackup: 'backup' };
+const SLOT = { main: null, rookiePrimary: 'rookie', rookieBackup: 'backup', redLantern: 'lantern' };
 
 function sortKey(m) {
   if (m.pos != null) return [0, m.pos, m.name];

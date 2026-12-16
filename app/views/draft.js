@@ -25,10 +25,15 @@ function cryptoRoll() {
 const button = (text, onclick, { kind = '', disabled = false } = {}) =>
   h('button', { type: 'button', class: `btn ${kind}`.trim(), onclick, disabled }, text);
 
-const roundName = (turn) => (turn.rookie ? `Rookie round: ${slotLabel(turn.slot).toLowerCase()}` : `Round ${turn.round}`);
+// "Round 2 · Top mushers", "Round 4 · Rookies: primary", "Round 6 · Red Lantern".
+function roundName(turn) {
+  const k = D.ROUND_KINDS[turn.kind];
+  const extra = turn.slot === 'rookiePrimary' ? ': primary' : turn.slot === 'rookieBackup' ? ': backup' : '';
+  return `Round ${turn.round} · ${k.title}${extra}`;
+}
 const pastLabel = (r) => `${r.year}: ${r.status === 'Scratched' ? 'scratched' : r.pos ? ordinal(r.pos) : r.status.toLowerCase()}`;
 
-export function renderDraft({ year, index, getSeason }) {
+export function renderDraft({ year, index, getSeason, onSaved }) {
   const root = h('div', { class: 'draft-room' });
   const st = {
     session: null, // set when this device can save
@@ -97,6 +102,7 @@ export function renderDraft({ year, index, getSeason }) {
       fromSession();
       const next = change(st.data.picks);
       await st.session.save(label, { picks: next });
+      onSaved?.(year);
       fromSession();
       st.flash = null;
       st.selected = null;
@@ -168,11 +174,13 @@ export function renderDraft({ year, index, getSeason }) {
   }
 
   function drawStage() {
-    const blocked = (st.data.picks.picks ?? []).some((p) => p.main?.length || p.rookiePrimary || p.rookieBackup);
+    const blocked = (st.data.picks.picks ?? []).some((p) => p.main?.length || p.rookiePrimary || p.rookieBackup || p.redLantern);
     const ready = st.data.roster.mushers.length > 0;
     return h('section', { class: 'card draft-draw' },
       h('h2', null, 'Who picks first?'),
       h('p', null, `Each player gets a random number from 1 to ${D.ROLL_MAX}. Highest picks first. Ties roll again.`),
+      h('h3', null, 'What we’re drafting'),
+      planStrip({ stage: 'draw', next: null }),
       h('div', { class: 'draw-players' }, st.data.config.players.map((p) => nameTag(p, 'draft-player big'))),
       organizer()
         ? h('div', { class: 'actions' },
@@ -183,6 +191,30 @@ export function renderDraft({ year, index, getSeason }) {
       !ready ? h('p', { class: 'warn' }, 'The musher list is empty. Add mushers in Organizer tools first.') : null);
   }
 
+  // What every round is for, with the current one lit: the callout for the room.
+  function planStrip(status) {
+    const set = D.draftSettings(st.data.config);
+    const slots = slotsFor(set.mainPicks, set.rookiePicks, set.redLanternPicks);
+    const groups = [];
+    slots.forEach((slot, i) => {
+      const kind = D.kindOf(slot);
+      const last = groups.at(-1);
+      if (last?.kind === kind) last.rounds.push(i + 1);
+      else groups.push({ kind, rounds: [i + 1] });
+    });
+    groups.push({ kind: 'guess', rounds: [] });
+    const current = status.next?.round ?? null;
+    const done = (g) => (g.kind === 'guess' ? status.stage === 'locked' : status.stage !== 'draw' && (current == null || g.rounds.at(-1) < current));
+    const label = (g) => (g.kind === 'guess' ? 'Finish-time guesses' : D.ROUND_KINDS[g.kind].title);
+    const sub = (g) => (g.kind === 'guess' ? 'Closest to the winner’s time'
+      : `${g.rounds.length > 1 ? `Rounds ${g.rounds[0]}–${g.rounds.at(-1)}` : `Round ${g.rounds[0]}`}${g.kind === 'main' ? ' · no rookies' : g.kind === 'rookie' ? ' · primary, then backup' : ' · anyone left'}`);
+    return h('ol', { class: 'draft-plan', 'aria-label': 'What we’re drafting' }, groups.map((g) => {
+      const now = g.kind === 'guess' ? status.stage === 'guesses' : current != null && g.rounds.includes(current);
+      return h('li', { class: `plan-step${now ? ' now' : ''}${done(g) && !now ? ' done' : ''}`, 'aria-current': now ? 'step' : null },
+        h('span', { class: 'plan-title' }, label(g)), h('span', { class: 'plan-sub' }, sub(g)));
+    }));
+  }
+
   function clock(status) {
     const P = players();
     const t = status.next;
@@ -191,6 +223,7 @@ export function renderDraft({ year, index, getSeason }) {
       h('p', { class: 'clock-label' }, 'On the clock'),
       h('p', { class: 'clock-name' }, P.get(t.player)?.name),
       h('p', { class: 'clock-sub' }, `${roundName(t)} · pick ${t.n} of ${status.turns.length}`),
+      h('p', { class: 'clock-what' }, D.ROUND_KINDS[t.kind].pool),
       upcoming.length ? h('div', { class: 'up-next' }, h('span', { class: 'muted' }, 'Up next:'),
         upcoming.map((u) => h('span', { class: `chip${u.round !== t.round ? ' next-round' : ''}`, style: { '--c': P.get(u.player)?.color } },
           h('span', { class: 'dot', 'aria-hidden': 'true' }), P.get(u.player)?.name))) : null);
@@ -218,7 +251,10 @@ export function renderDraft({ year, index, getSeason }) {
     const t = status.next;
     const pool = status.available;
     const q = st.search.trim().toLowerCase();
-    const filter = t.rookie ? 'rookies' : st.filter;
+    // Main and rookie rounds already list only the right mushers; the Red
+    // Lantern round takes anyone, so it gets the filters.
+    const filtered = t.kind === 'redLantern';
+    const filter = filtered ? st.filter : 'all';
     const list = pool
       .filter((m) => filter === 'all' || (filter === 'rookies' ? m.rookie : !m.rookie))
       .filter((m) => !q || m.name.toLowerCase().includes(q) || String(m.bib ?? '') === q)
@@ -228,13 +264,13 @@ export function renderDraft({ year, index, getSeason }) {
       oninput: (e) => { st.search = e.target.value; const pos = e.target.selectionStart; draw(); const el = root.querySelector('.draft-search'); el?.focus(); el?.setSelectionRange(pos, pos); },
     });
     const filterBtn = (key, label) => h('button', {
-      type: 'button', class: `filter${filter === key ? ' active' : ''}`, 'aria-pressed': String(filter === key), disabled: t.rookie,
+      type: 'button', class: `filter${filter === key ? ' active' : ''}`, 'aria-pressed': String(filter === key),
       onclick: () => { st.filter = key; draw(); },
     }, label);
     return h('section', { class: 'card draft-pool' },
-      h('h2', null, t.rookie ? 'Available rookies' : 'Available mushers'),
+      h('h2', null, { main: 'Available veterans', rookie: 'Available rookies', redLantern: 'Anyone left' }[t.kind]),
       h('div', { class: 'filters' }, search,
-        t.rookie ? h('span', { class: 'muted' }, 'Rookie round: rookies only') : [filterBtn('all', 'All'), filterBtn('vets', 'Veterans'), filterBtn('rookies', 'Rookies')],
+        filtered ? [filterBtn('all', 'All'), filterBtn('vets', 'Veterans'), filterBtn('rookies', 'Rookies')] : null,
         h('span', { class: 'count muted' }, `${list.length} of ${pool.length}`)),
       list.length ? h('ul', { class: 'pool-list' }, list.map((m) => {
         const past = D.pastFor(st.past, m);
@@ -252,7 +288,7 @@ export function renderDraft({ year, index, getSeason }) {
   // on the same board, with no draft controls.
   function handPicksStatus() {
     const set = D.draftSettings(st.data.config);
-    const slots = slotsFor(set.mainPicks, set.rookiePicks);
+    const slots = slotsFor(set.mainPicks, set.rookiePicks, set.redLanternPicks);
     const order = st.data.config.players.map((p) => p.id);
     const made = [];
     for (const e of st.data.picks.picks ?? []) {
@@ -261,7 +297,7 @@ export function renderDraft({ year, index, getSeason }) {
         if (id) made.push({ round: i + 1, player: e.player, slot, musher: id });
       });
     }
-    const turns = slots.map((slot, i) => ({ round: i + 1, slot, rookie: !slot.startsWith('main') }));
+    const turns = slots.map((slot, i) => ({ round: i + 1, slot, kind: D.kindOf(slot) }));
     const guesses = Object.fromEntries(order.map((id) => [id, (st.data.picks.picks ?? []).find((p) => p.player === id)?.finishGuess ?? null]));
     return { stage: 'locked', order, made, turns, next: null, rounds: slots.length, guesses, legacy: true };
   }
@@ -278,7 +314,7 @@ export function renderDraft({ year, index, getSeason }) {
       h('div', { class: 'table-wrap' }, h('table', { class: 'board-table' },
         h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Round'), order.map((id) => h('th', { scope: 'col', style: { '--c': P.get(id)?.color } }, nameTag(P.get(id)))))),
         h('tbody', null, rounds.map((r) => h('tr', null,
-          h('th', { scope: 'row' }, slotOf(r)?.rookie ? slotLabel(slotOf(r).slot) : `Round ${r}`),
+          h('th', { scope: 'row' }, slotOf(r)?.kind === 'main' ? `Top musher ${r}` : slotLabel(slotOf(r)?.slot ?? '')),
           order.map((id) => {
             const p = cell.get(`${r}:${id}`);
             const onClock = status.next && status.next.round === r && status.next.player === id;
@@ -347,7 +383,7 @@ export function renderDraft({ year, index, getSeason }) {
     if (!organizer() && !st.data.picks.locked) {
       parts.push(h('p', { class: 'muted viewer-note' }, 'Following along: this board refreshes itself and runs about a minute behind the organizer’s screen.'));
     }
-    const handPicked = (st.data.picks.picks ?? []).some((p) => p.main?.length || p.rookiePrimary || p.rookieBackup);
+    const handPicked = (st.data.picks.picks ?? []).some((p) => p.main?.length || p.rookiePrimary || p.rookieBackup || p.redLantern);
     if (status.stage === 'draw' && handPicked) {
       const hs = handPicksStatus();
       parts.push(h('p', { class: 'muted' }, st.data.picks.locked
@@ -357,12 +393,12 @@ export function renderDraft({ year, index, getSeason }) {
     } else if (status.stage === 'draw') parts.push(drawStage());
     else {
       if (status.stage === 'picking') {
-        parts.push(clock(status));
+        parts.push(clock(status), planStrip(status));
         if (organizer()) parts.push(confirmBar(status));
         if (!status.made.length) parts.push(orderPanel(status));
         parts.push(h('div', { class: 'draft-cols' }, available(status), boardPanel(status)));
       } else {
-        parts.push(boardPanel(status), guessPanel(status), orderPanel(status));
+        parts.push(planStrip(status), boardPanel(status), guessPanel(status), orderPanel(status));
       }
     }
     parts.push(startOverPanel());

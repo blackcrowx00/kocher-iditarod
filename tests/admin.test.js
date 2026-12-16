@@ -108,7 +108,8 @@ test('an open draft can be filled in one player at a time, and partly', () => {
   const season = { ...s, picks, standings: null };
   assert.deepEqual(validateSeason(season).errors, []);
   assert.equal(seasonPhase(assembleSeason({ config: s.config, roster: s.roster, picks })), PHASE.DRAFTING);
-  for (const rows of Object.values(scoreSeason(season))) assert.ok(rows.every((r) => r.score == null));
+  // (Red Lantern is null: this season has no Red Lantern round.)
+  for (const rows of Object.values(scoreSeason(season)).filter(Boolean)) assert.ok(rows.every((r) => r.score == null));
 });
 
 test('every pick change is logged with who, which pick, from and to', () => {

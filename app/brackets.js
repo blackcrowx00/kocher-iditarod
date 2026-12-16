@@ -1,5 +1,6 @@
-// The four brackets: titles, one-line rules, scoring, and compact summaries.
-import { scoreTotal, scoreBestMusher, scoreRookie, scoreFinishTime, scratchPenalty, starterCount, STATUS } from '../lib/scoring.js';
+// The brackets: titles, one-line rules, scoring, and compact summaries.
+// A bracket with `enabled` only shows in seasons where it returns true.
+import { scoreTotal, scoreBestMusher, scoreRookie, scoreRedLantern, scoreFinishTime, scratchPenalty, starterCount, hasRedLantern, STATUS } from '../lib/scoring.js';
 import { formatDuration, formatGuess } from '../lib/format.js';
 
 export function posLabel(m) {
@@ -59,8 +60,19 @@ export const BRACKETS = [
     score: scoreRookie,
     summary: (row) => {
       const active = row.active === 'backup' ? row.backup : row.primary;
+      if (!active) return { score: '—', detail: 'No rookie picked yet' };
       return { score: posLabel(active), detail: `${active.name}${row.active === 'backup' ? ' (backup)' : ''}` };
     },
+  },
+  {
+    key: 'redLantern',
+    route: 'lantern',
+    icon: '🏮',
+    title: 'Red Lantern',
+    enabled: hasRedLantern,
+    rule: () => 'Pick who will finish last. Whoever’s musher is furthest back wins; the official Red Lantern beats everyone. A scratch ranks below every musher still in the race.',
+    score: scoreRedLantern,
+    summary: (row) => ({ score: posLabel(row.musher), detail: row.musher?.name ?? '' }),
   },
   {
     key: 'finishTime',
@@ -76,4 +88,6 @@ export const BRACKETS = [
 ];
 
 export const bracketByRoute = (route) => BRACKETS.find((b) => b.route === route);
+export const bracketOn = (b, season) => !b.enabled || b.enabled(season);
+export const bracketsFor = (season) => BRACKETS.filter((b) => bracketOn(b, season));
 export { guessFromSeconds };

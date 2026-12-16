@@ -364,6 +364,7 @@ export function renderAdmin({ onSaved } = {}) {
     const draft = config.draft ?? {};
     const mainCount = draft.mainPicks ?? 3;
     const rookieCount = draft.rookiePicks ?? 2;
+    const lanternCount = draft.redLanternPicks ?? 0;
     const names = new Map(config.players.map((p) => [p.id, p.name]));
     const byId = new Map(roster.mushers.map((m) => [m.id, m]));
     const sorted = [...roster.mushers].sort((a, b) => a.name.localeCompare(b.name));
@@ -371,17 +372,19 @@ export function renderAdmin({ onSaved } = {}) {
 
     const takenBy = new Map(); // musher -> player
     for (const p of picks.picks) {
-      for (const id of [...(p.main ?? []), p.rookiePrimary, p.rookieBackup]) if (id) takenBy.set(id, p.player);
+      for (const id of [...(p.main ?? []), p.rookiePrimary, p.rookieBackup, p.redLantern]) if (id) takenBy.set(id, p.player);
     }
 
-    const select = (player, current, { rookiesOnly }) => h('select', null,
+    // kind: 'main' (veterans only), 'rookie' (rookies only) or 'any' (Red Lantern).
+    const select = (player, current, { kind }) => h('select', null,
       h('option', { value: '' }, '— none —'),
-      sorted.filter((m) => !rookiesOnly || m.rookie || m.id === current).map((m) => {
+      sorted.filter((m) => m.id === current || kind === 'any' || (kind === 'rookie' ? m.rookie : !m.rookie)).map((m) => {
         const other = takenBy.get(m.id);
         const notes = [];
         if (m.class === 'expedition') notes.push('Expedition Class');
         if (m.withdrawn) notes.push('withdrew');
-        if (rookiesOnly && !m.rookie) notes.push('not a rookie');
+        if (kind === 'rookie' && !m.rookie) notes.push('not a rookie');
+        if (kind === 'main' && m.rookie) notes.push('rookie');
         if (other && other !== player && draft.exclusive) notes.push(`taken by ${names.get(other) ?? other}`);
         const blocked = m.id !== current && (notes.length > 0);
         return h('option', { value: m.id, selected: m.id === current, disabled: blocked }, notes.length ? `${m.name} (${notes.join(', ')})` : m.name);
@@ -389,19 +392,21 @@ export function renderAdmin({ onSaved } = {}) {
 
     const cards = config.players.map((player) => {
       const mine = picks.picks.find((p) => p.player === player.id) ?? { main: [] };
-      const mains = Array.from({ length: mainCount }, (_, i) => select(player.id, mine.main?.[i] ?? null, { rookiesOnly: false }));
-      const rookies = rookieCount > 0 ? [select(player.id, mine.rookiePrimary ?? null, { rookiesOnly: true })] : [];
-      if (rookieCount > 1) rookies.push(select(player.id, mine.rookieBackup ?? null, { rookiesOnly: true }));
+      const mains = Array.from({ length: mainCount }, (_, i) => select(player.id, mine.main?.[i] ?? null, { kind: 'main' }));
+      const rookies = rookieCount > 0 ? [select(player.id, mine.rookiePrimary ?? null, { kind: 'rookie' })] : [];
+      if (rookieCount > 1) rookies.push(select(player.id, mine.rookieBackup ?? null, { kind: 'rookie' }));
+      const lantern = lanternCount > 0 ? select(player.id, mine.redLantern ?? null, { kind: 'any' }) : null;
       const days = numberInput(mine.finishGuess?.days, { max: 30 });
       const hours = numberInput(mine.finishGuess?.hours, { max: 23 });
       const reason = h('input', { type: 'text', placeholder: locked ? 'Required: why the change?' : 'Optional' });
-      const needsReplacement = [...(mine.main ?? []), mine.rookiePrimary, mine.rookieBackup].filter((id) => byId.get(id)?.withdrawn);
+      const needsReplacement = [...(mine.main ?? []), mine.rookiePrimary, mine.rookieBackup, mine.redLantern].filter((id) => byId.get(id)?.withdrawn);
       return h('div', { class: 'pick-card', style: { '--c': player.color } },
         h('h3', null, player.name),
         needsReplacement.length ? h('p', { class: 'warn' }, `Needs a replacement for ${needsReplacement.map((id) => byId.get(id).name).join(', ')} (withdrew before the start).`) : null,
         h('div', { class: 'pick-grid' },
           mains.map((s, i) => field(A.slotLabel(`main${i + 1}`), s)),
-          rookies.map((s, i) => field(A.slotLabel(i === 0 ? 'rookiePrimary' : 'rookieBackup'), s))),
+          rookies.map((s, i) => field(A.slotLabel(i === 0 ? 'rookiePrimary' : 'rookieBackup'), s)),
+          lantern ? field(A.slotLabel('redLantern'), lantern) : null),
         h('div', { class: 'row-2' }, field('Finish guess: days', days), field('Hours', hours)),
         field(locked ? 'Reason (the draft is locked)' : 'Reason', reason),
         h('div', { class: 'actions' }, button(`Save ${player.name}’s picks`, () => busy(async () => {
@@ -411,6 +416,7 @@ export function renderAdmin({ onSaved } = {}) {
             main: mains.map((s) => s.value || null),
             rookiePrimary: rookies[0]?.value || null,
             rookieBackup: rookies[1]?.value || null,
+            redLantern: lantern?.value || null,
             finishGuess: d == null && hr == null ? null : { days: d ?? 0, hours: hr ?? 0 },
           };
           const r = A.setPlayerPicks(picks, roster, player.id, next, { reason: reason.value, at: now() });
