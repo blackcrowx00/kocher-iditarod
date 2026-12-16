@@ -1,0 +1,98 @@
+// The scraper command end to end, on a temporary copy of a season, reading
+// saved pages instead of iditarod.com.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { ROOT } from '../scripts/load-seasons.js';
+import { run } from '../scraper/run.js';
+
+const FIX = path.join(ROOT, 'tests/fixtures/iditarod');
+const quiet = () => {};
+
+function tempSeason({ year = 2027, config = {}, roster = { mushers: [] }, files = {} } = {}) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'scrape-'));
+  const dir = path.join(root, 'seasons', String(year));
+  fs.mkdirSync(dir, { recursive: true });
+  const base = JSON.parse(fs.readFileSync(path.join(ROOT, 'seasons/2026/config.json'), 'utf8'));
+  const write = (name, value) => fs.writeFileSync(path.join(dir, name), JSON.stringify(value, null, 2) + '\n');
+  fs.writeFileSync(path.join(root, 'seasons/index.json'), JSON.stringify({ current: year, seasons: [year] }));
+  write('config.json', { ...base, year, status: 'upcoming', ...config });
+  write('roster.json', roster);
+  for (const [name, value] of Object.entries(files)) write(name, value);
+  const read = (name) => (fs.existsSync(path.join(dir, name)) ? JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')) : null);
+  const stat = (name) => fs.statSync(path.join(dir, name)).mtimeMs;
+  return { root, dir, read, stat };
+}
+
+test('before the race: the musher list fills the roster, and a second run writes nothing', async () => {
+  const s = tempSeason({ config: { race: { start: '2027-03-06', end: '2027-03-24' } } });
+  const args = ['--root', s.root, '--today', '2027-01-15', '--roster-file', path.join(FIX, 'mushers-list-2027-2026-12-15.html')];
+  const first = await run(args, quiet);
+  assert.ok(first.ok);
+  assert.deepEqual(first.wrote, ['roster.json']);
+  assert.equal(s.read('roster.json').mushers.length, 36);
+  const second = await run(args, quiet);
+  assert.deepEqual(second.wrote, []);
+  assert.ok(fs.existsSync(path.join(s.root, 'scraper/output/musher-list.html')), 'the page is saved for debugging');
+  assert.ok(fs.existsSync(path.join(s.root, 'scraper/output/report.json')));
+});
+
+test('during the race: standings are written, with the winner’s time; outside the window nothing runs', async () => {
+  const roster = JSON.parse(fs.readFileSync(path.join(ROOT, 'seasons/2026/roster.json'), 'utf8'));
+  const s = tempSeason({ year: 2026, roster, config: { race: { start: '2026-03-07', end: '2026-03-25' } } });
+  const page = ['--standings-file', path.join(FIX, 'standings-2026-final.html')];
+  const during = await run(['--root', s.root, '--today', '2026-03-20', '--now', '2026-03-20T21:00:00.000Z', ...page], quiet);
+  assert.ok(during.ok);
+  assert.deepEqual(during.wrote.sort(), ['roster.json', 'standings.json']);
+  const st = s.read('standings.json');
+  assert.equal(st.winnerElapsedSeconds, 804771);
+  assert.equal(st.updated, '2026-03-20T21:00:00.000Z');
+  assert.equal(st.asOf, 'March 20, 2026 20:11:53');
+  const after = await run(['--root', s.root, '--today', '2026-03-26', ...page], quiet);
+  assert.deepEqual([after.plan.standings, after.wrote], [false, []]);
+});
+
+test('a scrape that looks wrong is refused: nothing is written and the run reports failure', async () => {
+  const roster = JSON.parse(fs.readFileSync(path.join(ROOT, 'seasons/2026/roster.json'), 'utf8'));
+  const good = { updated: 'x', asOf: null, source: null, winnerElapsedSeconds: null, standings: roster.mushers.filter((m) => m.class !== 'expedition').slice(0, 30).map((m, i) => ({ id: m.id, pos: i + 1, status: 'Racing', checkpoint: 'Ruby' })) };
+  const s = tempSeason({ year: 2026, roster, files: { 'standings.json': good }, config: { race: { start: '2026-03-07', end: '2026-03-25' } } });
+  const broken = path.join(s.root, 'broken.html');
+  fs.writeFileSync(broken, '<h2>Finished</h2><table><tr><th>Pos</th><th>Musher</th></tr><tr><td>1</td><td>Jessie Holmes</td></tr></table>');
+  const before = fs.readFileSync(path.join(s.dir, 'standings.json'), 'utf8');
+  const out = await run(['--root', s.root, '--today', '2026-03-15', '--standings-file', broken], quiet);
+  assert.equal(out.ok, false);
+  assert.match(out.standings.errors.join(), /disappeared from the standings at once/);
+  assert.deepEqual(out.wrote, []);
+  assert.equal(fs.readFileSync(path.join(s.dir, 'standings.json'), 'utf8'), before);
+});
+
+test('a frozen season is left alone, and --dry-run writes nothing', async () => {
+  const frozen = tempSeason({ files: { 'final.json': { standings: [] } } });
+  const r1 = await run(['--root', frozen.root, '--only', 'roster', '--roster-file', path.join(FIX, 'mushers-list-2027-2026-12-15.html')], quiet);
+  assert.deepEqual([r1.plan.roster, r1.wrote], [false, []]);
+  const dry = tempSeason();
+  const r2 = await run(['--root', dry.root, '--dry-run', '--roster-file', path.join(FIX, 'mushers-list-2027-2026-12-15.html')], quiet);
+  assert.deepEqual(r2.wrote, ['roster.json'], 'it reports what it would write');
+  assert.deepEqual(dry.read('roster.json'), { mushers: [] }, 'but writes nothing');
+});
+
+test('a scrape that would add a new problem to the season is refused (the same checks as CI)', async () => {
+  // A drafted musher shows up as Expedition Class while the draft is still
+  // open, which validation refuses; the scrape must not save that.
+  const roster = { mushers: [{ id: 'thomas-waerner', name: 'Thomas Waerner', rookie: false }, { id: 'jessie-holmes', name: 'Jessie Holmes', rookie: false }] };
+  const picks = { locked: false, picks: [{ player: 'ryan', main: ['thomas-waerner'] }] };
+  const s = tempSeason({ year: 2026, roster, files: { 'picks.json': picks }, config: { race: { start: '2026-03-07', end: '2026-03-25' } } });
+  const out = await run(['--root', s.root, '--today', '2026-03-20', '--standings-file', path.join(FIX, 'standings-2026-final.html')], quiet);
+  assert.equal(out.ok, false);
+  assert.match(out.standings.errors.join(), /Expedition Class and can't be drafted/);
+  assert.deepEqual(out.wrote, []);
+});
+
+test('--check reads both pages for a year and reports what it found, writing nothing', async () => {
+  const lines = [];
+  const out = await run(['--check', '--year', '2026', '--roster-file', path.join(FIX, 'mushers-list-2026-final.html'), '--standings-file', path.join(FIX, 'standings-2026-final.html')], (l) => lines.push(l));
+  assert.deepEqual([out.ok, out.entrants, out.withdrawn, out.standingsRows], [true, 37, 5, 37]);
+  assert.match(lines.join('\n'), /29 finished, 0 racing, 5 scratched, 3 Expedition/);
+});

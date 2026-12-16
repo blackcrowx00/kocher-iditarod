@@ -19,7 +19,7 @@ Family Iditarod draft and scoreboard for 4 family members in different cities. T
 - `seasons/<year>/`      `config.json`, `roster.json`, `draft.json`, `picks.json`, `standings.json` (scraper), `overrides.json` (hand fixes, admin only), `final.json` (frozen)
 - `seasons/index.json`   list of seasons and which one is current
 - `scripts/`             Node-only tools: local preview server, season loader, CI season check
-- `scraper/`             scrape, validate, saved HTML fixtures (Phase 4; the old `scrape-standings.cjs` runs until then)
+- `scraper/`             Node-only: `html.js` (table reader), `iditarod.js` (page parsers), `run.js` (CLI the workflow runs; `--check --year <y>` to test pages). The validation rules live in `lib/scrape.js`; page fixtures in `tests/fixtures/iditarod/`
 - `tests/`               unit tests and scraper fixture tests
 - `docs/`                rules, decisions, roadmap, plan
 

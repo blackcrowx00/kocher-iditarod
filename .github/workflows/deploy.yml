@@ -3,15 +3,15 @@ name: Test and deploy
 # Tests and season checks run on every push and pull request.
 # The site deploys only from main, and only after they pass.
 # Requires Settings > Pages > Source = "GitHub Actions".
-# Commits made by the scraper's bot token don't trigger `push`, so a finished
-# scrape triggers this workflow through `workflow_run` instead.
+# Commits made by the scraper's bot token don't trigger `push`, so the scraper
+# starts this workflow itself (workflow_dispatch) after it commits.
+# If the deploy step fails, start a fresh run (Run workflow on main) rather
+# than re-running the failed job: deploy-pages refuses a run with more than
+# one uploaded copy of the site.
 on:
   push:
   pull_request:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Scrape Iditarod Standings"]
-    types: [completed]
 
 permissions:
   contents: read
@@ -26,8 +26,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: lts/*
       - run: npm ci
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

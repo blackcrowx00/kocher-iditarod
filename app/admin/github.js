@@ -126,5 +126,16 @@ export function createGitHub({ token, owner, repo, branch = 'main', fetchImpl = 
     readJson,
     commit,
     runWorkflow: (file) => call('POST', `${base}/actions/workflows/${encodeURIComponent(file)}/dispatches`, { ref: branch }, 'start the scraper'),
+    // Is the scheduled job on, and how did its last run go?
+    async workflowStatus(file) {
+      const wf = await call('GET', `${base}/actions/workflows/${encodeURIComponent(file)}`, null, 'check the scraper');
+      const runs = await call('GET', `${base}/actions/workflows/${encodeURIComponent(file)}/runs?per_page=1`, null, 'check the scraper');
+      const r = runs?.workflow_runs?.[0];
+      return {
+        state: wf.state, // active | disabled_inactivity | disabled_manually
+        lastRun: r ? { status: r.status, conclusion: r.conclusion, at: r.run_started_at ?? r.created_at, url: r.html_url } : null,
+      };
+    },
+    enableWorkflow: (file) => call('PUT', `${base}/actions/workflows/${encodeURIComponent(file)}/enable`, null, 'turn the scraper back on'),
   };
 }

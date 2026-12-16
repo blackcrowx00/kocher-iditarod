@@ -45,16 +45,17 @@ Notes for later phases:
 - "Run the scraper now" starts `scrape-standings.yml`, which is still the old scraper writing the root `standings.json` until Phase 4.
 - Only people who can push to the repository can make a working token (repository owner or collaborators).
 
-## Phase 4: Scraper rebuild  [ ] (1 session)
-- [ ] Fixtures: 2026 snapshots from git history plus saved HTML of the 2026 standings page (fetched by an Action)
-- [ ] Parse by column header; capture bib, status, checkpoint, finish time where shown
-- [ ] Validation: reject duplicate positions, junk names, sudden count drops; keep last good data; save raw HTML
-- [ ] Vanished starters become Scratched; the winner's time fills the Finish Time bracket
-- [ ] Roster scrape from the musher list (`/race/<year>/mushers/list/`; confirmed reachable from Actions on 2026-12-15, with saved pages in `tests/fixtures/iditarod/`); re-run until draft night; standings scrape scheduled only between race dates in config; commits only on real changes
-- [ ] Check that the scheduled workflow is enabled before race week
-- [ ] Move the workflows' actions off Node 20 (GitHub warns it's deprecated) to their current major versions
+## Phase 4: Scraper rebuild  [x] (1 session, 2026-12-16)
+- [x] Fixtures: 50 distinct 2026 snapshots from git history, plus the official 2024, 2025 and 2026 final standings pages and the 2026 and 2027 musher lists (fetched once by an Action on 2026-12-16, now in `tests/fixtures/iditarod/`)
+- [x] Parse by column header (`scraper/html.js`, `scraper/iditarod.js`); capture Iditarod's musher number, bib, status, checkpoint, rookie flag, Expedition section and elapsed time
+- [x] Validation (`lib/scrape.js`): reject junk names, duplicate musher or position, a racer with no position, a finisher going backwards, too many mushers vanishing at once, an empty page; keep the last good data; raw pages saved as a 30-day Actions artifact
+- [x] Vanished starters become Scratched; the winner's time fills the Finish Time bracket; Expedition mushers are flagged and left out
+- [x] Roster scrape from the musher list: adds new entrants, follows official rookie status and bibs, marks withdrawals; never renames or removes anyone. Daily before the race, every 30 minutes from the race start date to the last day set in config (race dates set from Organizer tools); commits only on real changes, then starts a deploy
+- [x] Organizer tools show whether automatic runs are on (GitHub turns them off after 60 days without activity) with a button to turn them back on, plus the last run and what the scraper will do today
+- [x] `actions/checkout` and `actions/setup-node` moved to v5 (Node 24). The Pages and artifact actions stay on their current majors until a newer one is confirmed
+- [x] "Test reading iditarod.com" option on the workflow (and `node scraper/run.js --check --year <y>`) to confirm the pages still parse, without saving anything
 
-Done when: replaying every 2026 snapshot gives sane standings, and the 2027 roster scrapes.
+Done when: replaying every 2026 snapshot gives sane standings (done: 41 accepted, 8 malformed snapshots refused, final scratches match), and the 2027 roster scrapes. **Still to do after merging:** create the 2027 season in Organizer tools, set race dates, and run the scraper once to fill the roster.
 
 ## Phase 5: Draft Room  [ ] (1-2 sessions)
 - [ ] Order draw with on-screen reveal; rolls saved in the draft log

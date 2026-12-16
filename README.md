@@ -17,7 +17,7 @@ A scratched musher scores the number of starters + 10. Full rules: [`docs/RULES.
 ## How it works
 - The site is plain HTML, CSS, and JavaScript on GitHub Pages. There's no server and nothing to pay for.
 - Each season lives in `seasons/<year>/`: settings, the musher roster, picks, and standings, all as JSON files.
-- During the race, a GitHub Action reads the public standings on iditarod.com and saves them to the season's folder.
+- A GitHub Action reads iditarod.com: the musher list once a day before the race (new entrants, rookie status, bibs, withdrawals), then the public standings every 30 minutes between the race dates set in Organizer tools. It checks every scrape, keeps the last good data if a page looks wrong, and saves only real changes. To test that the pages still read correctly, run the workflow with "Test reading iditarod.com" set to a year, or `node scraper/run.js --check --year <year>` locally.
 - Every push runs the tests and checks that every pick is a real musher. The site deploys only if both pass.
 
 Nothing changes in the code from year to year. A new season is a new folder, created from the organizer tools (**Organizer tools** in the site's footer, `#/admin`).

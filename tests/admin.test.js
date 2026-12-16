@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   newSeason, setCurrentSeason, addMushers, updateMusher, removeMusher, setPlayers,
-  setPlayerPicks, setLocked, setWinnerTime, setMusherOverride, freezeSeason, seasonPaths, toJson, emptyPicks, slotsFor,
+  setPlayerPicks, setLocked, setWinnerTime, setMusherOverride, freezeSeason, seasonPaths, toJson, emptyPicks, slotsFor, setRaceDates,
 } from '../lib/admin.js';
 import { assembleSeason, applyOverrides, seasonPhase, PHASE } from '../lib/season.js';
 import { validateSeason } from '../lib/validate.js';
@@ -214,4 +214,21 @@ test('a fourth main pick is saved and logged when the config allows four', () =>
   const { picks, changed } = setPlayerPicks(emptyPicks(), s.roster, 'p1', { main: ['ann', 'bob', 'cy', 'ed'], rookiePrimary: null, rookieBackup: null }, { at: AT });
   assert.deepEqual(picks.picks[0].main, ['ann', 'bob', 'cy', 'ed']);
   assert.deepEqual(changed.map((c) => c.slot), ['main1', 'main2', 'main3', 'main4']);
+});
+
+test('race dates: both needed, in order, in the season’s year; clearing removes them', () => {
+  const config = { year: 2027, players: [] };
+  assert.deepEqual(setRaceDates(config, { start: '2027-03-06', end: '2027-03-24' }).race, { start: '2027-03-06', end: '2027-03-24' });
+  assert.throws(() => setRaceDates(config, { start: '2027-03-06', end: '' }), /both dates/);
+  assert.throws(() => setRaceDates(config, { start: '2027-03-24', end: '2027-03-06' }), /on or after/);
+  assert.throws(() => setRaceDates(config, { start: '2026-03-06', end: '2027-03-24' }), /has to start in 2027/);
+  assert.equal(setRaceDates({ ...config, race: { start: '2027-03-06', end: '2027-03-24' } }, null).race, undefined);
+});
+
+test('validation catches broken race dates in a season file', () => {
+  const s = fixtureSeason();
+  s.config.race = { start: '2027-03-24', end: '2027-03-06' };
+  assert.match(validateSeason(s).errors.join(), /ends before it starts/);
+  s.config.race = { start: 'March 6' };
+  assert.match(validateSeason(s).errors.join(), /needs start and end dates/);
 });

@@ -9,7 +9,8 @@ import { loadSettings, saveSettings, clearSettings, guessRepo, TOKEN_PAGE } from
 import * as A from '../../lib/admin.js';
 import { assembleSeason, seasonPhase, PHASE } from '../../lib/season.js';
 import { validateSeason } from '../../lib/validate.js';
-import { formatDuration, formatGuess } from '../../lib/format.js';
+import { formatDuration, formatGuess, timeAgo } from '../../lib/format.js';
+import { scrapePlan } from '../../lib/scrape.js';
 
 const KEYS = ['config', 'roster', 'picks', 'standings', 'overrides', 'final'];
 const SCRAPER_WORKFLOW = 'scrape-standings.yml';
@@ -101,6 +102,8 @@ export function renderAdmin({ onSaved } = {}) {
     st.year = y;
     st.files = Object.fromEntries(KEYS.map((k, i) => [k, got[i] ?? { sha: null, value: null }]));
     st.drafts = {};
+    // The scraper's state is nice to have; a failure here doesn't stop the page.
+    st.scraper = await st.gh.workflowStatus(SCRAPER_WORKFLOW).catch((err) => ({ error: err.message }));
   }
 
   // changes: { index?, config?, roster?, ... } new values (null deletes the file).
@@ -262,10 +265,6 @@ export function renderAdmin({ onSaved } = {}) {
         busy(() => save('Reopen the season', { final: null, config: { ...config, status: 'live' } }));
       }, { disabled: !hasLive }));
     }
-    actions.push(button('Run the scraper now', () => busy(async () => {
-      await st.gh.runWorkflow(SCRAPER_WORKFLOW);
-      st.flash = { kind: 'ok', text: 'The scraper has started. New standings show up in a few minutes.' };
-    })));
 
     return h('section', { class: 'card admin-card' },
       h('h2', null, 'Season'),
@@ -278,6 +277,47 @@ export function renderAdmin({ onSaved } = {}) {
         : null,
       h('div', { class: 'actions' }, actions),
       fold('new-season', 'Start a new season', createForm));
+  }
+
+  function scraperSection() {
+    const config = val('config');
+    const race = config.race ?? {};
+    const start = h('input', { type: 'date', value: race.start ?? '' });
+    const end = h('input', { type: 'date', value: race.end ?? '' });
+    const plan = scrapePlan(config, { today: now().slice(0, 10), frozen: !!val('final') });
+    const s = st.scraper ?? {};
+    const run = s.lastRun;
+    const result = !run ? 'No runs yet.'
+      : run.status !== 'completed' ? `Running now (started ${timeAgo(run.at, Date.now())}).`
+        : `${run.conclusion === 'success' ? 'Worked' : 'Failed, nothing was saved'} · ${timeAgo(run.at, Date.now())}.`;
+    const off = s.state && s.state !== 'active';
+    const isCurrent = st.year === st.index.value.current;
+
+    return h('section', { class: 'card admin-card' },
+      h('h2', null, 'Scraper'),
+      h('p', { class: 'muted' }, 'It reads the public musher list and standings on iditarod.com. Before the race it checks the musher list once a day (new entrants, withdrawals, rookies, bibs). From the race start through the last day it checks the standings every 30 minutes. It only ever saves data that passes every check.'),
+      isCurrent ? h('p', null, h('strong', null, 'Right now: '), plan.reason) : h('p', { class: 'muted' }, `The scraper works on the current season (${st.index.value.current}).`),
+      s.error ? h('p', { class: 'warn' }, `Couldn’t check the scraper: ${s.error}`) : null,
+      s.state ? h('p', null, h('strong', null, 'Automatic runs: '), off ? 'off.' : 'on.',
+        off ? ' GitHub turns scheduled jobs off after 60 days without activity in the repository.' : null) : null,
+      s.state ? h('p', null, h('strong', null, 'Last run: '), result, ' ',
+        run?.url ? h('a', { class: 'tap-link', href: run.url, target: '_blank', rel: 'noopener' }, 'Details on GitHub') : null) : null,
+      h('div', { class: 'actions' },
+        off ? button('Turn automatic runs back on', () => busy(async () => {
+          await st.gh.enableWorkflow(SCRAPER_WORKFLOW);
+          st.scraper = await st.gh.workflowStatus(SCRAPER_WORKFLOW);
+          st.flash = { kind: 'ok', text: 'Automatic scraping is on again.' };
+        }), { kind: 'primary' }) : null,
+        button('Run the scraper now', () => busy(async () => {
+          await st.gh.runWorkflow(SCRAPER_WORKFLOW);
+          st.scraper = await st.gh.workflowStatus(SCRAPER_WORKFLOW).catch(() => st.scraper);
+          st.flash = { kind: 'ok', text: 'The scraper has started. Anything new shows up in a few minutes; tap Reload from GitHub to see it here.' };
+        }))),
+      h('h3', null, 'Race dates'),
+      field('Race start', start, 'The ceremonial start day.'),
+      field('Last day to check standings', end, 'A few days after the expected last finisher.'),
+      h('div', { class: 'actions' },
+        button('Save race dates', () => busy(() => save('Race dates', { config: A.setRaceDates(config, { start: start.value, end: end.value }) })), { kind: 'primary' })));
   }
 
   function playersSection() {
@@ -515,7 +555,7 @@ export function renderAdmin({ onSaved } = {}) {
       connectionSection(),
     ];
     if (st.gh && st.index && val('config')) {
-      parts.push(seasonSection(), playersSection(), rosterSection(), picksSection(), resultsSection());
+      parts.push(seasonSection(), scraperSection(), playersSection(), rosterSection(), picksSection(), resultsSection());
     } else if (st.gh && st.index) {
       parts.push(h('p', { class: 'warn' }, `The ${st.year} season has no config.json.`));
     }

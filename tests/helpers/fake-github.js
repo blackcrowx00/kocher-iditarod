@@ -11,6 +11,8 @@ export class FakeGitHub {
     this.commits = new Map();
     this.trees = new Map();
     this.dispatches = [];
+    this.workflowState = 'active';
+    this.runs = [];
     this.requests = [];
     const tree = newSha();
     this.trees.set(tree, { ...files });
@@ -78,6 +80,14 @@ export class FakeGitHub {
     if (rest.startsWith('/actions/workflows/') && rest.endsWith('/dispatches') && method === 'POST') {
       const denied = writeNeeds('actions'); if (denied) return denied;
       this.dispatches.push({ workflow: decodeURIComponent(rest.split('/')[3]), ref: body.ref });
+      this.runs.unshift({ status: 'queued', conclusion: null, created_at: new Date().toISOString(), html_url: 'https://github.com/fam/runs/1' });
+      return new Response(null, { status: 204 });
+    }
+    if (/^\/actions\/workflows\/[^/]+$/.test(rest) && method === 'GET') return reply(200, { state: this.workflowState });
+    if (/^\/actions\/workflows\/[^/]+\/runs$/.test(rest) && method === 'GET') return reply(200, { workflow_runs: this.runs.slice(0, Number(u.searchParams.get('per_page') ?? 30)) });
+    if (/^\/actions\/workflows\/[^/]+\/enable$/.test(rest) && method === 'PUT') {
+      const denied = writeNeeds('actions'); if (denied) return denied;
+      this.workflowState = 'active';
       return new Response(null, { status: 204 });
     }
     return reply(404, { message: `Fake GitHub has no ${method} ${rest}` });

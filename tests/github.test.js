@@ -73,3 +73,14 @@ test('no network gets a plain-language error', async () => {
   const gh = createGitHub({ token: 't', owner: 'o', repo: 'r', fetchImpl: async () => { throw new TypeError('Failed to fetch'); } });
   await assert.rejects(gh.head(), (e) => e.kind === 'network');
 });
+
+test('the scraper’s schedule state and last run can be read, and a disabled schedule turned back on', async () => {
+  const { fake, gh } = setup();
+  fake.workflowState = 'disabled_inactivity';
+  assert.deepEqual(await gh.workflowStatus('scrape-standings.yml'), { state: 'disabled_inactivity', lastRun: null });
+  await gh.enableWorkflow('scrape-standings.yml');
+  await gh.runWorkflow('scrape-standings.yml');
+  const after = await gh.workflowStatus('scrape-standings.yml');
+  assert.equal(after.state, 'active');
+  assert.equal(after.lastRun.status, 'queued');
+});

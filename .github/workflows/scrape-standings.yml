@@ -1,38 +1,74 @@
 name: Scrape Iditarod Standings
 
+# Runs scraper/run.js for the current season. The season's race dates
+# (seasons/<year>/config.json, set from the organizer tools) decide what it
+# does: before the race it keeps the musher list current; during the race it
+# updates the standings; otherwise it does nothing. It commits only when
+# musher data changed and every check passed. A scrape that looks wrong fails
+# this run and saves nothing. The pages it read are kept for 30 days under the
+# run's artifacts.
 on:
   schedule:
-    # Runs every 3 hours during race month (March)
-    - cron: '0 */3 * 3 *'
-  workflow_dispatch: # allow manual trigger from GitHub Actions tab
+    - cron: '23 14 * * *'      # daily: the musher list (new entrants, withdrawals, bibs)
+    - cron: '7,37 * * 2-4 *'   # every 30 minutes, February to April: standings during the race dates
+  workflow_dispatch:           # "Run the scraper now" in the organizer tools
+    inputs:
+      check_year:
+        description: Only test that iditarod.com's pages for this year can be read (saves nothing)
+        required: false
+        default: ''
 
 permissions:
-  contents: write
+  contents: write   # commit the season files
+  actions: write    # start "Test and deploy" after a commit
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: '20'
-
-      - name: Install Playwright
-        run: |
-          npm install --no-save playwright
-          npx playwright install chromium --with-deps
-
-      - name: Scrape standings
-        run: node scrape-standings.cjs
-
-      - name: Commit standings data
+          node-version: lts/*
+      - name: Test reading iditarod.com
+        if: inputs.check_year != ''
+        run: node scraper/run.js --check --year "$CHECK_YEAR"
+        env:
+          CHECK_YEAR: ${{ inputs.check_year }}
+      - name: Scrape
+        if: inputs.check_year == ''
+        run: node scraper/run.js
+      - name: Keep the pages it read
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrape-${{ github.run_id }}
+          path: scraper/output/
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: Commit changes
+        id: commit
+        if: inputs.check_year == ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add standings.json
-          git diff --staged --quiet || git commit -m "Update standings $(date -u '+%Y-%m-%d %H:%M UTC')"
-          git push
+          git add seasons/
+          if git diff --staged --quiet; then echo "No changes to save."; exit 0; fi
+          git commit -q -m "$(jq -r '"Scrape \(.year): " + (.wrote | join(" and "))' scraper/output/report.json)"
+          for attempt in 1 2 3; do
+            if git pull --rebase -q && git push -q; then echo "committed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 10
+          done
+          exit 1
+      # Commits made with this workflow's token don't start other workflows by
+      # themselves, so start the tested deploy explicitly.
+      - name: Publish the site
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
