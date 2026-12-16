@@ -1,4 +1,221 @@
 {
   "source": "Admin page",
-  "mushers": []
+  "mushers": [
+    {
+      "id": "rohn-buser",
+      "name": "Rohn Buser",
+      "rookie": false,
+      "iditarodId": "284"
+    },
+    {
+      "id": "ebbe-pedersen",
+      "name": "Ebbe Pedersen",
+      "rookie": false,
+      "iditarodId": "1158"
+    },
+    {
+      "id": "virag-racz",
+      "name": "Virág Rácz",
+      "rookie": true,
+      "iditarodId": "1178"
+    },
+    {
+      "id": "jessie-royer",
+      "name": "Jessie Royer",
+      "rookie": false,
+      "iditarodId": "45"
+    },
+    {
+      "id": "lauro-eklund",
+      "name": "Lauro Eklund",
+      "rookie": false,
+      "iditarodId": "1134"
+    },
+    {
+      "id": "chloe-beatty",
+      "name": "Chloe Beatty",
+      "rookie": true,
+      "iditarodId": "1179"
+    },
+    {
+      "id": "jody-potts-joseph",
+      "name": "Jody Potts-Joseph",
+      "rookie": true,
+      "iditarodId": "1168"
+    },
+    {
+      "id": "eddie-burke-jr",
+      "name": "Eddie Burke, Jr.",
+      "rookie": false,
+      "iditarodId": "1125"
+    },
+    {
+      "id": "mats-pettersson",
+      "name": "Mats Pettersson",
+      "rookie": false,
+      "iditarodId": "978"
+    },
+    {
+      "id": "joseph-sabin",
+      "name": "Joseph Sabin",
+      "rookie": false,
+      "iditarodId": "1163"
+    },
+    {
+      "id": "jessie-holmes",
+      "name": "Jessie Holmes",
+      "rookie": false,
+      "iditarodId": "1052"
+    },
+    {
+      "id": "ryan-redington",
+      "name": "Ryan Redington",
+      "rookie": false,
+      "iditarodId": "83"
+    },
+    {
+      "id": "jonah-bacon",
+      "name": "Jonah Bacon",
+      "rookie": true,
+      "iditarodId": "1180"
+    },
+    {
+      "id": "joshua-robbins",
+      "name": "Joshua Robbins",
+      "rookie": true,
+      "iditarodId": "1136"
+    },
+    {
+      "id": "gunnar-johnson",
+      "name": "Gunnar Johnson",
+      "rookie": false,
+      "iditarodId": "808"
+    },
+    {
+      "id": "lev-shvarts",
+      "name": "Lev Shvarts",
+      "rookie": false,
+      "iditarodId": "982"
+    },
+    {
+      "id": "sarah-redington",
+      "name": "Sarah Redington",
+      "rookie": true,
+      "iditarodId": "1181"
+    },
+    {
+      "id": "erin-altemus",
+      "name": "Erin Altemus",
+      "rookie": true,
+      "iditarodId": "1138"
+    },
+    {
+      "id": "travis-beals",
+      "name": "Travis Beals",
+      "rookie": false,
+      "iditarodId": "394"
+    },
+    {
+      "id": "adam-lindenmuth",
+      "name": "Adam Lindenmuth",
+      "rookie": true,
+      "iditarodId": "1164"
+    },
+    {
+      "id": "isaac-redington",
+      "name": "Isaac Redington",
+      "rookie": true,
+      "iditarodId": "1173"
+    },
+    {
+      "id": "bailey-vitello",
+      "name": "Bailey Vitello",
+      "rookie": false,
+      "iditarodId": "1127"
+    },
+    {
+      "id": "jeremiah-ovard",
+      "name": "Jeremiah Ovard",
+      "rookie": true,
+      "iditarodId": "1174"
+    },
+    {
+      "id": "addieann-randall",
+      "name": "AddieAnn Randall",
+      "rookie": true,
+      "iditarodId": "1175"
+    },
+    {
+      "id": "amanda-otto",
+      "name": "Amanda Otto",
+      "rookie": false,
+      "iditarodId": "1112"
+    },
+    {
+      "id": "jeff-deeter",
+      "name": "Jeff Deeter",
+      "rookie": false,
+      "iditarodId": "290"
+    },
+    {
+      "id": "sydnie-bahl",
+      "name": "Sydnie Bahl",
+      "rookie": false,
+      "iditarodId": "1155"
+    },
+    {
+      "id": "riley-dyche",
+      "name": "Riley Dyche",
+      "rookie": false,
+      "iditarodId": "1080"
+    },
+    {
+      "id": "hunter-keefe",
+      "name": "Hunter Keefe",
+      "rookie": false,
+      "iditarodId": "1126"
+    },
+    {
+      "id": "mille-porsild",
+      "name": "Mille Porsild",
+      "rookie": false,
+      "iditarodId": "1077"
+    },
+    {
+      "id": "travis-vanderhoof",
+      "name": "Travis Vanderhoof",
+      "rookie": true,
+      "iditarodId": "1176"
+    },
+    {
+      "id": "isaac-teaford",
+      "name": "Isaac Teaford",
+      "rookie": true,
+      "iditarodId": "1135"
+    },
+    {
+      "id": "chad-stoddard",
+      "name": "Chad Stoddard",
+      "rookie": false,
+      "iditarodId": "1096"
+    },
+    {
+      "id": "matt-hall",
+      "name": "Matt Hall",
+      "rookie": false,
+      "iditarodId": "1044"
+    },
+    {
+      "id": "matthew-failor",
+      "name": "Matthew Failor",
+      "rookie": false,
+      "iditarodId": "389"
+    },
+    {
+      "id": "shane-blumentritt",
+      "name": "Shane Blumentritt",
+      "rookie": true,
+      "iditarodId": "1177"
+    }
+  ]
 }
