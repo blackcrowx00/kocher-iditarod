@@ -1,0 +1,594 @@
+{
+ "source": "iditarod.com/race/<year>/checkpoints/ (fetched 2026-12-16 by a one-time GitHub job)",
+ "notes": [
+  "Anchorage and Campbell Airstrip are the ceremonial start, not part of the timed race.",
+  "Willow has no coordinates on iditarod.com; 61.7448, -150.0531 (Willow Lake) is from Iditarod's own geographic-coordinates worksheet for teachers.",
+  "2025 started in Fairbanks because of poor snow; Kaltag, Eagle Island and Grayling were visited twice."
+ ],
+ "years": {
+  "2023": [
+   {
+    "n": 1,
+    "name": "Anchorage",
+    "lat": 61.2185,
+    "lon": -149.8812,
+    "ceremonial": true
+   },
+   {
+    "n": 2,
+    "name": "Campbell Airstrip",
+    "lat": 61.1562,
+    "lon": -149.7955,
+    "ceremonial": true
+   },
+   {
+    "n": 3,
+    "name": "Willow",
+    "lat": 61.7448,
+    "lon": -150.0531
+   },
+   {
+    "n": 4,
+    "name": "Yentna",
+    "lat": 61.7322,
+    "lon": -150.6789
+   },
+   {
+    "n": 5,
+    "name": "Skwentna",
+    "lat": 61.9651,
+    "lon": -151.1727
+   },
+   {
+    "n": 6,
+    "name": "Finger Lake",
+    "lat": 61.9793,
+    "lon": -152.0728
+   },
+   {
+    "n": 7,
+    "name": "Rainy Pass",
+    "lat": 62.0872,
+    "lon": -152.7232
+   },
+   {
+    "n": 8,
+    "name": "Rohn",
+    "lat": 62.3031,
+    "lon": -153.3788
+   },
+   {
+    "n": 9,
+    "name": "Nikolai",
+    "lat": 63.0133,
+    "lon": -154.375
+   },
+   {
+    "n": 10,
+    "name": "McGrath",
+    "lat": 62.9532,
+    "lon": -155.5959
+   },
+   {
+    "n": 11,
+    "name": "Takotna",
+    "lat": 62.9886,
+    "lon": -156.0641
+   },
+   {
+    "n": 12,
+    "name": "Ophir",
+    "lat": 63.146,
+    "lon": -156.5299
+   },
+   {
+    "n": 13,
+    "name": "Iditarod",
+    "lat": 62.5446,
+    "lon": -158.0984
+   },
+   {
+    "n": 14,
+    "name": "Shageluk",
+    "lat": 62.655,
+    "lon": -159.5323
+   },
+   {
+    "n": 15,
+    "name": "Anvik",
+    "lat": 62.6522,
+    "lon": -160.199
+   },
+   {
+    "n": 16,
+    "name": "Grayling",
+    "lat": 62.9054,
+    "lon": -160.0642
+   },
+   {
+    "n": 17,
+    "name": "Eagle Island",
+    "lat": 63.5612,
+    "lon": -159.5182
+   },
+   {
+    "n": 18,
+    "name": "Kaltag",
+    "lat": 64.3138,
+    "lon": -158.7257
+   },
+   {
+    "n": 19,
+    "name": "Unalakleet",
+    "lat": 63.8742,
+    "lon": -160.7863
+   },
+   {
+    "n": 20,
+    "name": "Shaktoolik",
+    "lat": 64.3519,
+    "lon": -161.1918
+   },
+   {
+    "n": 21,
+    "name": "Koyuk",
+    "lat": 64.9286,
+    "lon": -161.168
+   },
+   {
+    "n": 22,
+    "name": "Elim",
+    "lat": 64.6162,
+    "lon": -162.2494
+   },
+   {
+    "n": 23,
+    "name": "White Mountain",
+    "lat": 64.6798,
+    "lon": -163.4067
+   },
+   {
+    "n": 24,
+    "name": "Safety",
+    "lat": 64.4681,
+    "lon": -164.7519
+   },
+   {
+    "n": 25,
+    "name": "Nome",
+    "lat": 64.4964,
+    "lon": -165.3996
+   }
+  ],
+  "2024": [
+   {
+    "n": 1,
+    "name": "Anchorage",
+    "lat": 61.2185,
+    "lon": -149.8812,
+    "ceremonial": true
+   },
+   {
+    "n": 2,
+    "name": "Campbell Airstrip",
+    "lat": 61.1562,
+    "lon": -149.7955,
+    "ceremonial": true
+   },
+   {
+    "n": 3,
+    "name": "Willow",
+    "lat": 61.7448,
+    "lon": -150.0531
+   },
+   {
+    "n": 4,
+    "name": "Yentna",
+    "lat": 61.7322,
+    "lon": -150.6789
+   },
+   {
+    "n": 5,
+    "name": "Skwentna",
+    "lat": 61.9651,
+    "lon": -151.1727
+   },
+   {
+    "n": 6,
+    "name": "Finger Lake",
+    "lat": 61.9793,
+    "lon": -152.0728
+   },
+   {
+    "n": 7,
+    "name": "Rainy Pass",
+    "lat": 62.0872,
+    "lon": -152.7232
+   },
+   {
+    "n": 8,
+    "name": "Rohn",
+    "lat": 62.3031,
+    "lon": -153.3788
+   },
+   {
+    "n": 9,
+    "name": "Nikolai",
+    "lat": 63.0133,
+    "lon": -154.375
+   },
+   {
+    "n": 10,
+    "name": "McGrath",
+    "lat": 62.9532,
+    "lon": -155.5959
+   },
+   {
+    "n": 11,
+    "name": "Takotna",
+    "lat": 62.9886,
+    "lon": -156.0641
+   },
+   {
+    "n": 12,
+    "name": "Ophir",
+    "lat": 63.146,
+    "lon": -156.5299
+   },
+   {
+    "n": 13,
+    "name": "Cripple",
+    "lat": 63.41,
+    "lon": -156.2
+   },
+   {
+    "n": 14,
+    "name": "Ruby",
+    "lat": 64.7386,
+    "lon": -155.5011
+   },
+   {
+    "n": 15,
+    "name": "Galena",
+    "lat": 64.7322,
+    "lon": -156.9352
+   },
+   {
+    "n": 16,
+    "name": "Nulato",
+    "lat": 64.7188,
+    "lon": -158.1046
+   },
+   {
+    "n": 17,
+    "name": "Kaltag",
+    "lat": 64.3138,
+    "lon": -158.7257
+   },
+   {
+    "n": 18,
+    "name": "Unalakleet",
+    "lat": 63.8742,
+    "lon": -160.7863
+   },
+   {
+    "n": 19,
+    "name": "Shaktoolik",
+    "lat": 64.3519,
+    "lon": -161.1918
+   },
+   {
+    "n": 20,
+    "name": "Koyuk",
+    "lat": 64.9286,
+    "lon": -161.168
+   },
+   {
+    "n": 21,
+    "name": "Elim",
+    "lat": 64.6162,
+    "lon": -162.2494
+   },
+   {
+    "n": 22,
+    "name": "White Mountain",
+    "lat": 64.6798,
+    "lon": -163.4067
+   },
+   {
+    "n": 23,
+    "name": "Safety",
+    "lat": 64.4681,
+    "lon": -164.7519
+   },
+   {
+    "n": 24,
+    "name": "Nome",
+    "lat": 64.4964,
+    "lon": -165.3996
+   }
+  ],
+  "2025": [
+   {
+    "n": 1,
+    "name": "Fairbanks",
+    "lat": 64.8321,
+    "lon": -147.813
+   },
+   {
+    "n": 2,
+    "name": "Nenana",
+    "lat": 64.5952,
+    "lon": -149.0897
+   },
+   {
+    "n": 3,
+    "name": "Manley",
+    "lat": 65.0317,
+    "lon": -150.6352
+   },
+   {
+    "n": 4,
+    "name": "Tanana",
+    "lat": 65.201,
+    "lon": -152.0816
+   },
+   {
+    "n": 5,
+    "name": "Ruby",
+    "lat": 64.7386,
+    "lon": -155.5011
+   },
+   {
+    "n": 6,
+    "name": "Galena",
+    "lat": 64.7322,
+    "lon": -156.9352
+   },
+   {
+    "n": 7,
+    "name": "Nulato",
+    "lat": 64.7188,
+    "lon": -158.1046
+   },
+   {
+    "n": 8,
+    "name": "Kaltag",
+    "lat": 64.3138,
+    "lon": -158.7257
+   },
+   {
+    "n": 9,
+    "name": "Eagle Island",
+    "lat": 63.5612,
+    "lon": -159.5182
+   },
+   {
+    "n": 10,
+    "name": "Grayling",
+    "lat": 62.9054,
+    "lon": -160.0642
+   },
+   {
+    "n": 11,
+    "name": "Anvik",
+    "lat": 62.6522,
+    "lon": -160.199
+   },
+   {
+    "n": 12,
+    "name": "Shageluk",
+    "lat": 62.655,
+    "lon": -159.5323
+   },
+   {
+    "n": 13,
+    "name": "Grayling",
+    "lat": 62.9054,
+    "lon": -160.0642
+   },
+   {
+    "n": 14,
+    "name": "Eagle Island",
+    "lat": 63.5612,
+    "lon": -159.5182
+   },
+   {
+    "n": 15,
+    "name": "Kaltag",
+    "lat": 64.3138,
+    "lon": -158.7257
+   },
+   {
+    "n": 16,
+    "name": "Unalakleet",
+    "lat": 63.8742,
+    "lon": -160.7863
+   },
+   {
+    "n": 17,
+    "name": "Shaktoolik",
+    "lat": 64.3519,
+    "lon": -161.1918
+   },
+   {
+    "n": 18,
+    "name": "Koyuk",
+    "lat": 64.9286,
+    "lon": -161.168
+   },
+   {
+    "n": 19,
+    "name": "Elim",
+    "lat": 64.6162,
+    "lon": -162.2494
+   },
+   {
+    "n": 20,
+    "name": "White Mountain",
+    "lat": 64.6798,
+    "lon": -163.4067
+   },
+   {
+    "n": 21,
+    "name": "Safety",
+    "lat": 64.4681,
+    "lon": -164.7519
+   },
+   {
+    "n": 22,
+    "name": "Nome",
+    "lat": 64.4964,
+    "lon": -165.3996
+   }
+  ],
+  "2026": [
+   {
+    "n": 1,
+    "name": "Anchorage",
+    "lat": 61.2185,
+    "lon": -149.8812,
+    "ceremonial": true
+   },
+   {
+    "n": 2,
+    "name": "Campbell Airstrip",
+    "lat": 61.1562,
+    "lon": -149.7955,
+    "ceremonial": true
+   },
+   {
+    "n": 3,
+    "name": "Willow",
+    "lat": 61.7448,
+    "lon": -150.0531
+   },
+   {
+    "n": 4,
+    "name": "Yentna",
+    "lat": 61.7322,
+    "lon": -150.6789
+   },
+   {
+    "n": 5,
+    "name": "Skwentna",
+    "lat": 61.9651,
+    "lon": -151.1727
+   },
+   {
+    "n": 6,
+    "name": "Finger Lake",
+    "lat": 61.9793,
+    "lon": -152.0728
+   },
+   {
+    "n": 7,
+    "name": "Rainy Pass",
+    "lat": 62.0872,
+    "lon": -152.7232
+   },
+   {
+    "n": 8,
+    "name": "Rohn",
+    "lat": 62.3031,
+    "lon": -153.3788
+   },
+   {
+    "n": 9,
+    "name": "Nikolai",
+    "lat": 63.0133,
+    "lon": -154.375
+   },
+   {
+    "n": 10,
+    "name": "McGrath",
+    "lat": 62.9532,
+    "lon": -155.5959
+   },
+   {
+    "n": 11,
+    "name": "Takotna",
+    "lat": 62.9886,
+    "lon": -156.0641
+   },
+   {
+    "n": 12,
+    "name": "Ophir",
+    "lat": 63.146,
+    "lon": -156.5299
+   },
+   {
+    "n": 13,
+    "name": "Cripple",
+    "lat": 63.41,
+    "lon": -156.2
+   },
+   {
+    "n": 14,
+    "name": "Ruby",
+    "lat": 64.7386,
+    "lon": -155.5011
+   },
+   {
+    "n": 15,
+    "name": "Galena",
+    "lat": 64.7322,
+    "lon": -156.9352
+   },
+   {
+    "n": 16,
+    "name": "Nulato",
+    "lat": 64.7188,
+    "lon": -158.1046
+   },
+   {
+    "n": 17,
+    "name": "Kaltag",
+    "lat": 64.3138,
+    "lon": -158.7257
+   },
+   {
+    "n": 18,
+    "name": "Unalakleet",
+    "lat": 63.8742,
+    "lon": -160.7863
+   },
+   {
+    "n": 19,
+    "name": "Shaktoolik",
+    "lat": 64.3519,
+    "lon": -161.1918
+   },
+   {
+    "n": 20,
+    "name": "Koyuk",
+    "lat": 64.9286,
+    "lon": -161.168
+   },
+   {
+    "n": 21,
+    "name": "Elim",
+    "lat": 64.6162,
+    "lon": -162.2494
+   },
+   {
+    "n": 22,
+    "name": "White Mountain",
+    "lat": 64.6798,
+    "lon": -163.4067
+   },
+   {
+    "n": 23,
+    "name": "Safety",
+    "lat": 64.4681,
+    "lon": -164.7519
+   },
+   {
+    "n": 24,
+    "name": "Nome",
+    "lat": 64.4964,
+    "lon": -165.3996
+   }
+  ]
+ }
+}

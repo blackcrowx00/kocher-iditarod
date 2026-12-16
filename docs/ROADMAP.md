@@ -72,7 +72,12 @@ Done when: replaying every 2026 snapshot gives sane standings (done: 41 accepted
 Done when: a full mock draft runs over Zoom and the locked picks show on the site.
 
 ## Phase 6: Race-time extras  [ ] (1 session)
-- [ ] Trail progress view (SVG, checkpoints with mileage, family picks as colored dots)
+- [ ] Trail tab with a map view and a trail-line view (plan agreed 2026-12-16):
+  - Map: hand-drawn SVG (no map library, nothing loaded from other sites): an Alaska outline from Natural Earth (public domain), the route drawn checkpoint to checkpoint at real coordinates, drafted mushers as dots in their owner's color at their last checkpoint (just past it once they've left), stacked when several share a checkpoint; tap a dot for musher, owner, place, checkpoint and time in; pinch and drag to zoom; tap a name to show one person's mushers
+  - Trail line: the same dots on one straight Willow-to-Nome line in miles (easier on a phone)
+  - Route per season, read by the scraper from `/race/<year>/checkpoints/` (names, order, coordinates); until a year's list is up, fall back to the last route of the same kind (odd years southern, even years northern). Saved routes for 2023-2026 are in `tests/fixtures/iditarod/checkpoints/routes.json` (2023 is the last normal southern route; 2025 was the Fairbanks reroute)
+  - Each checkpoint page also has every musher's in/out times, a possible source for the replay
+- [ ] Race history: the scraper appends a compact record of each update (`history.json`), for a replay slider and the per-person graphs
 - [ ] Leaderboard-over-time chart (2026 backfilled from git history)
 - [ ] "Since your last visit" summary
 - [ ] "Watch on Insider" links
