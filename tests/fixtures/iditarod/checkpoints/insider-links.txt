@@ -1,0 +1,10 @@
+/dashboard/
+/insider/
+https://iditarod.com/dashboard-help/
+https://iditarod.com/dashboard-v1/#dashboard
+https://iditarod.com/gps/
+https://iditarod.com/insider-2-0/
+https://iditarod.com/insider-educational-packages/
+https://iditarod.com/insider-packages/
+https://iditarod.com/insider/
+https://iditarod.com/shop/insider-gift-card/
