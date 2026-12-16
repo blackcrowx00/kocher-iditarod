@@ -8,7 +8,7 @@ Family Iditarod draft and scoreboard for 4 family members in different cities. T
 - Static site on GitHub Pages. GitHub Actions does the scraping and deploys. No server and no database: JSON files in the repo are the data.
 - Client: vanilla JS with ES modules, SVG for graphics. No frameworks and no build step (files must stay editable as they are).
 - Admin saves go through the GitHub REST API with a fine-grained token held only in the admin's browser.
-- Scraper: Node.js LTS + Playwright, run only inside GitHub Actions.
+- Scraper: Node.js LTS with plain `fetch` (the pages are server-rendered; no Playwright), run only inside GitHub Actions.
 - Tests: `node:test`. Any new dependency needs a DECISIONS entry first.
 
 ## Layout (target)
