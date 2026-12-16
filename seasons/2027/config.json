@@ -16,12 +16,12 @@
     {
       "id": "kit",
       "name": "Kit",
-      "color": "#a78bfa"
+      "color": "#da00da"
     },
     {
       "id": "chuck",
       "name": "Chuck",
-      "color": "#791a3d"
+      "color": "#ad3e00"
     }
   ],
   "draft": {
