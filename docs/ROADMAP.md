@@ -55,7 +55,7 @@ Notes for later phases:
 - [x] `actions/checkout` and `actions/setup-node` moved to v5 (Node 24). The Pages and artifact actions stay on their current majors until a newer one is confirmed
 - [x] "Test reading iditarod.com" option on the workflow (and `node scraper/run.js --check --year <y>`) to confirm the pages still parse, without saving anything
 
-Done when: replaying every 2026 snapshot gives sane standings (done: 41 accepted, 8 malformed snapshots refused, final scratches match), and the 2027 roster scrapes. **Still to do after merging:** create the 2027 season in Organizer tools, set race dates, and run the scraper once to fill the roster.
+Done when: replaying every 2026 snapshot gives sane standings (done: 41 accepted, 8 malformed snapshots refused, final scratches match), and the 2027 roster scrapes. Done 2026-12-16: Ryan created the 2027 season and set the race dates in Organizer tools, and the scraper filled the 2027 roster (36 entrants) on its own.
 
 ## Phase 5: Draft Room  [ ] (1 session, built 2026-12-16; waiting on the mock draft)
 - [x] Order draw with on-screen reveal: each player rolls 1–100 (the browser's crypto random source), highest picks first, ties roll again; every roll is saved in `picks.json` → `draftLog.draws`
