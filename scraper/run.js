@@ -12,13 +12,15 @@
 // It also keeps seasons/<year>/route.json (checkpoints, coordinates, trail miles)
 // in step with the year's checkpoint list once iditarod.com posts it.
 // Writes seasons/<year>/roster.json and standings.json only when musher data
-// changed and the result passes every check. Saves the pages it read, and a
+// changed and the result passes every check; a standings change also adds a
+// frame to history.json (the race replay). Saves the pages it read, and a
 // report, in scraper/output/ (the workflow keeps them for 30 days).
 // Exit code 0: fine (changed or not). 1: a page couldn't be read or looked
 // wrong; nothing was written.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { appendHistory } from '../lib/history.js';
 import { readStandingsPage, readMusherListPage, standingsUrl, musherListUrl, checkpointListUrl, readCheckpointList, readCheckpointPage, readRaceMap, RACE_MAP_URL } from './iditarod.js';
 import { buildRoute, sameRoute, checkpointKey, isCeremonial } from '../lib/route.js';
 import { scrapePlan, mergeMusherList, buildStandings, sameStandings, looksLikeName } from '../lib/scrape.js';
@@ -158,7 +160,13 @@ export async function run(argv = process.argv.slice(2), log = console.log) {
       log('Standings page has no mushers yet.');
     } else {
       if (b.roster !== files.roster) writes['roster.json'] = b.roster;
-      if (!sameStandings(b.standings, files.standings)) writes['standings.json'] = b.standings;
+      if (!sameStandings(b.standings, files.standings)) {
+        writes['standings.json'] = b.standings;
+        // The race history gets a frame whenever the standings change.
+        const history = readJson(path.join(dir, 'history.json'));
+        const next = appendHistory(history, b.standings);
+        if (next !== history) writes['history.json'] = next;
+      }
       log(writes['standings.json'] || writes['roster.json']
         ? `Standings: ${b.standings.standings.length} mushers (as of ${page.asOf ?? 'unknown'}).${b.changes.length ? `\n  - ${b.changes.join('\n  - ')}` : ''}`
         : 'Standings: no changes.');

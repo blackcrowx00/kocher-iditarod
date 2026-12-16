@@ -121,3 +121,12 @@ test('every 2026 standings checkpoint is on the 2026 route', () => {
     assert.ok(checkpointIndex(route, s.checkpoint) >= 0, `${s.name}: ${s.checkpoint}`);
   }
 });
+
+test('checkRoute: the saved routes are fine; bad coordinates or miles going backwards are errors', async () => {
+  const { checkRoute } = await import('../lib/route.js');
+  for (const p of ['seasons/routes/northern.json', 'seasons/routes/southern.json', 'seasons/2026/route.json']) assert.deepEqual(checkRoute(json(p)), [], p);
+  const r = json('seasons/routes/northern.json');
+  assert.match(checkRoute({ checkpoints: [r.checkpoints[0]] }).join(), /two checkpoints/);
+  assert.match(checkRoute({ checkpoints: [r.checkpoints[0], { ...r.checkpoints[1], lat: 99 }] }).join(), /coordinates/);
+  assert.match(checkRoute({ checkpoints: [{ ...r.checkpoints[0], mile: 50 }, r.checkpoints[1]] }).join(), /only goes up/);
+});

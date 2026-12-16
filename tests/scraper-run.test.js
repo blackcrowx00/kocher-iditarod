@@ -45,8 +45,13 @@ test('during the race: standings are written, with the winner’s time; outside 
   const page = ['--standings-file', path.join(FIX, 'standings-2026-final.html')];
   const during = await run(['--root', s.root, '--today', '2026-03-20', '--now', '2026-03-20T21:00:00.000Z', ...page], quiet);
   assert.ok(during.ok);
-  assert.deepEqual(during.wrote.sort(), ['roster.json', 'standings.json']);
+  assert.deepEqual(during.wrote.sort(), ['history.json', 'roster.json', 'standings.json']);
   const st = s.read('standings.json');
+  const hist = s.read('history.json');
+  assert.equal(hist.frames.length, 1, 'the race history gets its first frame');
+  assert.equal(hist.frames[0].at, '2026-03-20T21:00:00.000Z');
+  const again = await run(['--root', s.root, '--today', '2026-03-20', '--now', '2026-03-20T21:15:00.000Z', ...page], quiet);
+  assert.deepEqual(again.wrote, [], 'same standings: no new frame');
   assert.equal(st.winnerElapsedSeconds, 804771);
   assert.equal(st.updated, '2026-03-20T21:00:00.000Z');
   assert.equal(st.asOf, 'March 20, 2026 20:11:53');
