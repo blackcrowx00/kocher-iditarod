@@ -124,5 +124,10 @@ test('2026: the replay ends on the official result, and Jaye Foucher is scratche
   for (let i = 0; i <= last; i += 1) {
     assert.ok(frameStandings(h, i).every((s) => s.checkpoint !== 'Nome' || s.status === 'Finished'), `frame ${i}`);
   }
+  // Where the old scraper lost a checkpoint, the replay keeps the last known one.
+  for (let i = 1; i <= last; i += 1) {
+    const lost = frameStandings(h, i).filter((s) => s.status === 'Racing' && !s.checkpoint).map((s) => s.id);
+    assert.deepEqual(lost, [], `frame ${i}`);
+  }
   assert.deepEqual(checkHistory(h, season.roster), []);
 });

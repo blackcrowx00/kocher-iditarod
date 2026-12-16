@@ -6,7 +6,8 @@
 // as a live scrape (broken ones are skipped), with the old scraper's known
 // mistakes repaired:
 //   - a corrected position ("6 •") was read as the checkpoint;
-//   - it never marked anyone Finished (a musher in Nome has finished).
+//   - it never marked anyone Finished (a musher in Nome has finished);
+//   - a lost checkpoint is filled in with where the musher was last seen.
 // A musher who scratched before the first snapshot is shown scratched from
 // the start, and the last frame is replaced by the frozen final standings
 // (same time), so the replay ends exactly on the official result.
@@ -33,6 +34,11 @@ export function backfillHistory({ roster, final, snapshots, finish = 'Nome' }) {
     });
     const out = buildStandings({ roster: r, rows, previous, at: snap.updated });
     if (!out.ok || out.empty) continue;
+    // Where the old scraper lost a checkpoint, the musher is still where they were last seen.
+    const before = new Map((previous?.standings ?? []).map((x) => [x.id, x]));
+    for (const e of out.standings.standings) {
+      if (!e.checkpoint && before.get(e.id)?.checkpoint) e.checkpoint = before.get(e.id).checkpoint;
+    }
     previous = out.standings;
     r = out.roster;
     accepted.push(out.standings);

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assembleSeason } from '../lib/season.js';
+import { usualRouteKind } from '../lib/route.js';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SEASONS = path.join(ROOT, 'seasons');
@@ -27,6 +28,9 @@ export function loadSeason(year) {
     final: read('final.json'),
     live: read('standings.json'),
     overrides: read('overrides.json'),
+    route: read('route.json') ?? readJson(path.join(SEASONS, 'routes', `${usualRouteKind(year)}.json`), { optional: true }),
+    routeUsual: !read('route.json'),
+    history: read('history.json'),
   });
 }
 

@@ -422,3 +422,81 @@ main:has(.draft-room) { max-width: 1320px; }
 .plan-step.done { opacity: .55; }
 .clock-what { margin: 0 0 .6rem; color: var(--frost); font-size: 1.05em; }
 .draft-draw h3 { font-family: var(--display); font-size: 1.4em; margin: .5rem 0; }
+
+/* Trail */
+.player-filter { display: inline-flex; align-items: center; gap: .4rem; }
+.player-filter[aria-pressed="false"] { opacity: .55; text-decoration: line-through; }
+.player-filter[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 30%, var(--bg)); color: var(--text); border-color: var(--c); }
+.player-filter .dot { box-shadow: 0 0 0 2px rgba(232, 238, 246, .8); }
+.replay { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .3rem .75rem; margin-bottom: .75rem; }
+.replay-label { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.replay-play { min-width: 7.5rem; }
+.replay-slider { width: 100%; min-height: var(--tap); accent-color: var(--frost); }
+.trail-scores { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-bottom: .75rem; font-size: .85rem; }
+.map-box { position: relative; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #0c1c33; }
+.map-box[hidden], .trail-line[hidden], .trail-scores[hidden] { display: none; }
+.trail-map { display: block; width: 100%; height: clamp(340px, 64vh, 640px); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.trail-map:active { cursor: grabbing; }
+.map-water { fill: #0c1c33; }
+.map-land path { fill: #17304f; stroke: rgba(168, 216, 234, .28); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.map-rivers path { fill: none; stroke: rgba(56, 189, 248, .28); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.map-trail-casing { fill: none; stroke: rgba(10, 22, 40, .8); stroke-width: 6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map-trail { fill: none; stroke: var(--frost); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 7 4; vector-effect: non-scaling-stroke; }
+.map-cps .cp { fill: var(--bg); stroke: var(--frost); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.map-cps .cp.on { fill: var(--frost); }
+.map-labels text { fill: var(--text); font-family: var(--body); font-weight: 600; paint-order: stroke; stroke: rgba(10, 22, 40, .9); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.map-labels text.end { fill: var(--gold); }
+.mdot { cursor: pointer; outline: none; }
+.mdot .hit { fill: transparent; }
+.mdot .ring { fill: rgba(232, 238, 246, .92); }
+.mdot.other .ring { fill: rgba(10, 22, 40, .9); }
+.mdot text { font-family: var(--body); font-weight: 800; pointer-events: none; }
+.mdot.sel .ring, .mdot:focus-visible .ring { fill: var(--gold); }
+.mdot.out .x { stroke-linecap: round; }
+.map-controls { position: absolute; top: .5rem; right: .5rem; display: grid; gap: .35rem; }
+.map-btn { width: var(--tap); padding: 0; font-size: 1.3rem; background: rgba(15, 33, 64, .9); }
+.trail-detail:empty { display: none; }
+.detail-card { display: grid; gap: .35rem; justify-items: start; margin-top: .75rem; border-left: 4px solid var(--c, var(--line)); }
+.route-note { font-size: .85rem; margin: .2rem 0 0; }
+.trail-who { margin: .75rem 0 0; }
+.section-title { font-family: var(--display); font-weight: 500; font-size: 1.6rem; text-transform: uppercase; color: var(--frost); margin: 1.5rem 0 .6rem; }
+.trail-teams { display: grid; gap: .8rem; }
+.team { border-top: 4px solid var(--c); padding: .7rem; border-radius: 12px; background: var(--surface); }
+.team h3 { margin: 0 0 .5rem; }
+.team ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.team-row {
+  display: grid; width: 100%; min-height: var(--tap); padding: .35rem .6rem; text-align: left; border-radius: 10px;
+  border: 1px solid transparent; background: rgba(255, 255, 255, .04); color: var(--text); font: inherit; cursor: pointer;
+}
+.team-row.sel { border-color: var(--gold); }
+.team-row.out .musher-name { text-decoration: line-through; text-decoration-color: var(--danger); }
+.trail-line { list-style: none; margin: 0; padding: 0; position: relative; }
+.cp-row { display: grid; grid-template-columns: 3rem 1.2rem 1fr; align-items: start; gap: .5rem; min-height: 2.4rem; }
+.cp-mile { font-family: var(--display); font-size: 1.2rem; color: var(--muted); text-align: right; line-height: 1.6rem; font-variant-numeric: tabular-nums; }
+.cp-node { position: relative; align-self: stretch; }
+.cp-node::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(168, 216, 234, .35); }
+.cp-node::after { content: ''; position: absolute; left: 50%; top: .45rem; width: .7rem; height: .7rem; margin-left: -.35rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--frost); }
+.cp-row:first-child .cp-node::before { top: .8rem; }
+.cp-row:last-child .cp-node::before { bottom: auto; height: .8rem; }
+.cp-row.on .cp-node::after { background: var(--frost); }
+.cp-body { display: grid; gap: .3rem; padding-bottom: .6rem; }
+.cp-name { font-weight: 600; line-height: 1.6rem; }
+.cp-row:not(.on) .cp-name { color: var(--muted); font-weight: 500; }
+.cp-here { display: flex; flex-wrap: wrap; gap: .35rem; }
+.mchip {
+  display: inline-flex; align-items: center; gap: .35rem; min-height: var(--tap); padding: 0 .7rem 0 .55rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--c, #9fb0c6) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c, #9fb0c6) 50%, transparent);
+  color: var(--text); font: 600 .85rem var(--body); cursor: pointer;
+}
+.mchip .dot { box-shadow: 0 0 0 2px rgba(232, 238, 246, .8); }
+.mchip.other { color: var(--muted); }
+.mchip.out { text-decoration: line-through; text-decoration-color: var(--danger); }
+.mchip.sel { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+@media (min-width: 760px) {
+  .trail-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.mdot .count circle { fill: var(--bg); stroke: rgba(232, 238, 246, .92); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.mdot .count text { fill: var(--text); font-weight: 800; }
+.grouped-note { font-size: .8rem; }
+.map-hint { position: absolute; left: .5rem; bottom: .5rem; right: 3.6rem; margin: 0; padding: .3rem .5rem; border-radius: 8px; background: rgba(10, 22, 40, .85); color: var(--muted); font-size: .75rem; pointer-events: none; }
+.map-hint[hidden] { display: none; }

@@ -27,7 +27,8 @@ test('site code never inserts HTML strings (scraped names stay text)', () => {
 });
 
 // The admin page (and only it) talks to GitHub's API to save, and links to
-// GitHub's token settings. Nothing else may name another server.
+// GitHub's token settings. app/links.js holds the links out to iditarod.com.
+// Nothing else may name another server.
 const ADMIN_ALLOWED = ['https://api.github.com', 'https://github.com/settings/'];
 
 test('the site loads nothing from other servers (no CDNs, remote fonts or trackers)', () => {
@@ -35,6 +36,7 @@ test('the site loads nothing from other servers (no CDNs, remote fonts or tracke
     .filter((l) => {
       let text = l.text.replaceAll('http://www.w3.org/', '');
       if (l.rel.startsWith(path.join('app', 'admin'))) ADMIN_ALLOWED.forEach((u) => { text = text.replaceAll(u, ''); });
+      if (l.rel === path.join('app', 'links.js')) text = text.replaceAll('https://iditarod.com/', '');
       return /https?:\/\//.test(text);
     });
   assert.deepEqual(bad.map((l) => `${l.rel}:${l.n}: ${l.text.trim()}`), []);
@@ -53,4 +55,12 @@ test('every file the page shell and manifest point to exists', () => {
   refs.push(...manifest.icons.map((i) => i.src));
   const missing = refs.filter((r) => !fs.existsSync(path.join(ROOT, r)));
   assert.deepEqual(missing, []);
+});
+
+test('app/links.js only holds links (nothing in it loads or sends anything)', () => {
+  const text = fs.readFileSync(path.join(ROOT, 'app/links.js'), 'utf8');
+  assert.doesNotMatch(text, /\b(fetch|import|XMLHttpRequest|WebSocket|sendBeacon|src|Image)\b/);
+  const urls = [...text.matchAll(/https?:\/\/[^'`\s]+/g)].map((m) => m[0]);
+  assert.ok(urls.length > 0);
+  assert.ok(urls.every((u) => u.startsWith('https://iditarod.com/')), urls.join(' '));
 });

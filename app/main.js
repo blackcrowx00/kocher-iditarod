@@ -2,6 +2,7 @@
 //   #/<year>             leaderboard
 //   #/<year>/<bracket>   total | best | rookie | time
 //   #/<year>/standings   race standings
+//   #/<year>/trail       map and trail line, with the race replay
 //   #/<year>/draft       Draft Room (#/draft for the current season)
 //   #/champions          Hall of Champions
 //   #/admin              Organizer tools (saves through GitHub)
@@ -15,6 +16,7 @@ import { renderStandings } from './views/standings.js';
 import { renderChampions } from './views/champions.js';
 import { renderAdmin } from './views/admin.js';
 import { renderDraft } from './views/draft.js';
+import { renderTrail } from './views/trail.js';
 
 const REFRESH_MS = 5 * 60 * 1000;
 const app = document.getElementById('app');
@@ -48,6 +50,7 @@ function nav(route, season = null) {
     { href: `#/${route.year}`, label: 'Leaderboard', active: route.view === 'home' },
     ...BRACKETS.filter((b) => !season || bracketOn(b, season)).map((b) => ({ href: `#/${route.year}/${b.route}`, label: b.title, active: route.view === b.route })),
     { href: `#/${route.year}/standings`, label: 'Standings', active: route.view === 'standings' },
+    { href: `#/${route.year}/trail`, label: 'Trail', active: route.view === 'trail' },
     { href: `#/${route.year}/draft`, label: 'Draft', active: route.view === 'draft' },
     { href: '#/champions', label: 'Champions', active: route.view === 'champions' },
   ];
@@ -127,6 +130,11 @@ async function render() {
       } else if (route.view === 'standings') {
         content = renderStandings(season);
         title = `Standings · ${season.config.year}`;
+      } else if (route.view === 'trail') {
+        const trail = renderTrail(season);
+        content = trail.nodes;
+        cleanup = trail.cleanup ?? null;
+        title = `Trail · ${season.config.year}`;
       } else {
         content = message('Page not found', 'That page doesn’t exist. Use the tabs above.');
         title = 'Not found';
