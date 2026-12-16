@@ -7,6 +7,10 @@
 //   node scraper/run.js --dry-run             report only; write nothing
 //   node scraper/run.js --check --year <y>    just read both iditarod.com pages for that year and
 //                                             report what was found (no season needed; writes nothing)
+//   node scraper/run.js --route-dir <dir>     read the route pages from <dir> (list.html, race-map.html,
+//                                             page-<n>.html) instead of iditarod.com
+// It also keeps seasons/<year>/route.json (checkpoints, coordinates, trail miles)
+// in step with the year's checkpoint list once iditarod.com posts it.
 // Writes seasons/<year>/roster.json and standings.json only when musher data
 // changed and the result passes every check. Saves the pages it read, and a
 // report, in scraper/output/ (the workflow keeps them for 30 days).
@@ -15,7 +19,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readStandingsPage, readMusherListPage, standingsUrl, musherListUrl } from './iditarod.js';
+import { readStandingsPage, readMusherListPage, standingsUrl, musherListUrl, checkpointListUrl, readCheckpointList, readCheckpointPage, readRaceMap, RACE_MAP_URL } from './iditarod.js';
+import { buildRoute, sameRoute, checkpointKey, isCeremonial } from '../lib/route.js';
 import { scrapePlan, mergeMusherList, buildStandings, sameStandings, looksLikeName } from '../lib/scrape.js';
 import { assembleSeason } from '../lib/season.js';
 import { validateSeason } from '../lib/validate.js';
@@ -38,6 +43,7 @@ function parseArgs(argv) {
     else if (a === '--root') out.root = path.resolve(next());
     else if (a === '--dry-run') out.dryRun = true;
     else if (a === '--check') out.check = true;
+    else if (a === '--route-dir') out.routeDir = path.resolve(next());
     else throw new Error(`Unknown option ${a}`);
   }
   return out;
@@ -160,11 +166,66 @@ export async function run(argv = process.argv.slice(2), log = console.log) {
     for (const w of b.warnings) log(`  note: ${w}`);
   }
 
+  // Route: never fails the run (the scoreboard doesn't depend on it). When
+  // reading saved pages (tests), it only runs if route pages are given too.
+  const offline = opts.rosterFile || opts.standingsFile;
+  if ((plan.roster || plan.standings) && (!offline || opts.routeDir)) {
+    try {
+      report.route = await updateRoute({ year, root, dir, opts, nowIso, writes, log });
+    } catch (err) {
+      report.route = { error: err.message };
+      log(`Route not updated: ${err.message}`);
+    }
+  }
+
   report.wrote = Object.keys(writes);
   if (!opts.dryRun) for (const [name, value] of Object.entries(writes)) fs.writeFileSync(path.join(dir, name), toJson(value));
   fs.writeFileSync(path.join(outDir, 'report.json'), toJson(report));
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary(report));
   return report;
+}
+
+// Read the year's checkpoint list. If it's up and differs from route.json,
+// build the route: coordinates come from the current route.json or the
+// standard routes when the checkpoint is already known (so only new
+// checkpoints' pages are read), and trail miles from the race map page.
+async function updateRoute({ year, root, dir, opts, nowIso, writes, log }) {
+  const fromDir = (name) => (opts.routeDir ? path.join(opts.routeDir, name) : null);
+  const listUrl = checkpointListUrl(year);
+  const list = readCheckpointList(await getPage(listUrl, fromDir('list.html')), year);
+  if (list.length < 2) {
+    log('Route: the checkpoint list isn’t posted yet; the site shows the usual route for the year.');
+    return { posted: false };
+  }
+  const current = readJson(path.join(dir, 'route.json'));
+  const known = new Map();
+  for (const file of ['northern.json', 'southern.json']) {
+    for (const c of readJson(path.join(root, 'seasons/routes', file))?.checkpoints ?? []) known.set(checkpointKey(c.name), c);
+  }
+  for (const c of current?.checkpoints ?? []) known.set(checkpointKey(c.name), c);
+  const sameNames = current && JSON.stringify(current.checkpoints.map((c) => checkpointKey(c.name)))
+    === JSON.stringify(list.filter((c) => !isCeremonial(c.name)).map((c) => checkpointKey(c.name)));
+  if (sameNames) {
+    log('Route: no changes.');
+    return { posted: true, changed: false };
+  }
+  const withCoords = [];
+  for (const c of list) {
+    const k = known.get(checkpointKey(c.name)) ?? known.get(checkpointKey(c.name).replace(/ \d+$/, ''));
+    if (k) { withCoords.push({ ...c, lat: k.lat, lon: k.lon }); continue; }
+    const file = fromDir(`page-${c.n}.html`);
+    const html = opts.routeDir && !fs.existsSync(file) ? '' : await getPage(c.url, file);
+    withCoords.push({ ...c, ...(readCheckpointPage(html) ?? {}) });
+  }
+  const raceMap = readRaceMap(await getPage(RACE_MAP_URL, fromDir('race-map.html')));
+  const route = buildRoute(withCoords, raceMap, { source: listUrl, updated: nowIso });
+  if (sameRoute(route, current)) {
+    log('Route: no changes.');
+    return { posted: true, changed: false };
+  }
+  writes['route.json'] = route;
+  log(`Route: ${route.checkpoints.length} checkpoints, ${route.checkpoints.at(-1).mile} miles${route.milesApprox ? ' (some legs estimated)' : ''}.`);
+  return { posted: true, changed: true, checkpoints: route.checkpoints.length };
 }
 
 function summary(r) {
@@ -178,6 +239,8 @@ function summary(r) {
     if (!part.errors.length && !part.changes.length) lines.push('- no changes');
     lines.push('');
   }
+  if (r.route?.error) lines.push(`**Route**: not updated (${r.route.error})`, '');
+  else if (r.route?.changed) lines.push(`**Route**: updated, ${r.route.checkpoints} checkpoints`, '');
   lines.push(`Files written: ${r.wrote.length ? r.wrote.join(', ') : 'none'}`, '');
   return lines.join('\n');
 }

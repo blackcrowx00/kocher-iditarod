@@ -96,3 +96,63 @@ test('--check reads both pages for a year and reports what it found, writing not
   assert.deepEqual([out.ok, out.entrants, out.withdrawn, out.standingsRows], [true, 37, 5, 37]);
   assert.match(lines.join('\n'), /29 finished, 0 racing, 5 scratched, 3 Expedition/);
 });
+
+// The route step reads the checkpoint list, the race map, and any
+// checkpoint page whose coordinates aren't already known.
+// The 2026 list stands in for a posted 2027 list (its links renamed to 2027).
+function routeDir(listFile) {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'route-'));
+  const from = listFile.match(/\d{4}/)[0];
+  const html = fs.readFileSync(path.join(FIX, 'checkpoints', listFile), 'utf8');
+  fs.writeFileSync(path.join(d, 'list.html'), html.replaceAll(`/race/${from}/`, '/race/2027/'));
+  fs.copyFileSync(path.join(FIX, 'checkpoints/race-map.html'), path.join(d, 'race-map.html'));
+  return d;
+}
+function withStandardRoutes(s, kinds = ['northern', 'southern']) {
+  fs.mkdirSync(path.join(s.root, 'seasons/routes'), { recursive: true });
+  for (const k of kinds) fs.copyFileSync(path.join(ROOT, `seasons/routes/${k}.json`), path.join(s.root, `seasons/routes/${k}.json`));
+}
+const beforeRace = (s, list) => ['--root', s.root, '--today', '2027-01-15',
+  '--roster-file', path.join(FIX, 'mushers-list-2027-2026-12-15.html'), '--route-dir', routeDir(list)];
+
+test('route: no checkpoint list posted yet, so no route.json (the site shows the usual route)', async () => {
+  const s = tempSeason({ config: { race: { start: '2027-03-06', end: '2027-03-24' } } });
+  withStandardRoutes(s);
+  const r = await run(beforeRace(s, 'list-2027.html'), quiet);
+  assert.ok(r.ok);
+  assert.equal(r.route.posted, false);
+  assert.equal(s.read('route.json'), null);
+});
+
+test('route: once the list is posted, route.json is written from known coordinates; a second run writes nothing', async () => {
+  const s = tempSeason({ config: { race: { start: '2027-03-06', end: '2027-03-24' } } });
+  withStandardRoutes(s);
+  const first = await run(beforeRace(s, 'list-2026.html'), quiet);
+  assert.ok(first.ok);
+  assert.ok(first.wrote.includes('route.json'));
+  const route = s.read('route.json');
+  assert.equal(route.checkpoints[0].name, 'Willow');
+  assert.equal(route.checkpoints.at(-1).name, 'Nome');
+  assert.equal(route.checkpoints.length, 22);
+  assert.deepEqual(route.checkpoints, JSON.parse(fs.readFileSync(path.join(ROOT, 'seasons/routes/northern.json'), 'utf8')).checkpoints);
+  const second = await run(beforeRace(s, 'list-2026.html'), quiet);
+  assert.ok(!second.wrote.includes('route.json'));
+  assert.equal(second.route.changed, false);
+});
+
+test('route: a checkpoint with no known coordinates and no page leaves route.json alone without failing the run', async () => {
+  const s = tempSeason({ config: { race: { start: '2027-03-06', end: '2027-03-24' } } });
+  withStandardRoutes(s, ['southern']); // the northern-only checkpoints are unknown
+  const r = await run(beforeRace(s, 'list-2026.html'), quiet);
+  assert.ok(r.ok, 'the musher list still saves');
+  assert.deepEqual(r.wrote, ['roster.json']);
+  assert.match(r.route.error, /No coordinates for .*Ruby/);
+  assert.equal(s.read('route.json'), null);
+});
+
+test('route: without --route-dir, a run from saved pages doesn’t go to iditarod.com for the route', async () => {
+  const s = tempSeason({ config: { race: { start: '2027-03-06', end: '2027-03-24' } } });
+  const r = await run(['--root', s.root, '--today', '2027-01-15', '--roster-file', path.join(FIX, 'mushers-list-2027-2026-12-15.html')], quiet);
+  assert.ok(r.ok);
+  assert.equal(r.route, undefined);
+});

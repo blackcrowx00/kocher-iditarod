@@ -1,0 +1,146 @@
+{
+  "note": "The standard southern route (odd years), from the 2023 checkpoint list. Used for a season until its own checkpoint list is posted.",
+  "kind": "southern",
+  "source": "https://iditarod.com/race/2023/checkpoints/",
+  "updated": "2026-12-16T20:30:00Z",
+  "checkpoints": [
+    {
+      "name": "Willow",
+      "lat": 61.7448,
+      "lon": -150.0531,
+      "mile": 0
+    },
+    {
+      "name": "Yentna",
+      "lat": 61.7322,
+      "lon": -150.6789,
+      "mile": 42
+    },
+    {
+      "name": "Skwentna",
+      "lat": 61.9651,
+      "lon": -151.1727,
+      "mile": 72
+    },
+    {
+      "name": "Finger Lake",
+      "lat": 61.9793,
+      "lon": -152.0728,
+      "mile": 112
+    },
+    {
+      "name": "Rainy Pass",
+      "lat": 62.0872,
+      "lon": -152.7232,
+      "mile": 142
+    },
+    {
+      "name": "Rohn",
+      "lat": 62.3031,
+      "lon": -153.3788,
+      "mile": 177
+    },
+    {
+      "name": "Nikolai",
+      "lat": 63.0133,
+      "lon": -154.375,
+      "mile": 252
+    },
+    {
+      "name": "McGrath",
+      "lat": 62.9532,
+      "lon": -155.5959,
+      "mile": 300
+    },
+    {
+      "name": "Takotna",
+      "lat": 62.9886,
+      "lon": -156.0641,
+      "mile": 318
+    },
+    {
+      "name": "Ophir",
+      "lat": 63.146,
+      "lon": -156.5299,
+      "mile": 341
+    },
+    {
+      "name": "Iditarod",
+      "lat": 62.5446,
+      "lon": -158.0984,
+      "mile": 421
+    },
+    {
+      "name": "Shageluk",
+      "lat": 62.655,
+      "lon": -159.5323,
+      "mile": 476
+    },
+    {
+      "name": "Anvik",
+      "lat": 62.6522,
+      "lon": -160.199,
+      "mile": 501
+    },
+    {
+      "name": "Grayling",
+      "lat": 62.9054,
+      "lon": -160.0642,
+      "mile": 519
+    },
+    {
+      "name": "Eagle Island",
+      "lat": 63.5612,
+      "lon": -159.5182,
+      "mile": 581
+    },
+    {
+      "name": "Kaltag",
+      "lat": 64.3138,
+      "lon": -158.7257,
+      "mile": 641
+    },
+    {
+      "name": "Unalakleet",
+      "lat": 63.8742,
+      "lon": -160.7863,
+      "mile": 726
+    },
+    {
+      "name": "Shaktoolik",
+      "lat": 64.3519,
+      "lon": -161.1918,
+      "mile": 766
+    },
+    {
+      "name": "Koyuk",
+      "lat": 64.9286,
+      "lon": -161.168,
+      "mile": 816
+    },
+    {
+      "name": "Elim",
+      "lat": 64.6162,
+      "lon": -162.2494,
+      "mile": 864
+    },
+    {
+      "name": "White Mountain",
+      "lat": 64.6798,
+      "lon": -163.4067,
+      "mile": 910
+    },
+    {
+      "name": "Safety",
+      "lat": 64.4681,
+      "lon": -164.7519,
+      "mile": 965
+    },
+    {
+      "name": "Nome",
+      "lat": 64.4964,
+      "lon": -165.3996,
+      "mile": 987
+    }
+  ]
+}

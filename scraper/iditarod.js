@@ -125,3 +125,52 @@ export function readMusherListPage(html) {
   }
   return { entrants, withdrawn };
 }
+
+// ---- Route: checkpoints, coordinates and mileage ------------------------------
+
+export const checkpointListUrl = (year) => `${BASE}/race/${year}/checkpoints/`;
+export const RACE_MAP_URL = `${BASE}/race-map/`;
+
+// The year's checkpoint list: links like /race/<year>/checkpoints/17-Kaltag/.
+// Returns [{ n, name, url }] in race order (empty until the year's list is up).
+export function readCheckpointList(html, year) {
+  const seen = new Map();
+  const re = new RegExp(`<a\\b[^>]*href="([^"]*/race/${year}/checkpoints/(\\d+)-([^"/]+)/?)"[^>]*>([\\s\\S]*?)</a>`, 'gi');
+  for (const m of html.matchAll(re)) {
+    const n = Number(m[2]);
+    if (seen.has(n)) continue;
+    const label = m[4].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const name = (label && !/^\d/.test(label) ? label : decodeURIComponent(m[3]).replace(/-/g, ' ')).trim();
+    seen.set(n, { n, name: unmark(name), url: new URL(m[1], BASE).href });
+  }
+  return [...seen.values()].sort((a, b) => a.n - b.n);
+}
+
+// One checkpoint's page: "Location: 64.3138, -158.7257". Null if the page has none.
+export function readCheckpointPage(html) {
+  const m = /Location:\s*(?:<\/strong>)?\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/i.exec(html);
+  if (!m) return null;
+  const lat = Number(m[1]);
+  const lon = Number(m[2]);
+  return lat >= 50 && lat <= 72 && lon >= -180 && lon <= -130 ? { lat, lon } : null;
+}
+
+// The race map page's distance tables. Each table is one route: rows like
+// "Willow to Yentna Station | 42 | 53 | 922" (between, from Anchorage, to Nome)
+// or "Fairbanks – Nenana | 52 | 52" (between, running total).
+// Returns [{ legs: [{ from, to, miles }] }].
+export function readRaceMap(html) {
+  const out = [];
+  for (const b of readPage(html).blocks) {
+    if (b.type !== 'table') continue;
+    const legs = [];
+    for (const row of b.rows) {
+      const first = unmark(row[0]?.text ?? '');
+      const m = /^(.+?)\s+(?:to|–|—|-)\s+(.+)$/i.exec(first);
+      const miles = intOrNull(unmark(row[1]?.text ?? ''));
+      if (m && miles != null) legs.push({ from: m[1].trim(), to: m[2].trim(), miles });
+    }
+    if (legs.length >= 3) out.push({ legs });
+  }
+  return out;
+}
