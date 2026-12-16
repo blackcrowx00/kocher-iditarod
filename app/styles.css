@@ -500,3 +500,36 @@ main:has(.draft-room) { max-width: 1320px; }
 .grouped-note { font-size: .8rem; }
 .map-hint { position: absolute; left: .5rem; bottom: .5rem; right: 3.6rem; margin: 0; padding: .3rem .5rem; border-radius: 8px; background: rgba(10, 22, 40, .85); color: var(--muted); font-size: .75rem; pointer-events: none; }
 .map-hint[hidden] { display: none; }
+
+/* The race so far (chart) */
+.race-so-far { margin-top: 1rem; }
+.line-key { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--c); border-radius: 2px; vertical-align: middle; }
+.chart-plot { position: relative; margin: .25rem 0; outline: none; touch-action: pan-y; }
+.chart-plot:focus-visible { box-shadow: 0 0 0 2px var(--frost); border-radius: 8px; }
+.race-chart { display: block; overflow: visible; }
+.chart-grid line { stroke: rgba(168, 216, 234, .12); stroke-width: 1; }
+.chart-grid text { fill: var(--muted); font: 600 12px var(--body); }
+.chart-line .stroke { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart-line .casing { fill: none; stroke: rgba(232, 238, 246, .45); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.chart-line .end { stroke: var(--bg); stroke-width: 2; }
+.chart-line .end-label { fill: var(--text); font: 700 13px var(--body); }
+.chart-line.dim { opacity: .18; }
+.chart-line.focus .stroke { stroke-width: 3; }
+.chart-cross line { stroke: rgba(232, 238, 246, .5); stroke-width: 1; }
+.chart-cross circle { stroke: var(--bg); stroke-width: 2; }
+.chart-tip {
+  position: absolute; top: 0; width: 170px; padding: .45rem .6rem; border-radius: 10px; pointer-events: none;
+  background: rgba(10, 22, 40, .95); border: 1px solid var(--line); font-size: .8rem; display: grid; gap: .2rem;
+}
+.chart-tip[hidden] { display: none; }
+.tip-time { color: var(--muted); font-size: .75rem; }
+.tip-row { display: grid; grid-template-columns: 16px auto 1fr; align-items: center; gap: .4rem; }
+.tip-row .muted { text-align: right; }
+.legend-btn { display: inline-flex; align-items: center; gap: .45rem; color: var(--text); }
+.legend-btn .line-key { width: 16px; }
+.legend-btn[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 30%, var(--bg)); color: var(--text); border-color: var(--c); }
+.chart-table table { font-size: .85rem; }
+.chart-table th[scope="row"] { font-weight: 500; color: var(--muted); white-space: nowrap; }
+.trail-link { justify-content: flex-start; }
+.links-out { margin-top: .75rem; }
+.links-out a { display: inline-flex; align-items: center; min-height: var(--tap); }

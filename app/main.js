@@ -119,7 +119,9 @@ async function render() {
       const season = await getSeason(route.year);
       const bracket = bracketByRoute(route.view);
       if (route.view === 'home') {
-        content = renderHome(season, route);
+        const home = renderHome(season, route);
+        content = home.nodes;
+        cleanup = home.cleanup;
         title = `${season.config.year} Leaderboard`;
       } else if (bracket && !bracketOn(bracket, season)) {
         content = message(`No ${bracket.title} in ${season.config.year}`, `The ${season.config.year} draft didn’t have a ${bracket.title} round.`);

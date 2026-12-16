@@ -3,6 +3,7 @@ import { h } from '../dom.js';
 import { bracketsFor } from '../brackets.js';
 import { seasonWinners, seasonPhase, PHASE } from '../../lib/season.js';
 import { phaseBanner, playerChip, playersById, rankBadge } from '../ui.js';
+import { renderRaceChart } from './race-chart.js';
 
 function championsStrip(season, route) {
   const winners = seasonWinners(season);
@@ -36,11 +37,15 @@ function bracketCard(season, route, bracket) {
 
 export function renderHome(season, route) {
   const final = seasonPhase(season) === PHASE.FINAL;
-  return [
+  const chart = renderRaceChart(season);
+  const nodes = [
     h('div', { class: 'page-head' },
       h('h1', null, season.config.title ?? `${season.config.year} Iditarod`),
       phaseBanner(season)),
     final ? championsStrip(season, route) : null,
     h('div', { class: 'grid brackets' }, bracketsFor(season).map((b) => bracketCard(season, route, b))),
+    chart?.node ?? null,
+    chart ? h('a', { class: 'card-link trail-link', href: `#/${route.year}/trail` }, 'See where everyone’s mushers are on the Trail map →') : null,
   ];
+  return { nodes, cleanup: chart?.cleanup ?? null };
 }

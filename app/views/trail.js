@@ -31,7 +31,7 @@ function loadOutline() {
 function s(tag, attrs = {}, ...children) {
   const el = document.createElementNS(SVGNS, tag);
   for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) el.setAttribute(k, v);
-  for (const c of children.flat()) if (c != null) el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  for (const c of children.flat(Infinity)) if (c != null && c !== false) el.append(c instanceof Node ? c : document.createTextNode(String(c)));
   return el;
 }
 
@@ -246,7 +246,9 @@ export function renderTrail(season) {
           tabindex: owner || n > 1 ? 0 : null, role: 'button', 'aria-label': label,
         },
         s('title', {}, label),
-        s('circle', { class: 'hit', cx: x, cy: y, r: HIT_PX * u }),
+        // A lone dot gets a full 44px tap area; in a cluster each dot's area stops
+        // halfway to its neighbors so a tap lands on the dot it's aimed at.
+        s('circle', { class: 'hit', cx: x, cy: y, r: (sp.items.length > 1 ? DOT_PX * 1.07 : HIT_PX) * u }),
         s('circle', { class: 'ring', cx: x, cy: y, r: r + 2 * u }),
         s('circle', { class: 'fill', cx: x, cy: y, r, fill: mark.out ? 'var(--bg)' : color, stroke: mark.out ? color : 'none', 'stroke-width': 2.5 * u }),
         owner && !mark.out ? s('text', { x, y: y + r * 0.38, 'font-size': r * 1.05, 'text-anchor': 'middle', fill: inkOn(color) }, owner.name[0]) : null,
@@ -441,7 +443,7 @@ export function renderTrail(season) {
     routeNote,
     h('h2', { class: 'section-title' }, 'Where everyone’s mushers are'),
     teams,
-    h('p', { class: 'muted small' }, 'Map: Natural Earth (public domain). Checkpoints and distances: iditarod.com. ',
+    h('p', { class: 'muted small links-out' }, 'Map: Natural Earth (public domain). Checkpoints and distances: iditarod.com. ',
       h('a', { href: LINKS.gps, target: '_blank', rel: 'noopener' }, 'Watch live GPS on Iditarod Insider'), ' (needs your own subscription).'),
   ];
   return { nodes, cleanup: () => { stop(); window.removeEventListener('resize', onResize); } };

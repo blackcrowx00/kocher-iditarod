@@ -4,6 +4,7 @@ import { musherResult, STATUS } from '../../lib/scoring.js';
 import { pickedBy, seasonPhase, PHASE } from '../../lib/season.js';
 import { posClass, posLabel, statusLine } from '../brackets.js';
 import { phaseBanner, playerChip, playersById } from '../ui.js';
+import { LINKS } from '../links.js';
 
 const FILTERS = [
   { key: 'all', label: 'Everyone', test: () => true },
@@ -59,5 +60,9 @@ export function renderStandings(season) {
       h('table', { class: 'standings' },
         h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Pos'), h('th', { scope: 'col' }, 'Musher'), h('th', { scope: 'col' }, 'Picked by'))),
         tbody)),
+    h('p', { class: 'muted small links-out' },
+      h('a', { href: LINKS.standings(season.config.year), target: '_blank', rel: 'noopener' }, 'Official standings on iditarod.com'),
+      ' · ',
+      h('a', { href: LINKS.gps, target: '_blank', rel: 'noopener' }, 'Live GPS on Iditarod Insider'), ' (needs your own subscription)'),
   ];
 }
