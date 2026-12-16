@@ -13,9 +13,9 @@ Family Iditarod draft and scoreboard for 4 family members in different cities. T
 
 ## Layout (target)
 - `index.html`, `app/`   site shell and UI modules: `main.js` (router), `views/` (leaderboard, bracket, standings, trail, race-chart, champions, admin, draft), `styles.css`, `fonts/`, `icons/`, `map/alaska.json` (outline), `links.js` (the only links out to iditarod.com)
-- `app/admin/`           the only code that may use the GitHub API or browser storage: `github.js` (REST client, conflict-safe commits), `settings.js` (token storage), `session.js` (loads a season and saves validated commits)
+- `app/admin/`           the only code that may use the GitHub API or browser storage: `github.js` (REST client, conflict-safe commits), `settings.js` (token storage), `session.js` (loads a season and saves validated commits). One exception: `app/visits.js` stores the time of the reader's last visit per season, and nothing else (a test checks this)
 - `manifest.webmanifest` Add to Home Screen
-- `lib/`                 pure logic: scoring, matching, draft (`draft.js`: draw, snake turns, picks), validation, `route.js` (route, miles, where a musher is), `history.js` (race replay frames, scores over time), `map.js` (map geometry) (no DOM, no fetch)
+- `lib/`                 pure logic: scoring, matching, draft (`draft.js`: draw, snake turns, picks), validation, `route.js` (route, miles, where a musher is), `history.js` (race replay frames, scores over time), `changes.js` (since your last visit), `map.js` (map geometry) (no DOM, no fetch)
 - `seasons/<year>/`      `config.json`, `roster.json`, `picks.json`, `standings.json`, `history.json` and `route.json` (scraper), `overrides.json` (hand fixes, admin only), `final.json` (frozen)
 - `seasons/index.json`   list of seasons and which one is current
 - `seasons/routes/`      the usual northern and southern routes, shown until a year's checkpoints are posted

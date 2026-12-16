@@ -119,7 +119,7 @@ async function render() {
       const season = await getSeason(route.year);
       const bracket = bracketByRoute(route.view);
       if (route.view === 'home') {
-        const home = renderHome(season, route);
+        const home = renderHome(season, { ...route, current: index.current });
         content = home.nodes;
         cleanup = home.cleanup;
         title = `${season.config.year} Leaderboard`;

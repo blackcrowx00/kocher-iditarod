@@ -43,9 +43,20 @@ test('the site loads nothing from other servers (no CDNs, remote fonts or tracke
 });
 
 test('only the admin page talks to GitHub, and the token never leaves app/admin/', () => {
+  // app/visits.js may keep one thing in the browser: the time of the last visit (checked below).
   const bad = siteFiles().filter((f) => !f.startsWith(path.join('app', 'admin'))).flatMap(lines)
-    .filter((l) => /api\.github\.com|localStorage|sessionStorage/.test(l.text));
+    .filter((l) => /api\.github\.com/.test(l.text) || (l.rel !== path.join('app', 'visits.js') && /localStorage|sessionStorage/.test(l.text)));
   assert.deepEqual(bad.map((l) => `${l.rel}:${l.n}: ${l.text.trim()}`), []);
+});
+
+test('app/visits.js stores only the time of the last visit', () => {
+  const text = fs.readFileSync(path.join(ROOT, 'app/visits.js'), 'utf8');
+  const uses = text.split('\n').filter((l) => /localStorage/.test(l)).map((l) => l.trim());
+  assert.deepEqual(uses, [
+    'before = localStorage.getItem(KEY(year));',
+    'localStorage.setItem(KEY(year), new Date().toISOString());',
+  ]);
+  assert.doesNotMatch(text, /sessionStorage|token|fetch|import /);
 });
 
 test('every file the page shell and manifest point to exists', () => {
