@@ -1,0 +1,30 @@
+name: Fetch route pages (one-time)
+
+# Temporary: saves iditarod.com checkpoint lists and coordinates (2023-2026)
+# and the BLM Iditarod trail line, as data for the Phase 6 trail map.
+# Removed after use.
+on:
+  push:
+    branches: [claude/epic-rubin-0kz8dm]
+    paths: [.github/workflows/fetch-route-pages-once.yml, scripts/fetch-route-pages-once.cjs]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+      - name: Fetch pages
+        run: node scripts/fetch-route-pages-once.cjs
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tests/fixtures/iditarod/checkpoints
+          git diff --staged --quiet || git commit -m "Save iditarod.com route pages for scraper tests"
+          git push
