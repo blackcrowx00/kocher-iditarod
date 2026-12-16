@@ -1,0 +1,38 @@
+{
+  "year": 2027,
+  "title": "Iditarod 2027",
+  "status": "upcoming",
+  "players": [
+    {
+      "id": "makayla",
+      "name": "Makayla",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "ryan",
+      "name": "Ryan",
+      "color": "#3ecf8e"
+    },
+    {
+      "id": "kit",
+      "name": "Kit",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "chuck",
+      "name": "Chuck",
+      "color": "#791a3d"
+    }
+  ],
+  "draft": {
+    "mainPicks": 3,
+    "rookiePicks": 2,
+    "exclusive": true,
+    "snake": true
+  },
+  "scoring": {
+    "scratchPenaltyOverStarters": 10,
+    "tiesShareRank": true
+  },
+  "notes": []
+}
