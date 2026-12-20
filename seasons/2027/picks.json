@@ -22,7 +22,8 @@
     {
       "player": "makayla",
       "main": [
-        "ebbe-pedersen"
+        "ebbe-pedersen",
+        "mats-pettersson"
       ]
     }
   ],
@@ -102,6 +103,14 @@
         "slot": "main1",
         "musher": "ebbe-pedersen",
         "at": "2026-12-20T04:46:53.410Z"
+      },
+      {
+        "n": 5,
+        "round": 2,
+        "player": "makayla",
+        "slot": "main2",
+        "musher": "mats-pettersson",
+        "at": "2026-12-20T04:48:28.752Z"
       }
     ]
   }
