@@ -25,7 +25,11 @@
       ],
       "rookiePrimary": "isaac-redington",
       "rookieBackup": "isaac-teaford",
-      "redLantern": "joshua-robbins"
+      "redLantern": "joshua-robbins",
+      "finishGuess": {
+        "days": 9,
+        "hours": 9
+      }
     },
     {
       "player": "chuck",
