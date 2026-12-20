@@ -8,7 +8,8 @@
         "jeff-deeter",
         "jessie-holmes"
       ],
-      "rookiePrimary": "chloe-beatty"
+      "rookiePrimary": "chloe-beatty",
+      "rookieBackup": "erin-altemus"
     },
     {
       "player": "kit",
@@ -210,6 +211,14 @@
         "slot": "rookiePrimary",
         "musher": "chloe-beatty",
         "at": "2026-12-20T04:49:56.964Z"
+      },
+      {
+        "n": 17,
+        "round": 5,
+        "player": "ryan",
+        "slot": "rookieBackup",
+        "musher": "erin-altemus",
+        "at": "2026-12-20T04:50:04.165Z"
       }
     ]
   }
