@@ -10,7 +10,11 @@
       ],
       "rookiePrimary": "chloe-beatty",
       "rookieBackup": "erin-altemus",
-      "redLantern": "matt-hall"
+      "redLantern": "matt-hall",
+      "finishGuess": {
+        "days": 11,
+        "hours": 5
+      }
     },
     {
       "player": "kit",
