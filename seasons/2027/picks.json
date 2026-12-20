@@ -6,6 +6,12 @@
       "main": [
         "amanda-otto"
       ]
+    },
+    {
+      "player": "kit",
+      "main": [
+        "bailey-vitello"
+      ]
     }
   ],
   "resets": [
@@ -60,6 +66,14 @@
         "slot": "main1",
         "musher": "amanda-otto",
         "at": "2026-12-20T04:46:17.636Z"
+      },
+      {
+        "n": 2,
+        "round": 1,
+        "player": "kit",
+        "slot": "main1",
+        "musher": "bailey-vitello",
+        "at": "2026-12-20T04:46:29.005Z"
       }
     ]
   }
