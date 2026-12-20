@@ -29,7 +29,8 @@
         "jessie-royer"
       ],
       "rookiePrimary": "addieann-randall",
-      "rookieBackup": "jeremiah-ovard"
+      "rookieBackup": "jeremiah-ovard",
+      "redLantern": "lauro-eklund"
     },
     {
       "player": "makayla",
@@ -255,6 +256,14 @@
         "slot": "redLantern",
         "musher": "jonah-bacon",
         "at": "2026-12-20T04:50:31.038Z"
+      },
+      {
+        "n": 22,
+        "round": 6,
+        "player": "chuck",
+        "slot": "redLantern",
+        "musher": "lauro-eklund",
+        "at": "2026-12-20T04:50:37.759Z"
       }
     ]
   }
