@@ -31,7 +31,8 @@
         "ebbe-pedersen",
         "mats-pettersson",
         "joseph-sabin"
-      ]
+      ],
+      "rookiePrimary": "adam-lindenmuth"
     }
   ],
   "resets": [
@@ -174,6 +175,14 @@
         "slot": "main3",
         "musher": "joseph-sabin",
         "at": "2026-12-20T04:49:26.221Z"
+      },
+      {
+        "n": 13,
+        "round": 4,
+        "player": "makayla",
+        "slot": "rookiePrimary",
+        "musher": "adam-lindenmuth",
+        "at": "2026-12-20T04:49:37.646Z"
       }
     ]
   }
