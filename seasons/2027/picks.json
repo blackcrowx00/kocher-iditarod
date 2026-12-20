@@ -38,7 +38,8 @@
         "mats-pettersson",
         "joseph-sabin"
       ],
-      "rookiePrimary": "adam-lindenmuth"
+      "rookiePrimary": "adam-lindenmuth",
+      "rookieBackup": "jody-potts-joseph"
     }
   ],
   "resets": [
@@ -237,6 +238,14 @@
         "slot": "rookieBackup",
         "musher": "jeremiah-ovard",
         "at": "2026-12-20T04:50:16.858Z"
+      },
+      {
+        "n": 20,
+        "round": 5,
+        "player": "makayla",
+        "slot": "rookieBackup",
+        "musher": "jody-potts-joseph",
+        "at": "2026-12-20T04:50:23.091Z"
       }
     ]
   }
