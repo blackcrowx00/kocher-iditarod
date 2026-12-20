@@ -1,6 +1,13 @@
 {
   "locked": false,
-  "picks": [],
+  "picks": [
+    {
+      "player": "ryan",
+      "main": [
+        "amanda-otto"
+      ]
+    }
+  ],
   "resets": [
     {
       "at": "2026-12-20T04:39:43.770Z",
@@ -45,6 +52,15 @@
       "chuck",
       "makayla"
     ],
-    "picks": []
+    "picks": [
+      {
+        "n": 1,
+        "round": 1,
+        "player": "ryan",
+        "slot": "main1",
+        "musher": "amanda-otto",
+        "at": "2026-12-20T04:46:17.636Z"
+      }
+    ]
   }
 }
