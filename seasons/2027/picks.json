@@ -12,6 +12,12 @@
       "main": [
         "bailey-vitello"
       ]
+    },
+    {
+      "player": "chuck",
+      "main": [
+        "gunnar-johnson"
+      ]
     }
   ],
   "resets": [
@@ -74,6 +80,14 @@
         "slot": "main1",
         "musher": "bailey-vitello",
         "at": "2026-12-20T04:46:29.005Z"
+      },
+      {
+        "n": 3,
+        "round": 1,
+        "player": "chuck",
+        "slot": "main1",
+        "musher": "gunnar-johnson",
+        "at": "2026-12-20T04:46:41.921Z"
       }
     ]
   }
