@@ -16,7 +16,8 @@
     {
       "player": "chuck",
       "main": [
-        "gunnar-johnson"
+        "gunnar-johnson",
+        "chad-stoddard"
       ]
     },
     {
@@ -111,6 +112,14 @@
         "slot": "main2",
         "musher": "mats-pettersson",
         "at": "2026-12-20T04:48:28.752Z"
+      },
+      {
+        "n": 6,
+        "round": 2,
+        "player": "chuck",
+        "slot": "main2",
+        "musher": "chad-stoddard",
+        "at": "2026-12-20T04:48:34.810Z"
       }
     ]
   }
