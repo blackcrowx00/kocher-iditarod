@@ -21,7 +21,8 @@
       "player": "chuck",
       "main": [
         "gunnar-johnson",
-        "chad-stoddard"
+        "chad-stoddard",
+        "jessie-royer"
       ]
     },
     {
@@ -156,6 +157,14 @@
         "slot": "main3",
         "musher": "hunter-keefe",
         "at": "2026-12-20T04:49:07.694Z"
+      },
+      {
+        "n": 11,
+        "round": 3,
+        "player": "chuck",
+        "slot": "main3",
+        "musher": "jessie-royer",
+        "at": "2026-12-20T04:49:18.847Z"
       }
     ]
   }
