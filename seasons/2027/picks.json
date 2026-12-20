@@ -18,6 +18,12 @@
       "main": [
         "gunnar-johnson"
       ]
+    },
+    {
+      "player": "makayla",
+      "main": [
+        "ebbe-pedersen"
+      ]
     }
   ],
   "resets": [
@@ -88,6 +94,14 @@
         "slot": "main1",
         "musher": "gunnar-johnson",
         "at": "2026-12-20T04:46:41.921Z"
+      },
+      {
+        "n": 4,
+        "round": 1,
+        "player": "makayla",
+        "slot": "main1",
+        "musher": "ebbe-pedersen",
+        "at": "2026-12-20T04:46:53.410Z"
       }
     ]
   }
