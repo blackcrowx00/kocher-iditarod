@@ -19,7 +19,8 @@
         "hunter-keefe"
       ],
       "rookiePrimary": "isaac-redington",
-      "rookieBackup": "isaac-teaford"
+      "rookieBackup": "isaac-teaford",
+      "redLantern": "joshua-robbins"
     },
     {
       "player": "chuck",
@@ -264,6 +265,14 @@
         "slot": "redLantern",
         "musher": "lauro-eklund",
         "at": "2026-12-20T04:50:37.759Z"
+      },
+      {
+        "n": 23,
+        "round": 6,
+        "player": "kit",
+        "slot": "redLantern",
+        "musher": "joshua-robbins",
+        "at": "2026-12-20T04:51:00.297Z"
       }
     ]
   }
