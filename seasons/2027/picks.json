@@ -7,7 +7,8 @@
         "amanda-otto",
         "jeff-deeter",
         "jessie-holmes"
-      ]
+      ],
+      "rookiePrimary": "chloe-beatty"
     },
     {
       "player": "kit",
@@ -201,6 +202,14 @@
         "slot": "rookiePrimary",
         "musher": "isaac-redington",
         "at": "2026-12-20T04:49:50.814Z"
+      },
+      {
+        "n": 16,
+        "round": 4,
+        "player": "ryan",
+        "slot": "rookiePrimary",
+        "musher": "chloe-beatty",
+        "at": "2026-12-20T04:49:56.964Z"
       }
     ]
   }
