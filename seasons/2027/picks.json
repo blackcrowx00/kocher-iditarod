@@ -23,7 +23,8 @@
         "gunnar-johnson",
         "chad-stoddard",
         "jessie-royer"
-      ]
+      ],
+      "rookiePrimary": "addieann-randall"
     },
     {
       "player": "makayla",
@@ -183,6 +184,14 @@
         "slot": "rookiePrimary",
         "musher": "adam-lindenmuth",
         "at": "2026-12-20T04:49:37.646Z"
+      },
+      {
+        "n": 14,
+        "round": 4,
+        "player": "chuck",
+        "slot": "rookiePrimary",
+        "musher": "addieann-randall",
+        "at": "2026-12-20T04:49:44.536Z"
       }
     ]
   }
