@@ -4,7 +4,8 @@
     {
       "player": "ryan",
       "main": [
-        "amanda-otto"
+        "amanda-otto",
+        "jeff-deeter"
       ]
     },
     {
@@ -129,6 +130,14 @@
         "slot": "main2",
         "musher": "eddie-burke-jr",
         "at": "2026-12-20T04:48:45.383Z"
+      },
+      {
+        "n": 8,
+        "round": 2,
+        "player": "ryan",
+        "slot": "main2",
+        "musher": "jeff-deeter",
+        "at": "2026-12-20T04:48:53.923Z"
       }
     ]
   }
