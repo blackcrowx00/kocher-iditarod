@@ -39,7 +39,8 @@
         "joseph-sabin"
       ],
       "rookiePrimary": "adam-lindenmuth",
-      "rookieBackup": "jody-potts-joseph"
+      "rookieBackup": "jody-potts-joseph",
+      "redLantern": "jonah-bacon"
     }
   ],
   "resets": [
@@ -246,6 +247,14 @@
         "slot": "rookieBackup",
         "musher": "jody-potts-joseph",
         "at": "2026-12-20T04:50:23.091Z"
+      },
+      {
+        "n": 21,
+        "round": 6,
+        "player": "makayla",
+        "slot": "redLantern",
+        "musher": "jonah-bacon",
+        "at": "2026-12-20T04:50:31.038Z"
       }
     ]
   }
