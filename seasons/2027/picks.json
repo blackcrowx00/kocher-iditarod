@@ -29,7 +29,8 @@
       "player": "makayla",
       "main": [
         "ebbe-pedersen",
-        "mats-pettersson"
+        "mats-pettersson",
+        "joseph-sabin"
       ]
     }
   ],
@@ -165,6 +166,14 @@
         "slot": "main3",
         "musher": "jessie-royer",
         "at": "2026-12-20T04:49:18.847Z"
+      },
+      {
+        "n": 12,
+        "round": 3,
+        "player": "makayla",
+        "slot": "main3",
+        "musher": "joseph-sabin",
+        "at": "2026-12-20T04:49:26.221Z"
       }
     ]
   }
