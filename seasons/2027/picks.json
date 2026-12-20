@@ -47,7 +47,11 @@
       ],
       "rookiePrimary": "adam-lindenmuth",
       "rookieBackup": "jody-potts-joseph",
-      "redLantern": "jonah-bacon"
+      "redLantern": "jonah-bacon",
+      "finishGuess": {
+        "days": 9,
+        "hours": 17
+      }
     }
   ],
   "resets": [
