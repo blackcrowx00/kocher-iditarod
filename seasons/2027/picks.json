@@ -6,5 +6,45 @@
       "at": "2026-12-20T04:39:43.770Z",
       "picksCleared": 0
     }
-  ]
+  ],
+  "draftLog": {
+    "draws": [
+      {
+        "at": "2026-12-20T04:45:22.177Z",
+        "rounds": [
+          [
+            {
+              "player": "makayla",
+              "roll": 9
+            },
+            {
+              "player": "ryan",
+              "roll": 50
+            },
+            {
+              "player": "kit",
+              "roll": 29
+            },
+            {
+              "player": "chuck",
+              "roll": 15
+            }
+          ]
+        ],
+        "order": [
+          "ryan",
+          "kit",
+          "chuck",
+          "makayla"
+        ]
+      }
+    ],
+    "order": [
+      "ryan",
+      "kit",
+      "chuck",
+      "makayla"
+    ],
+    "picks": []
+  }
 }
