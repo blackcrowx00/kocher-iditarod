@@ -18,7 +18,8 @@
         "eddie-burke-jr",
         "hunter-keefe"
       ],
-      "rookiePrimary": "isaac-redington"
+      "rookiePrimary": "isaac-redington",
+      "rookieBackup": "isaac-teaford"
     },
     {
       "player": "chuck",
@@ -219,6 +220,14 @@
         "slot": "rookieBackup",
         "musher": "erin-altemus",
         "at": "2026-12-20T04:50:04.165Z"
+      },
+      {
+        "n": 18,
+        "round": 5,
+        "player": "kit",
+        "slot": "rookieBackup",
+        "musher": "isaac-teaford",
+        "at": "2026-12-20T04:50:10.758Z"
       }
     ]
   }
