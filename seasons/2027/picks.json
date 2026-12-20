@@ -28,7 +28,8 @@
         "chad-stoddard",
         "jessie-royer"
       ],
-      "rookiePrimary": "addieann-randall"
+      "rookiePrimary": "addieann-randall",
+      "rookieBackup": "jeremiah-ovard"
     },
     {
       "player": "makayla",
@@ -228,6 +229,14 @@
         "slot": "rookieBackup",
         "musher": "isaac-teaford",
         "at": "2026-12-20T04:50:10.758Z"
+      },
+      {
+        "n": 19,
+        "round": 5,
+        "player": "chuck",
+        "slot": "rookieBackup",
+        "musher": "jeremiah-ovard",
+        "at": "2026-12-20T04:50:16.858Z"
       }
     ]
   }
