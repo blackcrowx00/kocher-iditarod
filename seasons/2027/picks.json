@@ -10,7 +10,8 @@
     {
       "player": "kit",
       "main": [
-        "bailey-vitello"
+        "bailey-vitello",
+        "eddie-burke-jr"
       ]
     },
     {
@@ -120,6 +121,14 @@
         "slot": "main2",
         "musher": "chad-stoddard",
         "at": "2026-12-20T04:48:34.810Z"
+      },
+      {
+        "n": 7,
+        "round": 2,
+        "player": "kit",
+        "slot": "main2",
+        "musher": "eddie-burke-jr",
+        "at": "2026-12-20T04:48:45.383Z"
       }
     ]
   }
