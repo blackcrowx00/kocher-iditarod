@@ -36,7 +36,11 @@
       ],
       "rookiePrimary": "addieann-randall",
       "rookieBackup": "jeremiah-ovard",
-      "redLantern": "lauro-eklund"
+      "redLantern": "lauro-eklund",
+      "finishGuess": {
+        "days": 9,
+        "hours": 15
+      }
     },
     {
       "player": "makayla",
