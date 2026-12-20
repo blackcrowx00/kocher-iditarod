@@ -13,7 +13,8 @@
       "player": "kit",
       "main": [
         "bailey-vitello",
-        "eddie-burke-jr"
+        "eddie-burke-jr",
+        "hunter-keefe"
       ]
     },
     {
@@ -147,6 +148,14 @@
         "slot": "main3",
         "musher": "jessie-holmes",
         "at": "2026-12-20T04:49:00.971Z"
+      },
+      {
+        "n": 10,
+        "round": 3,
+        "player": "kit",
+        "slot": "main3",
+        "musher": "hunter-keefe",
+        "at": "2026-12-20T04:49:07.694Z"
       }
     ]
   }
