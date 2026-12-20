@@ -15,7 +15,8 @@
         "bailey-vitello",
         "eddie-burke-jr",
         "hunter-keefe"
-      ]
+      ],
+      "rookiePrimary": "isaac-redington"
     },
     {
       "player": "chuck",
@@ -192,6 +193,14 @@
         "slot": "rookiePrimary",
         "musher": "addieann-randall",
         "at": "2026-12-20T04:49:44.536Z"
+      },
+      {
+        "n": 15,
+        "round": 4,
+        "player": "kit",
+        "slot": "rookiePrimary",
+        "musher": "isaac-redington",
+        "at": "2026-12-20T04:49:50.814Z"
       }
     ]
   }
