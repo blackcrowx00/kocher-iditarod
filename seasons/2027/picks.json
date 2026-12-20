@@ -5,7 +5,8 @@
       "player": "ryan",
       "main": [
         "amanda-otto",
-        "jeff-deeter"
+        "jeff-deeter",
+        "jessie-holmes"
       ]
     },
     {
@@ -138,6 +139,14 @@
         "slot": "main2",
         "musher": "jeff-deeter",
         "at": "2026-12-20T04:48:53.923Z"
+      },
+      {
+        "n": 9,
+        "round": 3,
+        "player": "ryan",
+        "slot": "main3",
+        "musher": "jessie-holmes",
+        "at": "2026-12-20T04:49:00.971Z"
       }
     ]
   }
